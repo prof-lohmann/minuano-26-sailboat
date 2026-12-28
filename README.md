@@ -12,24 +12,6 @@
 
 ---
 
-## Página de Divulgação Bilíngue (GitHub Pages)
-
-Este repositório já inclui uma **página web completa em [`docs/`](docs/index.html)** com seletor instantâneo de idioma (**🇧🇷 PT / 🇺🇸 EN**), galeria de fotos e pranchas em tela cheia, especificações técnicas, orçamento e links automáticos de download.
-
-### Como publicar no GitHub e ativar o site em 1 minuto
-```bash
-cd versao_3.0
-git init -b main
-git add .
-git commit -m "Release Minuano 26 v3.0 — Open-Source Sailboat (PT/EN)"
-git remote add origin https://github.com/<SEU_USUARIO>/minuano-26.git
-git push -u origin main
-```
-No GitHub, acesse **Settings → Pages → Build and deployment → Source: `Deploy from a branch` → Branch: `main` / Folder: `/docs` → Save**.  
-Em ~30 segundos o site estará no ar em `https://<SEU_USUARIO>.github.io/minuano-26/` (com todos os links de download resolvidos automaticamente para o seu repositório!).
-
----
-
 ## Especificações Principais (Versão 3.0)
 
 | Parâmetro | Especificação |

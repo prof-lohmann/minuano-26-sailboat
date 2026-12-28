@@ -10,23 +10,6 @@
 
 > **Complete bilingual Open-Source project (EN / PT-BR)** for a **7.80 m** CNC marine-plywood pilothouse monohull featuring slotless anti-snag twin bilge keels for upright beaching, true **1.95 m** standing headroom, a seamless Ø5½" aluminum mast, 13 executive shop drawings, 1:1 CNC DXF files, 3D CAD, OpenFOAM/XFOIL/Sailcut simulations, and step-by-step manuals. **Free to use, build, modify, and share** ([LICENSE](LICENSE)).
 
----
-
-## Bilingual Showcase Website (GitHub Pages)
-
-This repository includes a ready-to-publish website inside [`docs/`](docs/index.html) with instant language switching (**🇧🇷 PT / 🇺🇸 EN**), full-screen photo & drawing lightbox gallery, complete specs, DIY budget, and automatic download links.
-
-### Publish on GitHub Pages in 1 Minute
-```bash
-cd versao_3.0
-git init -b main
-git add .
-git commit -m "Release Minuano 26 v3.0 — Open-Source Sailboat (PT/EN)"
-git remote add origin https://github.com/<YOUR_USERNAME>/minuano-26.git
-git push -u origin main
-```
-On GitHub, go to **Settings → Pages → Build and deployment → Source: `Deploy from a branch` → Branch: `main` / Folder: `/docs` → Save**.  
-Your bilingual site will be live at `https://<YOUR_USERNAME>.github.io/minuano-26/` (with every download link automatically resolved to your repository!).
 
 ---
 
