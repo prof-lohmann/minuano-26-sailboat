@@ -1,0 +1,16 @@
+{
+  "revisao": "2.2 — Nesting Real em Chapas 2200x1600 mm (16 Frames + Todas as Peças, Boolean+Dogbones R4,5 mm)",
+  "chapa_padrao_br_mm": "2200 x 1600 mm (margem 10 mm, espaçamento 10 mm)",
+  "emenda_scarf": "1:8 (80 mm para 10 mm; 96 mm para 12 mm)",
+  "contagem_chapas_reais_nesting": {
+    "compensado_10mm": 22,
+    "compensado_12mm": 12,
+    "compensado_18mm": 12,
+    "compensado_6_a_9mm_moveis": 5
+  },
+  "total_chapas": 51,
+  "arquivos_cnc": [
+    "pranchas_construcao/M26-LOFT.dxf",
+    "pranchas_construcao/M26-NESTING-2200x1600.dxf"
+  ]
+}

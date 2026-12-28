@@ -1,0 +1,193 @@
+{
+  "nota": "Planilha Completa de Pesos e CG 3D (x, y, z) — Minuano 26 Rev. 2.2 (Casco 10 mm K=0 + Longarinas Tiki 30 desviadas da quilha + 16 Frames Q1–Q8/F0–F7 + Laminação EBX300 ext./cantos int. + Convés/PH RE190P + Mastro Tubo Único Alumínio Ø5½\"×3/16\" 6061-T6 + Quilhas Pop 25 2×460 kg c/ 262 kg chumbo no bulbo e cama rígida G10 + Lemes Pop 25 Ø50 mm).",
+  "itens_leve": [
+    {
+      "grupo": "Estrutura",
+      "item": "Casco compensado naval 10 mm uniforme (38,5 m²) + longarinas Tiki 30 (fundo 28×52, costado 30×60) + EBX300 externo + selagem/cantos internos",
+      "massa_kg": 446.0,
+      "x_m": 4.16,
+      "y_m": 0.0,
+      "z_m": 0.62
+    },
+    {
+      "grupo": "Estrutura",
+      "item": "16 Frames estruturais (Q1–Q8 + F0–F7, incl. Q3/Q4/Q5 18 mm, Q8 36 mm) + filetes/fitas EBX300",
+      "massa_kg": 207.0,
+      "x_m": 3.98,
+      "y_m": 0.0,
+      "z_m": 0.58
+    },
+    {
+      "grupo": "Estrutura",
+      "item": "Reforço local fundo quilhas (base 40 mm + cama rígida G10 10 mm + 1× EBX300 local + grelha travessas 80×100 + contrachapas/M16 A4-80)",
+      "massa_kg": 96.0,
+      "x_m": 3.95,
+      "y_m": 0.0,
+      "z_m": 0.15
+    },
+    {
+      "grupo": "Estrutura",
+      "item": "Convés (10 mm + vaus 30x55 + 1× RE190P + reforços EBX300), cockpit autoadrenante (4x imbornais Ø50 mm), bancos e paiol GLP",
+      "massa_kg": 189.0,
+      "x_m": 4.52,
+      "y_m": 0.0,
+      "z_m": 1.36
+    },
+    {
+      "grupo": "Superestrutura",
+      "item": "Pilothouse (compensado 10 mm + 1× RE190P/epóxi + janelas policarbonato 10 mm ISO 12216)",
+      "massa_kg": 144.0,
+      "x_m": 4.12,
+      "y_m": 0.0,
+      "z_m": 1.84
+    },
+    {
+      "grupo": "Lastro",
+      "item": "Quilhas duplas Pop 25 SEM haste (chapa A36 20 mm 117 kg + flange faceado 16 mm 53 kg + bulbo Ø180×1350 c/ 262 kg chumbo fundido = 2× 460 kg)",
+      "massa_kg": 920.0,
+      "x_m": 3.85,
+      "y_m": 0.0,
+      "z_m": -0.47
+    },
+    {
+      "grupo": "Apêndices",
+      "item": "Lemes duplos externos Pop 25 NACA 0015 + 2x eixos AISI 316L tref. Ø50 mm + mancais POM + tie-bar M12/cana",
+      "massa_kg": 64.0,
+      "x_m": 7.82,
+      "y_m": 0.0,
+      "z_m": 0.35
+    },
+    {
+      "grupo": "Mastreação",
+      "item": "Mastro tubo único alumínio Ø5½\"×3/16\" (139,7×4,76 mm, 8,30 m, 6061-T6/6005A-T6, 45,2 kg) + colares/ferragens + retranca + carangueja + gurupés + 5 estais",
+      "massa_kg": 108.0,
+      "x_m": 3.22,
+      "y_m": 0.0,
+      "z_m": 4.15
+    },
+    {
+      "grupo": "Velas",
+      "item": "Vela mestra carangueja + buja enrolador + ferragens/adrizas/escotas/púlpitos/guarda-mancebo",
+      "massa_kg": 58.0,
+      "x_m": 3.62,
+      "y_m": 0.0,
+      "z_m": 2.25
+    },
+    {
+      "grupo": "Propulsão",
+      "item": "Motor popa 15 HP 2T rabeta extra-longa 25\" (40 kg) + trilho telescópio inox (10 kg) em BB/CL popa",
+      "massa_kg": 50.0,
+      "x_m": 7.9,
+      "y_m": -0.18,
+      "z_m": 0.85
+    },
+    {
+      "grupo": "Casco Externo",
+      "item": "Plataforma de popa dobrável 2 níveis + escada telescópica inox (a Estibordo)",
+      "massa_kg": 26.0,
+      "x_m": 7.92,
+      "y_m": 0.35,
+      "z_m": 0.88
+    },
+    {
+      "grupo": "Interior",
+      "item": "Beliche proa leve (6-9 mm) + móveis/dinette EB + piso corredor",
+      "massa_kg": 68.0,
+      "x_m": 3.15,
+      "y_m": 0.12,
+      "z_m": 0.72
+    },
+    {
+      "grupo": "Interior",
+      "item": "Banheiro fechado BB (divisórias, bandeja, porta-potti seco, chuveiro) + Cozinha BB (bancada, pia, fogão gimbal 2 bocas)",
+      "massa_kg": 62.0,
+      "x_m": 4.35,
+      "y_m": -0.68,
+      "z_m": 0.88
+    },
+    {
+      "grupo": "Sistemas",
+      "item": "Painéis solares 2x 150 W (teto) + RPi/AIS/VHF (EB) + bombas elétrica+manual + fiação ISO 13297",
+      "massa_kg": 34.0,
+      "x_m": 4.2,
+      "y_m": 0.25,
+      "z_m": 1.35
+    },
+    {
+      "grupo": "Sistemas",
+      "item": "Banco de baterias marinho LiFePO4 12V 200Ah + BMS/fusíveis (sob sofá Estibordo p/ trim transversal)",
+      "massa_kg": 22.0,
+      "x_m": 4.35,
+      "y_m": 0.72,
+      "z_m": 0.36
+    },
+    {
+      "grupo": "Fundeio",
+      "item": "Âncora principal 12 kg + 15 m corrente 8 mm + 40 m cabo + âncora reserva",
+      "massa_kg": 45.0,
+      "x_m": 0.95,
+      "y_m": 0.0,
+      "z_m": 1.02
+    }
+  ],
+  "itens_cruzeiro_adicional": [
+    {
+      "grupo": "Tripulação",
+      "item": "Proprietário (100 kg) + 1 adulto (75 kg) no cockpit/pilothouse",
+      "massa_kg": 175.0,
+      "x_m": 5.3,
+      "y_m": 0.0,
+      "z_m": 1.28
+    },
+    {
+      "grupo": "Fluidos",
+      "item": "Tanque água doce 100 L com chicanas internas (sob sofá Estibordo p/ equilíbrio transversal)",
+      "massa_kg": 100.0,
+      "x_m": 4.25,
+      "y_m": 0.58,
+      "z_m": 0.3
+    },
+    {
+      "grupo": "Fluidos",
+      "item": "Reservatório de banho/água quente 40 L (chicanado, sob piso/EB)",
+      "massa_kg": 40.0,
+      "x_m": 4.4,
+      "y_m": 0.2,
+      "z_m": 0.45
+    },
+    {
+      "grupo": "Fluidos",
+      "item": "Tanque gasolina motor 2T (24 L) em paiol popa + botijão GLP P5 cheio (11 kg) em paiol BB",
+      "massa_kg": 33.0,
+      "x_m": 6.45,
+      "y_m": -0.25,
+      "z_m": 0.85
+    },
+    {
+      "grupo": "Provisões",
+      "item": "Caixa térmica carregada (BB/CL), provisões de fim de semana, ferramentas e salvatagem",
+      "massa_kg": 82.0,
+      "x_m": 4.15,
+      "y_m": -0.15,
+      "z_m": 0.62
+    }
+  ],
+  "itens_carga_max_adicional": [
+    {
+      "grupo": "Tripulação Extra",
+      "item": "4 adultos adicionais em passeio diurno no cockpit (total 6 adultos)",
+      "massa_kg": 320.0,
+      "x_m": 5.75,
+      "y_m": 0.0,
+      "z_m": 1.24
+    },
+    {
+      "grupo": "Provisões Extra",
+      "item": "Equipamento extra / bote inflável leve / suprimentos",
+      "massa_kg": 60.0,
+      "x_m": 3.2,
+      "y_m": 0.0,
+      "z_m": 0.92
+    }
+  ]
+}

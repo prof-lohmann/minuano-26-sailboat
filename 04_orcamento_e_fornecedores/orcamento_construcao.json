@@ -1,0 +1,42 @@
+{
+  "referencia": "Brasil / Florianópolis-SC — 2026 (mão de obra própria; aluguel eventual de galpão não incluso)",
+  "horas_estimadas_construcao": 775,
+  "horas_detalhamento": {
+    "corte_e_emendas_scarf": 65,
+    "picadeiro_16_frames_fechamento": 145,
+    "laminacao_ebx300_ext_e_cantos_int": 110,
+    "quilhas_g10_e_lemes_50mm": 95,
+    "interior_conves_re190p_pilothouse": 190,
+    "fairing_primer_pintura": 105,
+    "mastro_aluminio_sistemas_eletrica": 65
+  },
+  "totais_brl": {
+    "cenario_1_ultra_diy": 103990,
+    "cenario_2_enxuto_funcional": 133240,
+    "cenario_3_completo_com_gennaker_motor_novo": 171190
+  },
+  "fluxo_caixa_por_etapa_brl": {
+    "1. Casco e Estrutura": {
+      "ultra_diy": 35990,
+      "enxuto_novo": 44840,
+      "completo": 51890
+    },
+    "2. Apêndices e Pintura": {
+      "ultra_diy": 24200,
+      "enxuto_novo": 29100,
+      "completo": 36000
+    },
+    "3. Mastreação e Velas": {
+      "ultra_diy": 21100,
+      "enxuto_novo": 28000,
+      "completo": 40200
+    },
+    "4. Motor, Interior e Sistemas": {
+      "ultra_diy": 22700,
+      "enxuto_novo": 31300,
+      "completo": 43100
+    }
+  },
+  "custo_por_pe_enxuto_brl": 5205.0,
+  "comparacao_mercado": "Um veleiro pilothouse/cruzeiro de 25-26 pés novo de estaleiro (ex.: Haber 660 importado ou similar nacional) custa entre R$ 350.000 e R$ 580.000. Construção artesanal economiza ~65% a 75%."
+}

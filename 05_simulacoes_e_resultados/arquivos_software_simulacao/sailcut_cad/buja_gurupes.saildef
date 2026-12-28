@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!DOCTYPE SailcutData>
+<SailcutData>
+ <CSailDef name="saildef">
+  <int name="sailType" value="1"/>
+  <int name="sailCut" value="1"/>
+  <real name="LOA" value="7800"/>
+  <real name="foreI" value="7350"/>
+  <real name="foreJ" value="3510"/>
+  <real name="tackX" value="-700"/>
+  <real name="tackY" value="280"/>
+  <real name="luffL" value="7819"/>
+  <real name="rake" value="3510"/>
+  <real name="gaffDeg" value="45"/>
+  <real name="gaffL" value="120"/>
+  <real name="footL" value="3580"/>
+  <real name="luffR" value="-35"/>
+  <real name="gaffR" value="0"/>
+  <real name="leechR" value="-60"/>
+  <real name="footR" value="75"/>
+  <real name="clothW" value="910"/>
+  <real name="seamW" value="15"/>
+  <real name="leechHemW" value="30"/>
+  <real name="footHemW" value="30"/>
+  <real name="hemsW" value="25"/>
+  <real name="twistDeg" value="10"/>
+  <real name="sheetDeg" value="8"/>
+  <string name="sailID" value="Minuano26_Rev2_Buja_Gurupes"/>
+ </CSailDef>
+</SailcutData>

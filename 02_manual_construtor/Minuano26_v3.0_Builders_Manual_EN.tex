@@ -1,0 +1,762 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=1.8cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{siunitx}
+
+\sisetup{
+  output-decimal-marker = {.},
+  group-separator = {,},
+  group-minimum-digits = 4,
+  per-mode = symbol
+}
+
+\definecolor{navy}{HTML}{1A365D}
+\definecolor{slate}{HTML}{2D3748}
+\definecolor{accent}{HTML}{2B6CB0}
+\definecolor{okbg}{HTML}{F0FFF4}
+\definecolor{okbd}{HTML}{2F855A}
+\definecolor{warnbg}{HTML}{FFF5F5}
+\definecolor{warnbd}{HTML}{C53030}
+\definecolor{infobg}{HTML}{EBF8FF}
+\definecolor{infobd}{HTML}{2B6CB0}
+\definecolor{goldbg}{HTML}{FFFBEB}
+\definecolor{goldbd}{HTML}{B7791F}
+
+\setmainfont{Liberation Sans}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=accent,
+  pdftitle={Step-by-Step Builder's Manual — Minuano 26 Sailboat (Version 3.0)},
+  pdfauthor={Minuano 26 Naval Design Project — Version 3.0}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}\textbf{MINUANO 26 (Version 3.0)} — Step-by-Step Builder's Manual}
+\fancyhead[R]{\footnotesize\color{slate}10~mm Hull ($K\equiv 0$) $\cdot$ 16 Frames $\cdot$ Twin Keels $\cdot$ Ø5½" Aluminum Mast}
+\fancyfoot[C]{\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection.}{0.55em}{}[\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{0.45em}{}
+
+\newtcolorbox{checkfase}[1][Phase Approval Checklist — Do Not Advance Until Verified]{
+  colback=okbg, colframe=okbd, fonttitle=\bfseries, title={#1}, boxrule=0.8pt, arc=3pt
+}
+\newtcolorbox{armadilha}[1][Workshop Traps — Critical Errors to Avoid]{
+  colback=warnbg, colframe=warnbd, fonttitle=\bfseries, title={#1}, boxrule=0.8pt, arc=3pt
+}
+\newtcolorbox{dica}[1][Boatyard Pro Tip]{
+  colback=infobg, colframe=infobd, fonttitle=\bfseries, title={#1}, boxrule=0.8pt, arc=3pt
+}
+\newtcolorbox{dadosfase}[1][Phase Quick-Reference Sheet]{
+  colback=goldbg, colframe=goldbd, fonttitle=\bfseries, title={#1}, boxrule=0.8pt, arc=3pt
+}
+
+\begin{document}
+
+% ==================== COVER PAGE ====================
+\begin{titlepage}
+\centering
+\vspace*{0.2cm}
+{\color{navy}\rule{\linewidth}{2.6pt}}\\[0.45cm]
+{\Huge\bfseries\color{navy} BUILDER'S MANUAL}\\[0.2cm]
+{\LARGE\bfseries\color{accent} MINUANO 26 SAILBOAT --- VERSION 3.0}\\[0.25cm]
+{\normalsize\color{slate} Chronological Workshop Guide: From the First Plywood Cut to Launch and Sea Trial\\
+10~mm Developable Hull ($K\equiv 0$) $\cdot$ 16 Frames (Q1--Q8 + F0--F7, Max. Span 950~mm) $\cdot$ Continuous Stringers\\
+Slotless Twin Bilge Keels (16~mm Machined Flange + Cast-in-Place G10 Bed + 262~kg Pb/side = 920~kg)\\
+Single-Piece Seamless Ø5½"$\times$3/16" Aluminum Mast (6061-T6/6005A-T6) $\cdot$ 5-Stay Spreaderless Rig $\cdot$ External Zero-Hole Chainplates}\\[0.35cm]
+{\color{navy}\rule{\linewidth}{1.2pt}}\\[0.5cm]
+
+\includegraphics[width=0.90\linewidth]{../_assets_pdf/renders/minuano26_rev2_ultra_praia_popa.jpg}\\[0.45cm]
+
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Build Method} & Inverted Hull (Ext. EBX300 + Int. Tapes/Epoxy) & \textbf{Estimated DIY Hours} & $\sim$775 hours (1--2 builders) \\
+\textbf{Marine Plywood} & 51 CNC sheets (2200$\times$1600, ~46--47 CAM) & \textbf{1:1 CNC Files (mm)} & \texttt{M26-LOFT.dxf} + \texttt{M26-NESTING-2200x1600.dxf} \\
+\textbf{Hull Dimensions} & 7.80~m $\times$ 2.80~m ($T = 1.02$~m) & \textbf{Cruising Wt. / Ballast} & 2,969~kg / 920~kg (2$\times$460~kg w/ Pb) \\
+\textbf{Standards Met} & CE Cat. B (STIX 23.8/28.8/34.8) $\cdot$ ISO 12215 & \textbf{Executive Drawings} & 13 plates (\texttt{M26-*.pdf/.png}) \\
+\bottomrule
+\end{tabularx}}
+
+\vfill
+{\small\color{slate} Boatbuilding Workshop Manual — Version 3.0 (2026).\\
+Follow Phases 0 through 14 in strict chronological order — each stage guarantees the geometry and accuracy of the next.}
+\end{titlepage}
+
+% ==================== PREFACE ====================
+\section*{Preface --- Design Conception, Studied Vessels, and the Minuano 26 Proposal}
+\addcontentsline{toc}{section}{Preface --- Design Conception, Studied Vessels, and the Minuano 26 Proposal}
+
+This manual provides complete step-by-step instructions to build the \textbf{Minuano 26}, a 7.80~m pilothouse monohull engineered for offshore coastal sailing (CE Category B), tailored for a sailor up to 1.85~m and 100--110~kg, combining dry 360$^\circ$ visibility, upright beaching without snagging fishing nets, and clean home-shop construction.
+
+\subsection*{Why Was the Minuano 26 Designed This Way? (Limitations Found in Studied Boats)}
+During conceptual development, five proven cruising and amateur-build sailboats were evaluated to identify real-world operational and workshop trade-offs:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2.5pt]
+  \item \textbf{Wharram Tiki 26 and Tiki 30:} demonstrated remarkable lightness and build speed using thin plywood over continuous stringers and minimalist rigging; \textit{however}, their wide catamaran beam complicates marina berthing and moorings, leaves the crew exposed to cold spray without an enclosed pilothouse, lacks full continuous cabin headroom, and demands heavy woodworking when building hollow timber masts.
+  \item \textbf{Pop 25:} proved the ruggedness of flat-plate steel twin keels and external rudders for upright beaching in plywood-epoxy builds; \textit{yet} it lacks an enclosed panoramic pilothouse for cold/wet passages, has tighter cabin headroom, risks water ingress or local stress concentrations when keel slots/shanks pierce the bottom skin, and adds heavy shop labor if full internal fiberglass cloth is laid everywhere.
+  \item \textbf{Haber 660:} set an ergonomic benchmark for 360$^\circ$ shelter, standing headroom, and efficient head/galley layout; \textit{but} carries a high molded-fiberglass production/import cost, a short 22-foot waterline restricting speed and berth space, and a centerboard trunk occupying saloon space and vulnerable to sand or fishing nets.
+  \item \textbf{Lagoa 25:} confirmed the practicality of a roomy cabin paired with a low-effort gaff rig; \textit{nonetheless}, it requires structural modernization for zero-warp CNC developable panels, dedicated anti-snag beaching keels, and current CE Category B safety/electrical systems.
+  \item \textbf{Kavalier 800:} highlighted the clarity of complete CNC plywood plans; \textit{however}, its deep single fin keel prevents upright beaching and it lacks an enclosed pilothouse.
+\end{itemize}
+
+\subsection*{The Minuano 26 Construction Proposal}
+The \textbf{Minuano 26} unifies these lessons into an original, fully engineered build: a \textbf{100\% developable 10~mm hull ($K \equiv 0$)} over \textbf{16 structural frames} (max. span 950~mm topsides / 550~mm bottom) and continuous stringers routed clear of the keels; \textbf{builder-friendly lamination} (100\% external stitched biaxial \texttt{EBX300} without CSM mat, no full internal cloth — only structural corner fillets/tapes + 3 coats epoxy — and lightweight \texttt{1$\times$ RE190P} on deck/pilothouse); \textbf{slotless twin bilge keels} seated on \textbf{cast-in-place 10~mm G10 rigid beds} (absorbing the 5.7~mm conical bottom twist with zero elastomer under torque); \textbf{external Ø50~mm twin rudders} on a sealed 36~mm transom; a \textbf{single-piece seamless Ø5½" aluminum mast} with a spreaderless 5-stay rig and external zero-hole chainplates; and a \textbf{panoramic pilothouse with 1.95~m standing headroom}.
+
+\newpage
+\tableofcontents
+\newpage
+
+% ==================== PHASE 0 ====================
+\section{Phase 0 --- Workshop Setup, Master Bill of Materials, and Epoxy Guide}
+
+\begin{dadosfase}[Phase 0 Summary --- Before the First Cut]
+\textbf{Goal:} set up a dry, level, well-ventilated workspace, verify all materials (archiving batch certificates for critical items), and master the 5 official epoxy recipes used throughout the build. \textbf{Time:} 15--25 hours.
+\end{dadosfase}
+
+\subsection{Minimum Shop Space, Climate Control, and Mandatory PPE}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Shed / Bay:} minimum \textbf{10.0~m $\times$ 4.5~m} floor area (allowing full walk-around clearance for longboards and 8~m hull panels) and \textbf{3.2~m minimum ceiling height} (3.8~m if turning the hull with overhead chain hoists).
+  \item \textbf{Workbench:} one rigid, flat bench at least \textbf{2.50~m $\times$ 1.20~m} for plywood scarfing and sub-assemblies.
+  \item \textbf{Epoxy climate window:} work between \textbf{18$^\circ$C and 30$^\circ$C} with relative humidity \textbf{$< 75\%$}. Always glass/coat as ambient temperature is \textbf{falling} (late afternoon) to prevent wood \textit{outgassing} bubbles!
+  \item \textbf{Mandatory PPE:} heavy nitrile gloves (never thin latex), half-face respirator with \textbf{PFF2/P3} particulate filters for sanding/wood/glass dust and \textbf{organic vapor (OV)} cartridges for solvents/PU paint, sealed goggles, and Tyvek coveralls when sanding fiberglass.
+\end{enumerate}
+
+\subsection{Master Purchasing Sheet (Complete BOM — Version 3.0)}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xr>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Category} & \textbf{Material / Exact Specification} & \textbf{Qty.} & \textbf{Application} \\
+\midrule
+10~mm Plywood & Certified BS 1088 / ABNT NBR 9532 marine ply (2200$\times$1600, \textbf{actual $\ge 9.6$~mm}) & \textbf{22 sheets} & Developable hull ($K\equiv 0$), keel doubler, fore/side decks, cockpit benches, pilothouse \\
+12~mm Plywood & Certified BS 1088 / ABNT marine ply (2200$\times$1600) & \textbf{12 sheets} & Bulkheads Q1, Q2, Q6, Q7, frames F0--F7, cockpit sole, aft pilothouse bulkhead \\
+18~mm Plywood & Certified BS 1088 / ABNT marine ply (2200$\times$1600) & \textbf{12 sheets}* & Q3, Q4, Q5, transom Q8 (2$\times$18=36~mm), 3$\times$ laminated stem, washboard (*~8--9 w/ concave CAM) \\
+6--9~mm Plywood & Lightweight marine ply (2200$\times$1600) & \textbf{5 sheets} & Bow berth, interior joinery, doors, lockers (\textbf{CNC Total: 51 sheets}) \\
+\midrule
+Solid Timber & Kiln-dried clear structural hardwood/C25 pine ($<14\%$ MC): & & \textit{Order +15\% extra for 1:12 scarfs!} \\
+\quad Inner Keel & 2$\times$ strips $18 \times 60$~mm $\times$ 8.0~m (laminated $= 36 \times 60$) & 16~lin. m & Centerline inner keel spine \\
+\quad Bottom String. & 4$\times$ strips \textbf{28 $\times$ 52~mm} $\times$ 7.6~m & 31~lin. m & Bottom (routed at 0.36/0.77 — ZERO keel clash; max. span 550~mm) \\
+\quad Topside String. & 4$\times$ strips \textbf{30 $\times$ 60~mm} $\times$ 7.8~m & 32~lin. m & Lower \& upper topsides (max. span 950~mm; $FS = 1.74\text{--}1.96\times$) \\
+\quad Chine 1 / 2 & 2$\times$ \textbf{36$\times$36~mm} + 2$\times$ \textbf{34$\times$34~mm} $\times$ 7.8~m & 32~lin. m & Chine logs 1 and 2 (Port \& Stbd) \\
+\quad Sheer Clamps & 2$\times$ \textbf{35 $\times$ 45~mm} $\times$ 8.0~m & 16~lin. m & Upper sheer clamps (Port \& Stbd) \\
+\quad Beams/Carlings & 18$\times$ \textbf{30$\times$55~mm} (beams) + 2$\times$ \textbf{35$\times$60~mm} (carlings) & 45~lin. m & Deck, pilothouse roof, cockpit framing \\
+\quad Keel Backing & Dense tropical hardwood: 4$\times$ \textbf{20$\times$180$\times$1420~mm} & 4 boards & Solid 40~mm internal keel base + Q5/Q3 chainplate backing pads \\
+\quad Keel Floors & 6$\times$ floors \textbf{80$\times$100~mm} $\times$ 1.1~m + 4$\times$ girders \textbf{40$\times$40~mm} & 13~lin. m & 3 floors/side between M16 bolt pairs extending to Chine 1 \\
+\quad Mast Post & Solid hardwood \textbf{80 $\times$ 100~mm} $\times$ 1.55~m & 1 pc & Compression post at Q3 ($FS = 11.0\times$) \\
+\midrule
+Aluminum Mast & Seamless round tube \textbf{Ø5½" $\times$ 3/16"} (\texttt{139.7$\times$4.76~mm}), single piece \textbf{8.50~m} (cut 8.30~m), \textbf{CERTIFIED 6061-T6 or 6005A-T6} anodized ($\ge 25\,\mu$m) & \textbf{1 length} (45.2~kg) & Unjointed mast ($FS_{\text{Euler}} = 4.44\times$) + 8~mm 316L step + UHMW plug + 2 split 316L collars + Ø130$\times$3$\times$100 compression tubes + 50~mm$^2$ lightning cable \\
+\midrule
+Epoxy & Low-viscosity marine laminating epoxy + slow/medium hardener & \textbf{110~kg} & 3$\times$ interior sealing, bonding, fillets, glassing, G10 leveling bed \\
+Fillers & Colloidal silica (6~kg) + Fairing microballoons (8~kg) + Milled glass fiber (4~kg) & 18~kg & Structural glue, fillets, fairing putty, Recipe 4 G10 bed \\
+Biaxial Glass & Stitched $\pm 45^\circ$ Biaxial \textbf{EBX300} (300~g/m$^2$, \textbf{NO CSM mat}, 1.27~m wide) & \textbf{170~m$^2$} & 100\% external hull (3$\times$ bottom, 5$\times$ keels, 2$\times$ topsides) + internal 150/200/250~mm tapes + local reinforcements \\
+Finish Glass & Plain-weave E-glass \textbf{RE190P} ($\sim$190~g/m$^2$, 0$^\circ$/90$^\circ$, epoxy-compat.) & \textbf{35~m$^2$} & External deck 1$\times$, pilothouse 1$\times$, cockpit, shower pan \\
+Consumables & Peel-ply (40~m$^2$ wide + 15/25~cm tape), rollers, squeegees, P40--P320 abrasives & 1 kit & Flattens EBX300 stitching and removes amine blush \\
+\midrule
+Keel Steel (CNC) & ASTM A36: 2$\times$ \textbf{20~mm} blades (117~kg/side) + 2$\times$ \textbf{18$\rightarrow$16.0$\pm$0.2~mm} face-machined flanges (53~kg/side) + 2$\times$ Ø180$\times$6.3$\times$1350 bulb tubes (28~kg) + \textbf{524~kg lead} (262~kg/bulb) & \textbf{920~kg} & Weld blade at $86.3^\circ\pm 0.5^\circ$ ($10^\circ$ splay), full-pen E7018 + 100\% PT/UT + post-weld facing \\
+G10 Rigid Bed & 2$\times$ \textbf{10~mm G10/FR4} plates (\texttt{1380$\times$320~mm}, R=160, 10$\times$ Ø17.0 + $6\times 6$~mm Sikaflex groove) & \textbf{2 pcs} & Cast-in-place rigid keel bed over Recipe 4 (zero elastomeric creep under torque!) \\
+AISI 316L & 2$\times$ cold-drawn \textbf{Ø50.00~h7/h8} rudder stocks (1.78~m) + POM bearings (L=120/100) + M12 tie-bar + 10$\times$ backing plates $6\times 80\times 300$ + 4 Q5/Q3 chainplates + mast hardware & 1 lot & See \texttt{M26-leme\_usinagem\_solda\_50mm.pdf} and \texttt{M26-mastro\_aluminio\_ferragens.pdf} \\
+A4-80 Fasteners & 20$\times$ M16$\times$100 DIN 7991 \textbf{A4-80 w/ cert.} + Nyloc; 8$\times$ M12 + 6$\times$ M10 \textbf{A4-80}; 20$\times$ Ø32~mm G10 bushings; Sikaflex 291i (10 tubes) \& 295 UV (4 tubes) & 1 lot & Unified Ø17.0 (+0.2/0) holes, 90$^\circ$ Ø30$\times$8.8~mm countersink \\
+\bottomrule
+\end{tabularx}
+\caption{Master Bill of Materials (Version 3.0). Essential tools: track/circular saw, jigsaw, power planer, random-orbit sander, drill + HSS/Ø32 Forstner bits, 1~g digital scale, laser/water level, 20 bar clamps, 10 ratchet straps, and 20--150~N$\cdot$m torque wrench.}
+\end{table}
+
+\subsection{The 5 Official Epoxy Recipes (Post on Your Workshop Wall)}
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+\textbf{Recipe} & \textbf{Mix (after weighing Resin + Hardener on digital scale)} & \textbf{Consistency \& Application} & \textbf{Critical Rule} \\
+\midrule
+\textbf{1. Sealing / Wet-Out} & Neat epoxy (0\% filler) & Thin honey. 3$\times$ interior sealing and saturating \texttt{EBX300} / \texttt{RE190P}. & Stir 2~min scraping cup bottom and sides! \\
+\textbf{2. Structural Glue} & Epoxy + Colloidal silica + 20\% Milled fiber & Firm mayonnaise (non-sag). 1:8 / 1:12 scarfs, bonding stringers, frames, hull skins. & \textbf{ALWAYS} pre-wet both wood faces with neat epoxy first! \\
+\textbf{3. Structural Fillet} & Epoxy + Colloidal silica + 30\% Milled fiber & Stiff peanut butter (holds shape). Bulkhead-to-hull $R = 20$~mm fillets. & Apply \texttt{EBX300} corner tapes \textbf{wet-on-wet}! \\
+\textbf{4. Structural Bed / Bush.} & Epoxy + 50\% Milled glass fiber + Silica & Dense high-compression putty. \textbf{Cast-in-place leveling bed under G10 ($1.5\rightarrow 7.2$~mm)}, molding walls, bushings. & \textbf{NEVER} use fairing microballoons here! \\
+\textbf{5. Fairing Putty} & Epoxy + Microballoons (phenolic/glass) + 10\% Silica & Soft butter, easy sanding. Exterior hull fairing prior to barrier primer. & \textbf{NEVER} use for structural bonding! \\
+\bottomrule
+\end{tabularx}
+\caption{Epoxy mixing guide. Always weigh on a 1~g digital scale ($>3\%$ ratio error prevents full cure). Never mix $>300\text{--}400$~g in a tall cup — pour immediately into a shallow tray to prevent exothermic runaway.}
+\end{table}
+
+\newpage
+
+% ==================== PHASE 1 ====================
+\section{Phase 1 --- Cutting the 16 Frames (Q1--Q8 \& F0--F7), Notches, and Q8 Transom}
+
+\begin{dadosfase}[Phase 1 Summary --- First Cuts]
+\textbf{Time:} 25--40~h (1 day via CNC router using \texttt{M26-NESTING-2200x1600.dxf}; 4--5 days hand-lofted). \textbf{Materials:} 12 sheets 12~mm + 12 sheets 18~mm (incl. 36~mm Q8 and 3$\times$18 stem) + 2~kg neat epoxy. \textbf{Drawings:} \texttt{M26-frames1.pdf}, \texttt{M26-frames2.pdf}, \texttt{M26-LOFT.dxf}, and \texttt{M26-NESTING-2200x1600.dxf}.
+\end{dadosfase}
+
+\subsection{Master Table of the 16 Frames and Strongback Leg Lengths}
+All coordinates below already have the \textbf{10~mm hull planking deducted} (net wood cutting dimensions). Adding \textbf{F0 ($x=550$)}, extending \textbf{F6 ($x=6050$)} to sheer, and adding \textbf{F7 ($x=7280$)} caps real unsupported spans at \textbf{950~mm topsides} and \textbf{550~mm bottom}. The last column (\textbf{Leg}) is the exact temporary leg length from frame top to the strongback datum ($z_{\text{ref}} = 1,800$~mm):
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{@{}crrclrrrrrr@{}}
+\toprule
+\textbf{ID} & \textbf{$X$ (mm)} & \textbf{Thk.} & \textbf{Type} & \textbf{Role} & \textbf{$z_k$} & \textbf{$y_1 / z_1$} & \textbf{$y_2 / z_2$} & \textbf{$y_s / z_s$} & \textbf{$z_{\text{sup}}$} & \textbf{Leg ($z_{\text{ref}}$)} \\
+\midrule
+\textbf{F0} & 550 & 12~mm & Semi & Bow Semi-Frame (550~mm span) & 279 & 99/320 & 167/961 & 226/1605 & 1560 & \textbf{240~mm} \\
+\textbf{Q1} & 1100 & 12~mm & Full & Watertight Collision Bulkhead & 192 & 290/288 & 357/910 & 416/1556 & 1556 & \textbf{244~mm} \\
+\textbf{F1} & 1580 & 12~mm & Floor & Bow Floor Frame & 129 & 457/271 & 523/871 & 581/1518 & 560 & \textbf{1240~mm} \\
+\textbf{Q2} & 2050 & 12~mm & Full & Bow Berth Ring Bulkhead & 80 & 609/261 & 678/838 & 737/1485 & 1485 & \textbf{315~mm} \\
+\textbf{F2} & 2430 & 12~mm & Floor & Berth Floor Frame & 49 & 720/256 & 795/816 & 855/1461 & 520 & \textbf{1280~mm} \\
+\textbf{Q3} & 2810 & \textbf{18~mm} & Full & Mast Ring + Post + Q3 Chainplate & 25 & 817/253 & 902/797 & 964/1440 & 1440 & \textbf{360~mm} \\
+\textbf{F3} & 3180 & 12~mm & Floor & Cabin Entry Floor Frame & 9 & 894/250 & 995/782 & 1060/1422 & 340 & \textbf{1460~mm} \\
+\textbf{Q4} & 3550 & \textbf{18~mm} & Full & Fwd Keel / Galley Bulkhead & 1 & 954/248 & 1075/771 & 1144/1407 & 1407 & \textbf{393~mm} \\
+\textbf{F4} & 3980 & 12~mm & Floor & Central Keel Box-Floor & $-$1 & 1001/245 & 1151/762 & 1227/1393 & 220 & \textbf{1580~mm} \\
+\textbf{Q5} & 4400 & \textbf{18~mm} & Full & Aft Keel / Q5 Chainplate & 7 & 1023/244 & 1206/757 & 1291/1382 & 1382 & \textbf{418~mm} \\
+\textbf{F5} & 4880 & 12~mm & Floor & Head / Dinette Floor Frame & 26 & 1020/244 & 1247/757 & 1343/1374 & 220 & \textbf{1580~mm} \\
+\textbf{Q6} & 5350 & 12~mm & Full & Aft Pilothouse Bulkhead & 56 & 992/249 & 1265/763 & 1373/1370 & 1370 & \textbf{430~mm} \\
+\textbf{F6} & 6050 & 12~mm & Ring & Cockpit Ring Frame (to sheer) & 121 & 911/267 & 1256/781 & 1382/1373 & 1373 & \textbf{427~mm} \\
+\textbf{Q7} & 6750 & 12~mm & Full & Watertight Cockpit/Stern Bulkhead & 210 & 806/307 & 1210/812 & 1352/1385 & 1385 & \textbf{415~mm} \\
+\textbf{F7} & 7280 & 12~mm & Semi & Stern Semi-Frame (525~mm span) & 294 & 728/357 & 1156/843 & 1308/1400 & 1400 & \textbf{400~mm} \\
+\textbf{Q8} & 7800 & \textbf{36~mm} & Full & Transom (2$\times$18~mm laminated) & 387 & 670/422 & 1091/880 & 1251/1420 & 1420 & \textbf{380~mm} \\
+\bottomrule
+\end{tabular}
+\caption{Master table of the 16 structural frames (mm, net internal cut) + temporary strongback leg lengths ($z_{\text{ref}} = 1,800$~mm).}
+\end{table}
+
+\subsection{Step-by-Step Execution (Phase 1)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Cut all 16 profiles:} send \texttt{M26-NESTING-2200x1600.dxf} (and \texttt{M26-LOFT.dxf}) to a CNC router (standardized layers \texttt{CUT\_OUTER}, \texttt{CUT\_INNER}, \texttt{DOG\_BONE} $R=4.5$~mm for an Ø8~mm bit, and \texttt{ENGRAVE\_CL/DWL/LABEL}, 0 open polylines) \textbf{OR} loft manually from the table above and \texttt{M26-frames1/2.pdf}.
+  \item \textbf{Dry-check stringer notches:} verify ~1~mm glue clearance with actual timber offcuts: Keel \texttt{60×35}, Bottom \texttt{28×52} (routed at \texttt{0.36/0.77} clear of the 40~mm keel pad), Chine 1 \texttt{36×36}, \textbf{Topsides \texttt{30×60}}, Chine 2 \texttt{34×34}, Sheer \texttt{35×45}.
+  \item \textbf{Interior cutouts (Q2, Q3, Q4, Q5, Q6, F6):} always drill \textbf{minimum $R \ge 50$~mm corner radii} (Ø100~mm hole saw before jigsaw — never sharp 90$^\circ$ corners). \textbf{Do NOT cut Q1 or Q7} (solid watertight bulkheads).
+  \item \textbf{Laminate the 36~mm Q8 Transom:} wet-out two identical 18~mm pieces with neat epoxy, trowel 3~mm notched Recipe 2, press flat with temporary screws every 25~cm (remove after 24~h), and bond the internal \texttt{40×40~mm} perimeter frame.
+  \item \textbf{Mark reference lines:} ink \textbf{Centerline (CL)}, \textbf{Design Waterline ($z = 421$~mm)}, frame ID (\texttt{Q1--Q8}, \texttt{F0--F7}), and a \textbf{"BOW"} arrow on \textbf{both faces}.
+  \item \textbf{Attach temporary legs \& pre-seal:} screw (do not glue) two \texttt{40×70~mm} pine legs to each frame per the \textbf{Leg} column ($z_{\text{ref}} = 1,800$~mm), and apply \textbf{2 coats neat epoxy} to the forward face of \textbf{Q1} and aft face of \textbf{Q7} before closing watertight bays.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig01_corte_frames_e_entalhes.png}
+\caption{Phase 1: Detail of mast ring Q3 (18~mm) showing stringer notches, strongback legs to $z_{\text{ref}}=1800$~mm, 36~mm Q8 transom lamination, and prep checklist.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-frames1.png}
+\caption{Cutting reference (mm) — Frames F0, Q1, F1, Q2, F2, Q3, F3, and Q4 (\texttt{M26-frames1.pdf}).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-frames2.png}
+\caption{Cutting reference (mm) — Frames F4, Q5, F5, Q6, F6, Q7, F7, and Q8 (\texttt{M26-frames2.pdf}).}
+\end{figure}
+
+\begin{armadilha}[Common Phase 1 Mistakes]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{Double-deducting the 10~mm hull skin when lofting by hand:} the table and drawings \textbf{already deduct 10~mm}.
+  \item \textbf{Accepting undersized 10~mm plywood:} micrometer your batch upon delivery — actual thickness must be $\ge 9.6$~mm to preserve ISO 12215-5 structural margins.
+\end{itemize}
+\end{armadilha}
+
+\newpage
+
+% ==================== PHASE 2 ====================
+\section{Phase 2 --- Building the Strongback and Setting Up the 16 Inverted Frames}
+
+\begin{dadosfase}[Phase 2 Summary --- The Backbone of Hull Accuracy]
+\textbf{Time:} 15--20~h. \textbf{Materials:} 2 straight \texttt{50×150 mm × 8.0 m} beams, 8 legs \texttt{70×70 mm}, cross-braces \texttt{50×100 mm}, 6$\times$90~mm screws, laser or clear water level, 0.8~mm nylon centerline string. \textbf{Tolerances:} level $\pm 1$~mm; lateral CL $\pm 2$~mm; diagonals $\le 5$~mm.
+\end{dadosfase}
+
+\subsection{Step-by-Step Execution (Phase 2)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Rigid strongback:} assemble two parallel \texttt{50×150 mm × 8.0 m} beams spaced \textbf{700~mm} on center, cross-braced every 1.2~m on four braced trestles (beam tops \textbf{600--700~mm} off the floor).
+  \item \textbf{Dead-level and anchored:} level both beams lengthwise and transversely to $\pm 1$~mm with a laser/water level and \textbf{anchor the legs to the shop floor} so nothing shifts during planking.
+  \item \textbf{Centerline and 16 stations:} tension a 0.8~mm nylon centerline string ($x=0\text{--}7,850$~mm). Measuring continuously from $x=0$ at the bow, square across all 16 stations: \texttt{550, 1100, 1580, 2050, 2430, 2810, 3180, 3550, 3980, 4400, 4880, 5350, 6050, 6750, 7280, 7800 mm}.
+  \item \textbf{Set the 11 full-height frames first (F0, Q1--Q8, F6, F7):} stand inverted on their legs (bottom facing up). Align the \textbf{forward face} of F0--Q4 and the \textbf{aft face} of Q5--Q8 on the station lines to simplify beveling.
+  \item \textbf{Plumb, align, and check diagonals:} plumb $\pm 1$~mm, center on string $\pm 2$~mm, and measure opposite diagonals (Port Q1 $\leftrightarrow$ Stbd Q8 vs. Stbd Q1 $\leftrightarrow$ Port Q8) until $|D_1 - D_2| \le 5$~mm.
+  \item \textbf{Set the 5 floor frames (F1--F5):} install on their long legs (\texttt{1240--1580 mm}) and run a 3~m flexible batten across keel and Chine 1 to confirm fair, step-free curves.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig02_picadeiro_14_frames_invertido.png}
+\caption{Phase 2: Strongback elevation and plan with inverted frames, leg heights (mm), tensioned centerline, and diagonal check $D_1 = D_2$.}
+\end{figure}
+
+\begin{checkfase}[Phase 2 Checklist]
+$\square$ Strongback dead-level ($\pm 1$~mm) and anchored \quad $\square$ All 16 frames plumb at exact $X$ stations \quad $\square$ Diagonals $|D_1 - D_2| \le 5$~mm \quad $\square$ 3~m batten fairs smoothly across all chines.
+\end{checkfase}
+
+\newpage
+
+% ==================== PHASE 3 ====================
+\section{Phase 3 --- 1:12 Timber Scarfs, Laminated Stem, Continuous Stringers, and Beveling}
+
+\begin{dadosfase}[Phase 3 Summary --- Continuous Longitudinal Skeleton]
+\textbf{Time:} 40--55~h. \textbf{Materials:} all Phase 0 solid timber strips (\texttt{60×35}, \texttt{28×52}, \texttt{30×60}, \texttt{36×36}, \texttt{34×34}, \texttt{35×45}), ~6~kg epoxy + silica/milled fiber, A4 stainless screws \texttt{4.5×50~mm}. \textbf{Drawing:} \texttt{M26-structure.pdf}.
+\end{dadosfase}
+
+\subsection{Step-by-Step Execution (Phase 3)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{1:12 Timber scarfs (full 8.0~m lengths):} cut \textbf{1:12} scarf bevels ($L = 12 \times \text{thickness}$: 340~mm for 28~mm; 360~mm for 30~mm; 430~mm for 36~mm), pre-wet, glue with Recipe 2 over poly sheeting, and clamp 24~h. \textbf{Stagger adjacent scarfs by at least 1.2~m!}
+  \item \textbf{Laminated Stem (3$\times$18~mm CNC) and Inner Keel (\texttt{60 × 35~mm}):} laminate the three 18~mm stem layers from \texttt{M26-LOFT.dxf} ($x=0 \rightarrow 1100$ through F0) with Recipe 2; laminate the centerline inner keel from \textbf{two \texttt{18 × 60~mm} strips} bent into all 16 frame notches with Recipe 2 + 2 stainless screws per frame.
+  \item \textbf{Install stringers symmetrically (Port \& Stbd together in exact order):}
+    \begin{enumerate}[label=\alph*),leftmargin=1.5em,itemsep=1pt]
+      \item \textbf{1st Sheer clamps (\texttt{35×45~mm}):} lock upper perimeter F0--Q8 into the stem;
+      \item \textbf{2nd Chine 1 (\texttt{36×36~mm}) and Chine 2 (\texttt{34×34~mm}):} glue into all notches (Chine 1 also on F1--F5);
+      \item \textbf{3rd Bottom Stringers (\texttt{28×52~mm}, 2/side, routed at \texttt{0.36/0.77} clear of the keel pad) and Topside Stringers (\texttt{30×60~mm}, 2/side):} bond into all 16 frames flush with the outer frame perimeter.
+    \end{enumerate}
+  \item \textbf{Beveling (Fairing the Framework):} after 24~h cure, lay a straight aluminum bar transversely from chine to keel/sheer at every frame. Plane and sand (P40) all sharp corners on chines, stringers, and bulkhead edges until the bar makes \textbf{100\% flat contact across the full timber width}. Check longitudinally with a 3~m batten.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig03_longarinas_scarf_e_beveling.png}
+\caption{Phase 3: 1:12 timber scarfing, symmetrical Port/Stbd installation sequence, and straightedge beveling technique.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-structure.png}
+\caption{Master structural plan (\texttt{M26-structure.pdf}) — longitudinal profile, 16-frame spacing, deviated bottom stringers (\texttt{28×52}), and topside stringers (\texttt{30×60}).}
+\end{figure}
+
+\newpage
+
+% ==================== PHASE 4 ====================
+\section{Phase 4 --- Cutting and 1:8 Scarfing the 3 Hull Panels (10~mm $K \equiv 0$)}
+
+\begin{dadosfase}[Phase 4 Summary --- Six Full-Length Developable Hull Panels]
+\textbf{Time:} 25--35~h. \textbf{Materials:} 16 sheets 10~mm marine plywood (2200$\times$1600~mm), 4~kg epoxy + silica, heavy poly sheeting, 4 straight clamping cauls. \textbf{Drawings:} \texttt{M26-panels\_hull.pdf} and \texttt{M26-NESTING-2200x1600.dxf}.
+\end{dadosfase}
+
+\subsection{Exact Panel Dimensions (0.000~mm Geometric Warp)}
+Build \textbf{2 mirrored sets (Port \& Starboard)} by joining 4 sheets of 10~mm plywood with \textbf{1:8 scarfs (80~mm overlap)}:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Panel 1 --- Bottom (10~mm):} $7,605 \times 1,064$~mm ($5.52$~m$^2$/side; $R_{\min} = 6.95$~m).
+  \item \textbf{Panel 2 --- Lower Topside (10~mm):} $7,992 \times 684$~mm ($4.31$~m$^2$/side; $R_{\min} = 2.68$~m).
+  \item \textbf{Panel 3 --- Upper Topside (10~mm):} $7,996 \times 750$~mm ($4.83$~m$^2$/side; $R_{\min} = 8.08$~m).
+\end{itemize}
+
+\subsection{Batch 1:8 Scarfing Technique}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Cut sub-panels:} CNC users cut directly from \texttt{M26-NESTING-2200x1600.dxf} (already split with 1:8 scarf allowances); hand builders rip rectangular blanks (1,120 / 760 / 800~mm wide) and cut final curves after scarfing.
+  \item \textbf{Batch 1:8 beveling (80~mm wide in 10~mm ply):} stack 4 sheets on the bench edge \textbf{stepped back exactly 80~mm each}, clamp firmly, and plane/sand P60 across the stack until ply glue lines appear straight and parallel.
+  \item \textbf{Non-slip gluing:} cover bench with poly film, pre-wet scarfs with neat epoxy, spread Recipe 2, align with a straightedge, \textbf{drive 2 headless finish nails outside the cut line} to prevent sliding, and clamp under poly + caul + weights for 24~h.
+  \item \textbf{Final trim (if hand-lofted):} transfer 500~mm ordinates from \texttt{M26-panels\_hull.pdf}, fair with a batten, and cut with \textbf{+15~mm edge margin} for flush trimming after installation.
+  \item \textbf{Pro tip — Bench pre-sealing:} since the hull interior receives \textbf{no full-sheet cloth}, roll \textbf{2 coats of neat epoxy on the inside face} while panels lie flat on the bench (mask 40~mm glue strips with tape, or sand P80 prior to bonding).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig04_scarf_1para8_paineis_10mm.png}
+\caption{Phase 4: Batch 1:8 scarfing (80~mm overlap) of four 10~mm sheets with registration nails to prevent slippage during cure.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-panels_hull.png}
+\caption{Exact 500~mm ordinate table for all three 10~mm developable hull panels (\texttt{M26-panels\_hull.pdf}).}
+\end{figure}
+
+\newpage
+
+% ==================== PHASE 5 ====================
+\section{Phase 5 --- Hull Planking and Bonding (Exact 3-Panel Sequence)}
+
+\begin{dadosfase}[Phase 5 Summary --- Closing the Hull]
+\textbf{Time:} 35--45~h (2 builders recommended during panel placement). \textbf{Materials:} 6 scarfed 10~mm panels, ~10~kg epoxy + silica/milled fiber, 400 temporary \texttt{3.5×35~mm} drywall screws + plywood washer pads, 10 ratchet straps.
+\end{dadosfase}
+
+\subsection{Mandatory Sequence (Upper Topside $\rightarrow$ Lower Topside $\rightarrow$ Bottom)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Bottom-up inverted sequence:} bond \textbf{1st Upper Topside $\rightarrow$ 2nd Lower Topside $\rightarrow$ 3rd Bottom}, trimming each chine flush before landing the next panel and closing the bottom horizontally on top.
+  \item \textbf{Dry-fit:} strap the \textbf{Upper Topside} panels from midships (Q4--Q5) toward bow and stern, confirm effortless cold seating against all \texttt{30×60} stringers/chines, and pencil all glue lines from inside.
+  \item \textbf{Bond 1st pair (Upper Topside):} pre-wet lines and frames with neat epoxy, lay a 6~mm bead of Recipe 2, strap tight, and drive \textbf{temporary screws every 15--20~cm through small plywood washer pads} for easy removal. Clean squeeze-out immediately.
+  \item \textbf{Flush-trim and bond 2nd pair (Lower Topside):} after 24~h, remove 100\% of temporary screws, plane the Chine 2 overhang flush to the lower topside angle, and repeat dry-fit + bonding.
+  \item \textbf{Flush-trim and close 3rd pair (Bottom):} after 24~h, pull screws, trim Chine 1 flush, and bond the two \textbf{Bottom} panels meeting neatly along the \texttt{60×35~mm} inner keel and stem.
+  \item \textbf{Remove 100\% of temporary screws \& radius edges:} pull every drywall screw, fill pinholes with Recipe 2, and plane/sand \textbf{Chine 1, Chine 2, Centerline Keel, and Stem} to a smooth \textbf{$R = 12\text{--}15$~mm external radius} so \texttt{EBX300} wraps bubble-free.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig05_fechamento_colagem_casco_10mm.png}
+\caption{Phase 5: Mandatory inverted planking sequence (1st Upper Topside, 2nd Lower Topside, 3rd Bottom), temporary screw-pad detail, and $R = 14$~mm corner rounding.}
+\end{figure}
+
+\begin{armadilha}[Never Leave Carbon-Steel Screws Inside the Hull]
+Drywall screws corrode, expand, and split epoxy laminates. \textbf{Remove 100\% of them after 24~h} — structural epoxy, internal fillets, and external fiberglass carry all permanent loads.
+\end{armadilha}
+
+\newpage
+
+% ==================== PHASE 6 ====================
+\section{Phase 6 --- External Hull Sheathing (100\% $\pm 45^\circ$ Biaxial \texttt{EBX300} + Epoxy)}
+
+\begin{dadosfase}[Phase 6 Summary --- Waterproof Structural Armor]
+\textbf{Time:} 30--40~h (best with 2 people). \textbf{Materials:} ~105~m$^2$ stitched $\pm 45^\circ$ biaxial \textbf{EBX300} (300~g/m$^2$, \textbf{NO CSM mat}), ~38~kg neat epoxy (Recipe 1), 40~m$^2$ peel-ply, plastic squeegees, fin rollers.
+\end{dadosfase}
+
+\subsection{Exact External Lamination Schedule (100\% \texttt{EBX300})}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Topsides (Lower \& Upper) and Q8 Transom:} \textbf{2 full layers} of \texttt{EBX300} ($600$~g/m$^2$).
+  \item \textbf{Full Bottom (wrapping 10~cm above Chine 1):} \textbf{3 layers} of \texttt{EBX300} ($900$~g/m$^2$).
+  \item \textbf{Twin Keel Zones ($x = 2,750\text{--}4,550$~mm, $y = \pm 300\text{--}820$~mm):} \textbf{+2 extra stepped layers} (+10~cm stagger) = \textbf{5 layers of \texttt{EBX300} ($1,500$~g/m$^2$)} beneath the keel moldings.
+  \item \textbf{Linear tape reinforcements:} +1 strip of 200~mm cut \texttt{EBX300} along centerline keel, stem, Chine 1, Chine 2, and transom edges.
+\end{itemize}
+
+\subsection{Clean Wet-on-Wet + Peel-Ply Workflow}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Prep:} sand hull P80, vacuum, wipe with acetone, and roll \textbf{1 thin seal coat} of neat epoxy.
+  \item \textbf{Pre-cut dry panels:} lay \texttt{EBX300} transversely from sheer to sheer in 1.27~m drops with \textbf{50~mm overlaps}; store pre-cut rolls on PVC pipes before mixing resin.
+  \item \textbf{1st layer wet-out:} drape dry cloth, pour epoxy along the keel, squeegee downward until 100\% translucent (no white dry spots, no glossy puddles), and bubble-roll all chines.
+  \item \textbf{2nd \& 3rd layers wet-on-wet:} apply each subsequent layer at the firm tack stage (3--5~h) for primary chemical bonding without sanding.
+  \item \textbf{Keel patches (layers 4 \& 5) + mandatory peel-ply:} lay the two keel patches (\texttt{1800×520} and \texttt{1600×460~mm}) and squeegee \textbf{peel-ply} over the final wet coat — this flattens biaxial stitching, eliminates amine blush, and cuts fairing sanding by ~70\%.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig06_laminacao_externa_casco.png}
+\caption{Phase 6: External 100\% $\pm 45^\circ$ biaxial \texttt{EBX300} layup map (5$\times$ keel zone, 3$\times$ bottom, 2$\times$ topsides) and wet-on-wet peel-ply sequence.}
+\end{figure}
+
+\newpage
+
+% ==================== PHASE 7 ====================
+\section{Phase 7 --- External Keel Molding ($h = 26$~mm) and Cast-in-Place G10 Rigid Bed --- Still Inverted}
+
+\begin{dadosfase}[Phase 7 Summary --- ZERO Hull Cutouts and ZERO Elastomer Under Bolt Preload]
+\textbf{Why now (inverted)?} Gravity turns the bottom into a flat workbench to mold the recess and cast the \textbf{10~mm G10/FR4 rigid bed} dead-flat ($\le 0.3$~mm/300~mm), absorbing the 5.7~mm conical bottom twist! \textbf{Time:} 12--16~h. \textbf{Materials:} oblong template from \texttt{M26-LOFT.dxf}, 26~mm structural PVC foam (or plywood), 2$\times$ \textbf{10~mm G10/FR4 plates} (\texttt{1380$\times$320~mm}, $R=160$), 4~kg Recipe 4 epoxy putty, 3.5~m$^2$ \texttt{EBX300}, and the \textbf{face-machined steel flange ($16.0\pm 0.2$~mm)} wrapped in release film.
+\end{dadosfase}
+
+\subsection{Exact External Oblong Molding Dimensions (2 Symmetrical Sides)}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Hull position:} centerline at \textbf{$y = \pm 560$~mm}, from \textbf{$x = 2,925$~mm} to \textbf{$x = 4,305$~mm} (verify Port/Stbd symmetry from CL and Q8).
+  \item \textbf{Inner recess:} oblong \textbf{1,386 $\times$ 326~mm} ($R_{\text{int}} = 163$~mm — uniform \textbf{3~mm perimeter clearance} around the 1380$\times$320~mm flange for sealing).
+  \item \textbf{Flat rim:} \textbf{40~mm} wide ($R_{\text{ext}} = 203$~mm), height \textbf{$h = 26$~mm} (= \textbf{10~mm G10 bed + 16~mm machined flange} $\Rightarrow$ 100\% flush, plus local cast leveling thickness).
+  \item \textbf{Hydrodynamic outer bevel:} \textbf{60~mm} fairing ramp tapering to zero ($R_{\text{bevel}} = 263$~mm).
+\end{itemize}
+
+\subsection{Step-by-Step Cast-in-Place Leveling Bed (Absorbing the 5.7 mm Conical Twist)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Bond the 26~mm ring:} mark $y = \pm 560$~mm and contours ($R=163, 203, 263$~mm) using \texttt{M26-LOFT.dxf}. Cut the 26~mm structural PVC foam (H80/H100) or plywood ring and bond with Recipe 2.
+  \item \textbf{Outer bevel \& glassing (do NOT wrap 90$^\circ$ corners):} shape the 60~mm outer ramp ($26 \rightarrow 0$~mm). Lay \textbf{2 layers of \texttt{EBX300} ONLY over the outer ramp and top rim}, stopping cleanly at the upper inner edge; coat the 26~mm vertical inner wall with 2~mm of \textbf{Recipe 4} putty (zero air bubbles).
+  \item \textbf{Why cast a variable-thickness bed ($1.5 \rightarrow 7.2$~mm)?} Because the conical hull bottom deadrise changes from $14.61^\circ$ at $x=2,925$ to $12.58^\circ$ at $x=4,305$ (mean $13.7^\circ$), a flat 320~mm-wide plate encounters \textbf{5.7~mm of diagonal geometric twist}. A thin uniform glue line would leave voids!
+  \item \textbf{Cast-in-Place G10/FR4 10~mm Rigid Bed Procedure:}
+    \begin{enumerate}[label=\alph*),leftmargin=1.5em,itemsep=1pt]
+      \item \textbf{Reference shims:} dry-fit the face-machined steel flange inside the recess on 3--4 thin G10 shims (`1.5 mm`) at the highest hull points, verifying with a straightedge and inclinometer that the top sits dead-flat at the mean \textbf{$13.7^\circ$} plane ($\le 0.3$~mm/300~mm). Measure maximum gap at low corners (~`5.5–7.2 mm`).
+      \item \textbf{Structural Recipe 4 bed:} remove the flange, sand (P60) and acetone-wipe the recess floor and bottom of the \textbf{10~mm G10 plate}. Spread generous \textbf{Recipe 4 (epoxy + 50\% milled glass fibers + silica — NEVER microballoons!)} across the recess, piling heavier in the low corners (~`7.5 mm`) and lighter at high corners (~`2 mm`).
+      \item \textbf{Flat pressing:} place the \textbf{10~mm G10/FR4 plate} (\textbf{with the $6\times 6$~mm perimeter Sikaflex groove facing UP!}) onto the wet putty and \textbf{press down using the release-wrapped machined steel flange} until solidly seated on the `1.5 mm` reference shims.
+      \item \textbf{Clean squeeze-out \& cure 48~h:} remove squeezed excess (ensuring 100\% solid void-free fill). After 48~h lift off the wrapped flange: underneath, Recipe 4 copies the exact 5.7~mm conical twist; on top, the G10 forms a \textbf{dead-flat rigid anvil ($\le 0.3$~mm/300~mm)} flush with the molding once the 16~mm flange bolts down!
+    \end{enumerate}
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig07_moldura_externa_quilha_passo_a_passo.png}
+\caption{Phase 7: External keel molding ($h = 26$~mm) and cast-in-place 10~mm G10/FR4 rigid bed over Recipe 4 ($1.5\rightarrow 7.2$~mm) + external $6\times 6$~mm Sikaflex groove.}
+\end{figure}
+
+\newpage
+
+% ==================== PHASE 8 ====================
+\section{Phase 8 --- Fairing, Longboarding, and Exterior Hull Painting}
+
+\begin{dadosfase}[Phase 8 Summary --- Yacht Finish While Inverted]
+\textbf{Time:} 45--60~h. \textbf{Materials:} 8~kg epoxy + 8~kg fairing microballoons, P60/P120/P220 sandpaper, 4~L epoxy barrier primer, 4~L 2-part navy PU topcoat, 3~L antifouling.
+\end{dadosfase}
+
+\subsection{Step-by-Step Execution (Phase 8)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Fairing putty (Recipe 5):} trowel butter-consistency epoxy + microballoons with a 30~cm plastic blade across laps, chines, and lows.
+  \item \textbf{80~cm Longboard X-sanding at 45$^\circ$:} mist a black spray \textit{guide coat} and longboard diagonally (P60 $\rightarrow$ P120 $\rightarrow$ P220), filling remaining low spots without ever sanding into the glass weave.
+  \item \textbf{Epoxy barrier primer (4 coats):} apply 4 cross-coats across the entire hull; light-sand P220/P320 after final coat.
+  \item \textbf{Waterline striping (DWL $z = 421$~mm):} lock a laser level at \textbf{$z_{\text{plot}} = 1,800 - 421 = 1,379$~mm above the strongback top}, project around the hull, and tape with blue 3M fine-line tape (+40~mm boot-top margin).
+  \item \textbf{Topcoat \& antifouling:} apply 3 coats navy 2-part PU above DWL (\textit{roll-and-tip} or HVLP) and 2 coats antifouling below DWL. \textbf{CRITICAL:} mask the entire G10 plate face inside the keel molding — \textbf{no antifouling inside the recess!}
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig08_fairing_pintura_dwl.png}
+\caption{Phase 8: 80~cm longboard sanding at 45$^\circ$ and complete exterior barrier/topcoat sequence prior to turnover.}
+\end{figure}
+
+\newpage
+
+% ==================== PHASE 9 ====================
+\section{Phase 9 --- Safe Hull Turnover and Padded Cradle}
+
+\begin{dadosfase}[Phase 9 Summary --- Turning the Hull]
+\textbf{Turnover weight:} $\sim$640--680~kg (10~mm hull + 16 frames + stringers + glass + paint). \textbf{Crew:} 6--8 helpers \textbf{OR} two 1.5~t chain hoists + 3 helpers. \textbf{Time:} 1 morning (3--4~h).
+\end{dadosfase}
+
+\subsection{Safe Step-by-Step Turnover}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Temporary sheer cross-bracing:} screw three \texttt{50×50~mm} braces across the sheer at \textbf{Q3, Q5, and Q7}.
+  \item \textbf{Padded cradle:} build 3 low carpet/EVA-padded hull cradles matching the bottom vee at \textbf{Q2, Q5, and Q7}, and place old mattresses/tires alongside the hull.
+  \item \textbf{Release strongback:} unscrew all 16 frame legs from the strongback and slide the strongback clear.
+  \item \textbf{Wide polyester slings ($\ge 75$~mm, 2~t):} pass two wide lifting straps under strong bulkheads \textbf{Q3 ($x=2.81$~m)} and \textbf{Q6 ($x=5.35$~m)} — never wire or chains against fresh paint.
+  \item \textbf{Two-stage controlled roll:} lift ~40~cm, roll smoothly to 90$^\circ$ onto the mattresses, re-rig slings from the opposite side, complete to 180$^\circ$, settle onto the padded cradle, verify level DWL, and then remove remaining temporary legs.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig09_viragem_casco_berco.png}
+\caption{Phase 9: 4-step safe hull turnover (~650~kg) — sheer bracing, wide straps, controlled roll, and padded cradle.}
+\end{figure}
+
+\newpage
+
+% ==================== PHASE 10 ====================
+\section{Phase 10 --- Internal Fillets \& Tapes (\texttt{EBX300}), Keel Grid, and Watertight Compartments}
+
+\begin{dadosfase}[Phase 10 Summary --- Corner Tapes + Epoxy Sealing (No Full Internal Cloth)]
+\textbf{Time:} 35--45~h. \textbf{Materials:} ~22~kg epoxy + silica/milled fiber, ~52~m$^2$ \texttt{EBX300} cut into 150/200/250~mm tapes, 15/25~cm Peel-Ply Tape, 4 hardwood boards \texttt{20×180×1420~mm}, 4 girders \texttt{40×40~mm}, 6 floors \texttt{80×100~mm}, 20 Ø32~mm G10 bushings, 3 Ø150~mm watertight inspection hatches. \textbf{Drawing:} \texttt{M26-cadastes\_e\_fixacao\_quilha.pdf}.
+\end{dadosfase}
+
+\subsection{Part A: Structural Corner Fillets + \texttt{EBX300} Tapes and Interior Sealing}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Sand (P80) only the corner bonding zones and vacuum thoroughly.
+  \item Cut non-fraying \textbf{150~mm, 200~mm, and 250~mm} tapes from stitched $\pm 45^\circ$ \texttt{EBX300}.
+  \item Pull \textbf{$R = 20$~mm structural fillets (Recipe 3)} along all 16 frame-to-hull/stringer joints, inner stem, and watertight boundaries.
+  \item \textbf{Wet-on-wet}, cover every fillet with \textbf{2 \texttt{EBX300} tapes} (\texttt{150 + 200~mm}) on standard frames and \textbf{3 tapes (\texttt{150 + 200 + 250~mm})} on high-load bulkheads \textbf{Q3, Q4, F4, Q5, and Q8}, topped with 15/25~cm Peel-Ply Tape.
+  \item \textbf{Local reinforcements only on flat panels:} lay \textbf{1 local layer of \texttt{EBX300}} solely in the \textbf{bow slamming bottom (Q1--Q3)} and \textbf{over the 40~mm keel pad (Q4--Q5)}. Complete \textbf{3 total coats of neat epoxy} across all remaining interior surfaces.
+\end{enumerate}
+
+\subsection{Part B: Slotless Internal Keel Grid (40~mm Solid Base + G10 Bushings + \texttt{80×100} Floors)}
+Follow \texttt{M26-cadastes\_e\_fixacao\_quilha.pdf} (Panel 3):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{40~mm solid base (Port \& Stbd, $x = 2,920\text{--}4,340$~mm, $y = \pm 380\text{--}740$~mm):} bond one 10~mm plywood doubler + two acetone-wiped \texttt{20×180×1420~mm} dense hardwood boards (solid total = \textbf{40~mm}).
+  \item \textbf{Precision drilling \& 10 Ø32~mm G10 bushings per keel:}
+    \begin{enumerate}[label=\alph*),leftmargin=1.5em,itemsep=1pt]
+      \item Clamp the 16~mm steel flange into the molding from below as a drill jig and drill \textbf{10 Ø6~mm pilot holes} straight up through G10 and the 40~mm base;
+      \item Remove the flange and bore wood holes to \textbf{Ø32~mm} (Forstner bit perpendicular to the G10 face);
+      \item Bond solid \textbf{Ø32~mm G10 bushings} (or cast solid Recipe 4 plugs) through the 40~mm base and cure 24~h;
+      \item Refit the flange below and drill the \textbf{unified final Ø17.0 (+0.2/0)~mm holes} cleanly through the center of each bushing.
+    \end{enumerate}
+  \item \textbf{\texttt{40×40} Girders + 3 \texttt{80×100} Floors to Chine 1:} bond two \texttt{40×40~mm} longitudinal girders along the base edges + \textbf{3 deep \texttt{80×100~mm} transverse floors} placed \textbf{between the 5 M16 pairs} ($x = 3,270, 3,750, 4,230$~mm, leaving $\ge 160$~mm torque-wrench clearance), extending from centerline all the way to Chine 1! Bore epoxy-sealed \textbf{Ø25~mm limber holes} near CL draining to the 12~V bilge sump, then fillet and double-tape all joints with \texttt{EBX300}.
+\end{enumerate}
+
+\subsection{Part C: Watertight Flotation Compartments ($FS = 2.76\times$)}
+Hermetically seal (fillets + 2$\times$ \texttt{EBX300} + 3$\times$ neat epoxy) the 3 buoyancy compartments: \textbf{Forepeak forward of Q1 ($0.78$~m$^3$)}, \textbf{Under-berth side lockers ($0.85$~m$^3$)}, and \textbf{Lazarette aft of Q7 ($1.15$~m$^3$)} — total \textbf{$2.78$~m$^3$ ($2,850$~kg net buoyancy)}. Install one Ø150~mm O-ring screw deck plate per compartment.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig10_grelha_interna_quilhas_e_estanques.png}
+\caption{Phase 10: Isolating Ø32~mm G10 bushings (using the flange as jig) and map of the 3 watertight compartments ($2.78$~m$^3$).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-cadastes_e_fixacao_quilha.png}
+\caption{Executive drawing \texttt{M26-cadastes\_e\_fixacao\_quilha.pdf} — Panels 3 \& 4 for Phase 10; Panels 1 \& 2 for Phase 13.}
+\end{figure}
+
+\newpage
+
+% ==================== PHASE 11 ====================
+\section{Phase 11 --- Panoramic Interior, Deck, Self-Draining Cockpit, and Pilothouse}
+
+\begin{dadosfase}[Phase 11 Summary --- Fit Out the Interior Before Closing the Roof]
+\textbf{Time:} 85--110~h. \textbf{Materials:} 8 sheets 10~mm + 5 sheets 6--9~mm, \texttt{30×55} beams, \texttt{35×60} carlings, \texttt{80×100} post, ~18~kg epoxy, \textbf{35~m$^2$ \texttt{RE190P}} + \textbf{10~m$^2$ \texttt{EBX300}}, 10~mm polycarbonate (ISO 12216), Sikaflex 295 UV + Primer 209D, 4 Ø50~mm scuppers. \textbf{Drawings:} \texttt{M26-LO\_Color.pdf} and \texttt{M26-panels\_deck\_pilothouse.pdf}.
+\end{dadosfase}
+
+\subsection{Smart-Order Execution}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Interior joinery (with open overhead access):}
+    \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+      \item Build the \textbf{cabin sole} at $z = 220$~mm with removable bilge and M16 inspection hatches;
+      \item Install the \textbf{double bow berth} ($2,150 \times 2,100$~mm between Q1--Q3, $z = 720$~mm) and the \textbf{\texttt{80×100~mm} mast compression post} at Q3 ($x = 2,810$~mm);
+      \item \textbf{Port ($-Y$):} enclosed \textbf{head} at entry (Q5--Q6, $950\times 900$~mm, 1.95~m headroom, \texttt{1$\times$ RE190P} waterproof shower pan, dry Porta-Potti) + \textbf{galley forward} (Q4--Q5: sink, counter, 2-burner gimbaled stove);
+      \item \textbf{Starboard ($+Y$, 100\% open):} $2,100$~mm dinette/3rd berth + folding table + forward nav station. Mount the \textbf{100~L baffled water tank} and ventilated \textbf{LiFePO4 12V 200Ah battery box} under the starboard settee (maintains $+0.75^\circ$ static balance);
+      \item Prime and paint the interior (2 coats satin white epoxy + PU varnish on trim) before closing the deck.
+    \end{itemize}
+  \item \textbf{Deck framing, 10~mm Deck, and Self-Draining Cockpit:}
+    \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+      \item Bond \texttt{30×55} deck beams (@ 450~mm), \texttt{35×60} carlings, and the solid hardwood mast-step block (\texttt{40×300×300~mm}) directly atop the Q3 post;
+      \item Build the \textbf{cockpit sole} at $z = 680$~mm (2~cm aft slope), side benches (sealed \textbf{LPG locker} under port bench with overboard Ø25~mm bottom drain — ISO 10239), and \textbf{4 Ø50~mm transom scuppers} (ISO 11812);
+      \item Bond foredeck and side decks (10~mm), radius the deck-hull joint ($R=12$~mm), and apply \textbf{3 local \texttt{EBX300} reinforcements}: (i) 150~mm tape along sheer, pilothouse base, and cockpit corners; (ii) \textbf{1$\times$ \texttt{EBX300}} across the cockpit sole; and (iii) \textbf{1$\times$ \texttt{EBX300}} at bow roller and mast step. Finish the entire deck/cockpit with \textbf{1$\times$ \texttt{RE190P}} ($\sim$190~g/m$^2$).
+    \end{itemize}
+  \item \textbf{Pilothouse (10~mm) and Overhanging Roof:} erect the two sides (\texttt{2450×820~mm}), raked windshield (\texttt{2060/1720~mm} with \textbf{two $620\times 450$~mm $R=30$ front cutouts}), and aft companionway bulkhead (high watertight sill at $z = 1,020$~mm). Cap with roof (\texttt{2330×1720~mm}, 33~cm aft overhang), tape seams with \texttt{EBX300}, glass externally with \textbf{1$\times$ \texttt{RE190P}}, and paint white marine PU (+ non-skid on walkways).
+  \item \textbf{10~mm Polycarbonate Windows (ISO 12216) and 18~mm Washboard:} cut UV-stabilized 10~mm polycarbonate +35~mm oversized ($R=30$~mm), clean with isopropyl alcohol (\textbf{NEVER acetone/thinner!}), apply \textbf{Sika Primer 209D} + 5~mm \textbf{Sikaflex 295 UV}, and fasten M5 screws through \textbf{Ø8~mm oversized holes (+3~mm thermal clearance)} without crushing the 5~mm bed. Fit the \textbf{18~mm storm washboard} (\texttt{M26-LOFT.dxf}) in EPDM-gasketed tracks ($\phi_D = 98^\circ$).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig11_conves_pilothouse_interior_haber660.png}
+\caption{Phase 11: Interior-before-deck assembly sequence and watertight 10~mm polycarbonate glazing cross-section (ISO 12216).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-LO_Color.png}
+\caption{Panoramic interior plan and elevation (\texttt{M26-LO\_Color.pdf}) — verify port head/galley and starboard dinette/tanks/battery placement.}
+\end{figure}
+
+\newpage
+
+% ==================== PHASE 12 ====================
+\section{Phase 12 --- Twin Keels (460~kg/side), External Rudders (Ø50~mm), 25" XL Outboard, and Platform}
+
+\begin{dadosfase}[Phase 12 Summary --- Appendages and Sealed Transom]
+\textbf{Time:} 45--60~h (excluding steel fab/machining). \textbf{Materials:} 2 fabricated keels (460~kg/side), 20$\times$ M16$\times$100 DIN 7991 \textbf{A4-80 w/ batch cert.} + Nyloc + G10 washers, 10 backing plates $6\times 80\times 300$, 8 tubes Sikaflex 291i, Tef-Gel, 2$\times$ 0.5~kg Zn anodes, 2 cold-drawn 316L \textbf{Ø50.00~h7/h8} rudder stocks + POM bearings, M12 tie-bar, 15~HP 2T 25" XL outboard + vertical rail + 2-level platform. \textbf{Drawings:} \texttt{M26-appendages.pdf}, \texttt{M26-leme\_usinagem\_solda\_50mm.pdf}, \texttt{M26-popa\_motor\_plataforma.pdf}.
+\end{dadosfase}
+
+\subsection{Part A: Steel Fabrication and Rigid Mounting of the Twin Keels}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{CNC cutting and $86.3^\circ\pm 0.5^\circ$ welding:} cut two 20~mm ASTM A36 blades and two \textbf{18~mm} flange blanks (2~mm machining allowance). Bevel hydrodynamic blade edges 65~mm ($\sim 17^\circ$) and prep a double $45^\circ\pm 5^\circ$ weld bevel (2~mm root face). Back-step weld full-penetration E7018 at \textbf{$86.3^\circ\pm 0.5^\circ$} (verify real bulb splay with a jig) and run \textbf{100\% PT/UT NDT}.
+  \item \textbf{Post-weld face-machining, drilling, and lead pour:} machine flange flat to \textbf{$16.0\pm 0.2$~mm ($\le 0.3$~mm/300~mm)} and \textbf{only afterwards} drill \textbf{10$\times$ Ø17.0 (+0.2/0) + 90$^\circ$ Ø30.0$\times$8.8$\pm$0.2~mm countersinks}. Weld Ø180$\times$6.3$\times$1350~mm bulb tube + cones (28~kg) and pour \textbf{262~kg molten lead} inside (23.1~L $\Rightarrow$ 117 + 53 + 28 + 262 = \textbf{460~kg/side}, $z_{CG}=-0.470$~m).
+  \item \textbf{Corrosion protection:} grit-blast Sa 2½ $\rightarrow$ 2$\times$ zinc-rich epoxy primer $\rightarrow$ 3$\times$ coal-tar/barrier epoxy $\rightarrow$ 2$\times$ antifouling + bolt \textbf{one 0.5~kg zinc anode} to bare steel on each bulb.
+  \item \textbf{Rigid G10 assembly and cross-torquing:}
+    \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+      \item Apply \textbf{Sikaflex 291i ONLY in the $6\times 6$~mm perimeter groove} (outboard of bolts) and 3~mm outer rim gap — bolt faces bear 100\% steel-on-G10;
+      \item Guide keel up on two temporary M16 studs, install \textbf{10$\times$ M16$\times$100 DIN 7991 A4-80} coated with \textbf{Tef-Gel} + G10 washers + 316L backing plates \texttt{6×80×300~mm}, and cross-torque in 3 stages (\textbf{40 $\rightarrow$ 80 $\rightarrow$ 110--130~N$\cdot$m}, $FS = 6.99\times$).
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Part B: External Twin Rudders (Ø50~mm), 25" XL Outboard, and Folding Platform}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{NACA 0015 blades \& Ø50.00~h7/h8 stock (\texttt{M26-leme\_usinagem\_solda\_50mm.pdf}):} full-penetration TIG weld (ER316L + PT + post-weld grinding) 3 stainless tangs ($6\times 40\times 160$~mm) to each \textbf{AISI 316L Ø50.00~h7/h8 ($L = 1,780$~mm, $Ra\ 0.8\,\mu$m)} stock, laminate 60~mm root plywood core to NACA 0015 template, and sheath with \textbf{2$\times$ \texttt{EBX300}}.
+  \item \textbf{External bearings on 36~mm transom:} line-bore/align both 316L housings on a \textbf{single mandrel (coaxiality $\le 0.05$~mm, DWL perp. $\le 0.10$~mm)} at $y = \pm 720$~mm ($z = 460$~mm $H=120$ and $z = 1,260$~mm $H=100$) with POM Ø70~r6 bushings (\textbf{0.40--0.60~mm} wet diametral clearance + 4 axial grooves) and link via \textbf{M12 tie-bar} (\texttt{M26-popa\_motor\_plataforma.pdf}).
+  \item \textbf{25" XL outboard rail \& 2-level stern platform:} bolt the 1" stainless vertical rail (58~cm travel: anti-ventilation plate \textbf{27.5~cm below DWL} $\rightarrow$ lifted clear for bucket flushing) and mount the starboard fixed step ($z=1.10$~m) + folding lower platform ($z=0.68$~m) with water-deployable MOB ladder.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig12_montagem_quilhas_lemes_motor_popa.png}
+\caption{Phase 12: Cross-torquing sequence for the 10 M16 A4-80 keel bolts on the G10 rigid bed + perimeter $6\times 6$~mm Sikaflex groove, and sealed transom layout.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-appendages.png}
+\caption{Appendages drawing (\texttt{M26-appendages.pdf}) — slotless keel fabrication ($86.3^\circ$ weld, 16~mm machined flange, 262~kg Pb/bulb), NACA 0015 rudders, and CNC steel cut list.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-leme_usinagem_solda_50mm.png}
+\caption{Rudder machining and TIG welding drawing (\texttt{M26-leme\_usinagem\_solda\_50mm.pdf}) — 316L Ø50.00~h7/h8 stock, full-pen tangs + PT, POM bearings, and $\le 0.05$~mm coaxiality.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-popa_motor_plataforma.png}
+\caption{Executive 36~mm transom drawing (\texttt{M26-popa\_motor\_plataforma.pdf}) — Ø50~mm bearings, 25" XL outboard rail, and 2-level folding stern platform.}
+\end{figure}
+
+\newpage
+
+% ==================== PHASE 13 ====================
+\section{Phase 13 --- Seamless Ø5½" Aluminum Mast, External Zero-Hole Chainplates, and 5-Stay Rig}
+
+\begin{dadosfase}[Phase 13 Summary --- Unjointed Ø5½" Mast (Zero Spreaders, 100\% Clear for Hoops)]
+\textbf{Time:} 15--25~h. \textbf{Materials:} 1 seamless round aluminum tube \textbf{Ø5½" $\times$ 3/16"} (\texttt{139.7$\times$4.76~mm}, single piece \textbf{8.50~m} cut to 8.30~m, \textbf{CERTIFIED 6061-T6 or 6005A-T6}), UHMW base plug Ø128.7$\times$150~mm, 2 split 316L collars (\texttt{30×6~mm}) + internal compression tubes Ø130$\times$3$\times$100~mm, 2~mm EPDM, \textbf{Tef-Gel/Duralac}, 8~mm 316L mast step, 4~mm masthead sheave box, 50~mm$^2$ lightning cable, 4 external chainplates + backing plates, AISI 316 1$\times$19 wire (Ø7 forestay/Q5; Ø6 Q3). \textbf{Drawings:} \texttt{M26-mastro\_aluminio\_ferragens.pdf}, \texttt{M26-sailplan.pdf}, \texttt{M26-cadastes\_e\_fixacao\_quilha.pdf}.
+\end{dadosfase}
+
+\subsection{Ø5½" Seamless Aluminum Mast Structural Specification ($5.81$~m Clear Span)}
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Parameter} & \textbf{Adopted Specification} & \textbf{Parameter} & \textbf{Structural Verification (CE Cat. B)} \\
+\midrule
+\textbf{Primary Section} & \textbf{Ø5½" $\times$ 3/16"} (\texttt{139.7 $\times$ 4.76~mm}), unjointed & \textbf{Weight (8.30~m)} & \textbf{45.2~kg} ($\Delta GM_T = -0.2$~cm) \\
+\textbf{ID / $D/t$} & \texttt{130.2~mm} / $D/t = 29.3$ & \textbf{Inertia $I$ / $W$} & $I = 459.9$~cm$^4$ $\cdot$ $W = 65.8$~cm$^3$ \\
+\textbf{Length} & \textbf{8.30~m} net ($z=1.44 \rightarrow 9.74$~m; order \textbf{8.50~m}) & \textbf{Euler Buckling} & $P_{\text{cr}} = 92.8$~kN $\Rightarrow$ \textbf{$FS_{\text{Euler}} = 4.44\times$} \\
+\textbf{Approved Alloys} & \textbf{REQUIRE 6061-T6} ($4.46\times$) or \textbf{6005A-T6} ($4.00\times$) w/ cert. & \textbf{Prohibited} & \textbf{6063-T5} and 1/8" (\texttt{3.17~mm}) wall \\
+\textbf{Light Option} & Ø5½" $\times$ 4.0~mm (\texttt{139.7$\times$4.00~mm}, 38.2~kg, $FS_{\text{Euler}}=3.80\times$) & \textbf{Finish} & Marine anodizing ($\ge 25\,\mu$m) or etch primer + PU \\
+\bottomrule
+\end{tabularx}
+\caption{Seamless Ø5½" aluminum mast summary (supplier guide in \texttt{04\_orcamento\_e\_fornecedores/Aluminum\_Mast\_Suppliers\_Guide\_EN.md}).}
+\end{table}
+
+\subsection{Step-by-Step Mast Preparation and 5-Stay Rigging}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Inspection \& cut:} verify mill test certificate (\textbf{6061-T6 or 6005A-T6}) and straightness of the 8.50~m tube, square-cut to \textbf{8.30~m}, and ensure $\ge 25\,\mu$m marine anodizing (or wash primer + epoxy + PU).
+  \item \textbf{Deck-stepped base at Q3 ($z = 1.44$~m) + Drains:} mount the \textbf{Ø128.7$\pm$0.1$\times$150~mm UHMW plug} onto the 8~mm 316L step + 6~mm G10 isolator at $x=2,810$~mm (zero open deck hole) and drill \textbf{two Ø8~mm drain holes} through the tube just above the plug.
+  \item \textbf{Split 316L Collars + Internal Compression Tubes (Zero Wall Bolt Holes):} epoxy-bond internal \textbf{Ø130.0$\times$3.0$\times$100~mm compression tubes} inside the mast at $z=7.25$~m (throat) and $z=9.15$~m (masthead), wrap the outside with \textbf{2~mm EPDM + Tef-Gel}, and clamp the two split 316L collars (\texttt{30×6~mm}, lugs \texttt{2×30×10~mm}, Ø12~H8 pin holes).
+  \item \textbf{Masthead Sheave Box and Lightning Protection:} fit the 4~mm 316L sheave box (two Ø80$\times$20~mm sheaves, Ø12~h7 pin) + sealed cap + LED tricolor. Run a continuous \textbf{$\ge 50$~mm$^2$ tinned copper lightning cable} from air terminal/mast base straight to a steel keel M16 bolt ($R \le 1\,\Omega$, panel SPD, kept $\ge 50$~cm from LPG locker and battery).
+  \item \textbf{External Zero-Hole Chainplates (Q5 and Q3):} bolt externally on the hull sides the two Q5 straps (\texttt{6×60×450~mm}, 30~mm hardwood pad, \texttt{6×60×340} backing plate, 4$\times$ M12 A4-80 in epoxy bushings) and two Q3 straps (\texttt{5×50×350~mm}, 25~mm pad, \texttt{5×50×260} backing plate, 3$\times$ M10 A4-80).
+  \item \textbf{5 Stays, Gaff Jaws, Preventer, and Hoops:} rig 1 Ø7~mm forestay, 2 Ø7~mm aft upper shrouds (Q5 $\rightarrow 9.15$~m), and 2 Ø6~mm throat shrouds (Q3 $\rightarrow 7.25$~m). Line the gaff jaws and boom jaws with \textbf{3--5~mm UHMW-PE or heavy leather}, fit shroud chafe sleeves + \textbf{mandatory downwind boom preventer} ($39.3^\circ$ swing angle), and slip on the 7 Ø180~mm mast hoops before stepping.
+\end{enumerate}
+
+\begin{armadilha}[Dry Stainless on Aluminum = Rapid Galvanic Corrosion]
+In seawater, direct stainless-to-aluminum contact corrodes the mast rapidly. \textbf{ALWAYS} use \textbf{Tef-Gel or Duralac}, \textbf{EPDM/G10} isolators, \textbf{Monel} rivets (where used), and \textbf{internal compression tubes} under clamping collars.
+\end{armadilha}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig13_mastro_aluminio_5meia_e_cadastes.png}
+\caption{Phase 13: Cross-section of the seamless Ø5½"$\times$3/16" aluminum mast with split 316L collar, galvanic isolator, and internal compression tube + 8.30~m elevation ($FS_{\text{Euler}} = 4.44\times$).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-mastro_aluminio_ferragens.png}
+\caption{Executive mast hardware drawing (\texttt{M26-mastro\_aluminio\_ferragens.pdf}) — 316L step + UHMW plug/drains, 316L collars + compression tubes, sheave box, and 50~mm$^2$ lightning grounding.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-sailplan.png}
+\caption{Final sail plan (\texttt{M26-sailplan.pdf}) — spreaderless 5-stay rig with $5.81$~m clear hoop span up to $z=7.25$~m.}
+\end{figure}
+
+\newpage
+
+% ==================== PHASE 14 ====================
+\section{Phase 14 --- CE Cat. B Systems (LiFePO4, LPG, Bilge), Launch, Inclining Test, and Sea Trial}
+
+\begin{dadosfase}[Phase 14 Summary --- Offshore Safety Systems and Commissioning]
+\textbf{Time:} 35--45~h. \textbf{Standards:} ISO 13297 / ABYC E-11 (Electrical), ISO 10239 (LPG), ISO 15083 (Bilge), ISO 11812 (Cockpit), and statutory registry.
+\end{dadosfase}
+
+\subsection{LiFePO4 Electrical (ISO 13297), Zero-Hole Plumbing, and LPG (ISO 10239)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{LiFePO4 12V 200Ah Bank (under Stbd settee):} restrain solidly against 90$^\circ$ knockdown, fit a \textbf{250~A Class T fuse within 18~cm of the positive terminal}, main switch, marine breakers, and tinned marine cables with adhesive heat-shrink.
+  \item \textbf{2$\times$150~W Solar \& Bilge (ISO 15083):} bond solar mounts to the roof with Sikaflex + 30~A MPPT; wire the automatic 12~V bilge pump ahead of the main switch + mount a \textbf{fixed MANUAL bilge pump} operable from inside the closed cockpit; terminate all discharges +35~cm above DWL with vented anti-siphon loops.
+  \item \textbf{LPG System (ISO 10239):} secure P5 cylinder inside the sealed port bench locker (free overboard bottom drain), regulator + \textbf{12~V solenoid shutoff}, rigid copper line to short gimbal hose, and a \textbf{gas detector} at the cabin sole low point.
+\end{enumerate}
+
+\subsection{Pre-Launch Inspection, Inclining Test, and Maiden Sea Trial}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Dry final check:} verify all 20 M16 keel bolts (110--130~N$\cdot$m), Q5/Q3 chainplates, Ø50~mm rudder bearings, hose-test all windows, and close the 3 watertight inspection hatches.
+  \item \textbf{Launch:} confirm actual draft ($T_{\text{hull}} \approx 42$~cm, $T_{\text{total}} \approx 1.02$~m), trim, static heel ($< 1^\circ$), and blot-test all 20 M16 bolts with dry tissue for 1 hour (zero seepage).
+  \item \textbf{Practical Inclining Test (verifying real $GM_T$):} in flat water with slack dock lines, hang a $L = 2.00$~m damped pendulum, shift a known weight $w = 100$~kg transversely by $d = 2.00$~m, and record deflection $\Delta x$:
+  \[
+    GM_T = \frac{w \cdot d}{\Delta \cdot (\Delta x / L)} \qquad \text{(At } \Delta \approx 2,969\text{ kg, expect } \Delta x \approx 14.6\text{ cm} \Rightarrow GM_T \approx 0.92\text{ m PASS!)}
+  \]
+  \item \textbf{Sheltered-water sea trial:} verify 15~HP 25" XL outboard forward/reverse/retraction, twin-rudder handling at 5--6~kt, mainsail hoist and all 3 reefs, downwind preventer, and a gentle sandy beaching confirming level support on both bulbs with rudders clear of the sand.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig14_sistemas_e_teste_inclinacao.png}
+\caption{Phase 14: LiFePO4 single-line diagram (ISO 13297), LPG/bilge safety, and practical waterborne Inclining Test setup.}
+\end{figure}
+
+\begin{checkfase}[Final Certification and Safe Sailing Checklist (CE Cat. B)]
+$\square$ Naval Architect sign-off + archived batch certificates + statutory vessel registration \quad $\square$ Watertight 18~mm storm washboard stowed aboard (mandatory $>20$~kt / $>2$~m seas) \quad $\square$ Lifesaving gear, VHF DSC + AIS tested \quad $\square$ Re-torque all 20 M16 keel bolts and inspect the 5 stays after the first 20 sailing hours!
+\end{checkfase}
+
+\end{document}

@@ -1,0 +1,609 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=1.85cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{siunitx}
+
+\sisetup{
+  output-decimal-marker = {.},
+  group-separator = {,},
+  group-minimum-digits = 4,
+  per-mode = symbol
+}
+
+\definecolor{navy}{HTML}{1A365D}
+\definecolor{slate}{HTML}{2D3748}
+\definecolor{accent}{HTML}{2B6CB0}
+\definecolor{okbg}{HTML}{F0FFF4}
+\definecolor{okbd}{HTML}{2F855A}
+\definecolor{notebg}{HTML}{FFFBEB}
+\definecolor{notebd}{HTML}{D69E2E}
+\definecolor{infobg}{HTML}{EBF8FF}
+\definecolor{infobd}{HTML}{2B6CB0}
+
+\setmainfont{Liberation Sans}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=accent,
+  pdftitle={Naval Architecture Engineering Report — Minuano 26 Sailboat (Version 3.0)},
+  pdfauthor={Minuano 26 Naval Design Project — Version 3.0}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}\textbf{MINUANO 26 (Version 3.0)} — Naval Architecture Engineering Report}
+\fancyhead[R]{\footnotesize\color{slate}ISO 12217-2 (Cat. B) $\cdot$ ISO 12215-5/8/9 $\cdot$ OpenFOAM 3D}
+\fancyfoot[C]{\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection.}{0.6em}{}[\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{0.5em}{}
+
+\newtcolorbox{destaque}[1][Validated Engineering Summary]{
+  colback=okbg, colframe=okbd, fonttitle=\bfseries, title={#1}, boxrule=0.8pt, arc=3pt
+}
+\newtcolorbox{nota}[1][Engineering Note]{
+  colback=infobg, colframe=infobd, fonttitle=\bfseries, title={#1}, boxrule=0.8pt, arc=3pt
+}
+\newtcolorbox{aviso}[1][Methodological Transparency and Certification]{
+  colback=notebg, colframe=notebd, fonttitle=\bfseries, title={#1}, boxrule=0.8pt, arc=3pt
+}
+
+\begin{document}
+
+% ==================== COVER PAGE ====================
+\begin{titlepage}
+\centering
+\vspace*{0.2cm}
+{\color{navy}\rule{\linewidth}{2.5pt}}\\[0.45cm]
+{\Huge\bfseries\color{navy} NAVAL ARCHITECTURE ENGINEERING REPORT}\\[0.25cm]
+{\LARGE\bfseries\color{accent} MINUANO 26 SAILBOAT --- VERSION 3.0}\\[0.25cm]
+{\normalsize\color{slate} 7.80~m Pilothouse Monohull in 10~mm Developable Marine Plywood ($K \equiv 0$)\\
+100\% EBX300 External Hull $\cdot$ RE190P Deck/Pilothouse $\cdot$ 16 Structural Frames (Max. Span 950~mm)\\
+Slotless Twin Bilge Keels (16~mm Face-Machined Flange + Cast-in-Place G10 Rigid Bed + 920~kg Ballast)\\
+Single-Piece Seamless Ø5½"$\times$3/16" Aluminum Mast (6061-T6/6005A-T6) $\cdot$ Ø50.00~h7/h8 Rudders $\cdot$ External Zero-Hole Chainplates\\
+Free-Trim Hydrostatics $\cdot$ ISO 12217-2 (Real STIX) $\cdot$ ISO 12215-5/8/9/12216 $\cdot$ XFOIL $\cdot$ VPP $\cdot$ OpenFOAM 3D RANS}\\[0.35cm]
+{\color{navy}\rule{\linewidth}{1.2pt}}\\[0.55cm]
+
+\includegraphics[width=0.92\linewidth]{../_assets_pdf/renders/minuano26_rev2_ultra_navegando.jpg}\\[0.45cm]
+
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{LOA Hull / w/ Bowsprit} & 7.80~m / 8.55~m & \textbf{LWL / Bmax / BWL} & 7.54~m / 2.80~m / 2.22~m \\
+\textbf{Hull / Total Draft} & 0.421~m / 1.02~m & \textbf{Cruising Displacement} & 2,969~kg (Ballast 920~kg / 31.0\%) \\
+\textbf{Effective Metacentric Ht.} & $GM_{T,\text{eff}} = 0.921$~m & \textbf{Real STIX (Cat. B $\ge 23$)} & \textbf{23.8 (bare)} / 28.8 (unsink.) / 34.8 (PH) \\
+\textbf{AVS Bare / w/ Pilothouse} & 121.7$^\circ$ / 180.0$^\circ$ & \textbf{Sail Area / Lead} & 34.44~m$^2$ / 9.91\% $LWL$ (Optimal) \\
+\textbf{OpenFOAM 3D CFD (5.5 kt)} & $F_{db}=362.1$~N ($4.30$~HP) & \textbf{OpenFOAM 3D CFD (6.5 kt)} & $F_{db}=499.5$~N ($10.48$~HP) \\
+\bottomrule
+\end{tabularx}}
+
+\vfill
+{\small\color{slate} Complete Naval Architecture Report, Executive Shop Drawings, Numerical Simulations, and CNC Package — Version 3.0 — 2026\\
+Design Waters: Southern Brazil / South Atlantic Offshore Coast (CE Category B). 1:1 CNC Files: \texttt{M26-LOFT.dxf} and \texttt{M26-NESTING-2200x1600.dxf}.}
+\end{titlepage}
+
+% ==================== PREFACE ====================
+\section*{Preface --- Design Conception, Comparative Study, and the Minuano 26 Proposal}
+\addcontentsline{toc}{section}{Preface --- Design Conception, Comparative Study, and the Minuano 26 Proposal}
+
+The \textbf{Minuano 26} was conceived to solve a demanding coastal and offshore cruising brief along Southern Brazil (Florianópolis/SC and the South Atlantic, characterized by fast cold fronts, 25--40 knot southerly winds, steep 2--4~m seas, shallow sandy beaches, and dense artisanal fishing nets). The design target was a \textbf{26-foot (7.80~m)} sailboat operable single-handed or double-handed by a \textbf{1.85~m, 100--110~kg} sailor, uniting dry 360$^\circ$ pilothouse shelter, genuine \textbf{1.95~m} standing headroom, safe upright beaching without snagging nets, lively sailing speed, and economical amateur CNC plywood-epoxy construction.
+
+\subsection*{Comparative Analysis of Studied Vessels and Their Limitations}
+Before freezing the architecture of the Minuano 26, five well-known coastal cruising and amateur-build sailboats were studied in detail across hydrodynamics, stability, ergonomics, cost, and shop buildability. While each vessel offers notable strengths, none simultaneously solved all operational and buildability requirements:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Plywood Coastal Catamarans (Wharram Tiki 26 and Tiki 30):} demonstrate outstanding structural lightness using thin plywood over continuous longitudinal stringers, economical watertight compartments, and minimalist rigging. \textit{Problems identified for this brief:} excessive beam creating high marina/mooring costs and berthing constraints, full crew exposure to wind and cold spray without a closed 360$^\circ$ pilothouse, lack of continuous full standing headroom, and high labor intensity when hand-building hollow wooden masts.
+  \item \textbf{Economical Twin-Keel Plywood Cruisers (Pop 25):} prove the practicality of upright beaching with flat steel-plate twin keels and external transom-hung rudders in plywood-epoxy construction. \textit{Problems identified:} lack of an enclosed panoramic pilothouse for cold/wet passages, limited headroom for tall sailors (>1.80~m), potential water-ingress and stress-concentration risks whenever through-hull keel slots or passing shanks penetrate the hull bottom, and heavy workshop labor if full internal fiberglass cloth lamination is required everywhere.
+  \item \textbf{Production Compact Pilothouse Cruisers (Haber 660):} excel in 360$^\circ$ pilothouse visibility, generous standing headroom, and efficient interior layouts separating an enclosed head and galley from an open saloon. \textit{Problems identified:} prohibitive purchase/import cost in molded fiberglass (unsuitable for economical DIY builds), short 22-foot waterline limiting hull speed, berth lengths, and cockpit volume, and retractable centerboard trunks that occupy cabin space and are prone to jamming with sand or fishing nets.
+  \item \textbf{High-Cabin Coastal Gaff Cruisers (Lagoa 25):} confirm the ergonomic appeal of generous cabin volume combined with a low-center-of-effort gaff rig. \textit{Problems identified:} higher relative structural weight, geometry not optimized for zero-warp CNC developable sheet cutting, absence of dedicated anti-snag upright beaching appendages, and need for full modernization of electrical, glazing, and stability systems to meet current CE Category B standards.
+  \item \textbf{CNC Amateur-Build Multi-Chine Monohulls (Kavalier 800):} stand out for clean, well-organized CNC cutting files and developable plywood hull panels. \textit{Problems identified:} deep single fin keel incompatible with upright beaching and prone to grounding/net fouling in shallow bays, lack of a closed pilothouse, and need for tighter transverse frame spacing when using light 10~mm hull planking for offshore CE Category B pressures.
+\end{itemize}
+
+\subsection*{The Integrated Engineering Proposal of the Minuano 26 (Version 3.0)}
+Addressing every limitation above from first principles, the \textbf{Minuano 26} delivers a unified, original naval design validated by numerical simulation and independent engineering audit:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{100\% Developable Hull ($K \equiv 0$) and Optimized Lightweight Grid:} a \textit{double-chine} hull generated from 3 exact analytical cones (0.000~mm warp) in uniform 10~mm marine plywood supported by \textbf{16 structural frames/bulkheads} (limiting real unsupported spans to 550~mm bottom and 950~mm topsides) and continuous longitudinal stringers routed clear of the keel mounting pads.
+  \item \textbf{Builder-Friendly Lamination Schedule:} 100\% stitched biaxial $\pm 45^\circ$ \texttt{EBX300} (no chopped strand mat) externally; zero full-sheet internal cloth (structural $R=20$~mm fillets + cut \texttt{EBX300} corner tapes + 3 coats neat epoxy, with local single-layer \texttt{EBX300} reinforcement solely in bow slamming Q1--Q3 and over the keel base Q4--Q5); and lightweight \texttt{1$\times$ RE190P} plain-weave cloth on deck and pilothouse with targeted biaxial reinforcements.
+  \item \textbf{Slotless Twin Bilge Keels on Cast-in-Place G10 Rigid Beds:} 100\% sealed bottom with zero hull slots; 20~mm beveled ASTM A36 steel plates welded at $86.3^\circ$ to post-weld face-machined 16~mm oblong flanges, fitted with 32$^\circ$ anti-snag torpedo bulbs holding 262~kg of molten lead per side (920~kg total), seated on \textbf{10~mm G10/FR4 rigid pads cast in place} over structural epoxy putty (absorbing the 5.7~mm conical hull twist with zero elastomer under bolt preload) and fastened with 10$\times$ M16 A4-80 bolts plus a dedicated perimeter sealant groove.
+  \item \textbf{Sealed Transom and Seamless Aluminum Rig:} external twin rudders on Ø50.00~h7/h8 AISI 316L shafts and POM bearings mounted on a solid 36~mm transom (zero underwater hull penetrations), retractable 15~HP 25" XL outboard rail, 2-level folding stern platform, and a \textbf{single-piece seamless Ø5½"$\times$3/16" aluminum mast (6061-T6/6005A-T6)} with a clean 5-stay spreaderless rig and external zero-hole chainplates.
+  \item \textbf{1.95~m Headroom and Full CE Category B Compliance:} 360$^\circ$ pilothouse with 10~mm polycarbonate glazing, enclosed head and gimbaled galley to port balanced by an open saloon/dinette, baffled water tanks, and LiFePO4 battery to starboard, achieving \textbf{real ISO 12217-2 STIX = 23.8 (bare hull) / 28.8 (unsinkable) / 34.8 (with pilothouse)}.
+\end{enumerate}
+
+\newpage
+\tableofcontents
+\newpage
+
+% ==================== 1. DESIGN REQUIREMENTS ====================
+\section{Design Requirements and Version 3.0 Technical Consolidation}
+
+The \textbf{Minuano 26} is engineered for offshore coastal cruising (\textbf{CE Category B} — significant wave heights of 2--4~m and wind gusts up to 40 knots), satisfying \textbf{ISO 12217-2}, \textbf{ISO 12215-5/8/9}, \textbf{ISO 12216}, \textbf{ISO 11812}, \textbf{ISO 15083}, \textbf{ISO 13297}, and \textbf{ISO 10239}.
+
+\begin{destaque}[Validated Structural, Hydrostatic, and Shop Specifications (Version 3.0)]
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{100\% Developable Geometry ($K \equiv 0$):} three exact analytical conical hull panels with \textbf{0.000~mm geometric warp} and minimum bend radii between $2.68$~m and $8.08$~m, enabling cold bending of 10~mm marine plywood without steaming or relief cuts.
+  \item \textbf{16 Frames/Bulkheads (Q1--Q8 + F0--F7) + Deviated Stringers ($28\times 52$ / $30\times 60$~mm):} maximum unsupported spans reduced to \textbf{550~mm (bottom)} and \textbf{950~mm (topsides)} — bare 10~mm plywood passes ISO 12215-5 without crediting internal fiberglass ($7.16\text{--}9.57 < 10.0$~mm), and stringers achieve $FS = 1.74\text{--}2.48\times$. Audited displacement: \textbf{2,539~kg lightship / 2,969~kg cruising} (hull weight cross-check discrepancy $-0.41\%$).
+  \item \textbf{Slotless Twin Bilge Keels on Cast-in-Place G10 Rigid Beds (ISO 12215-9):} 20~mm ASTM A36 beveled blade welded to the flange at \textbf{$86.3^\circ\pm 0.5^\circ$} (yielding exact $10.0^\circ$ splay over the $13.7^\circ$ mean bottom deadrise), full-penetration E7018 weld with 100\% PT/UT inspection, flange cut from 18~mm stock and \textbf{post-weld face-machined to $16.0\pm 0.2$~mm} prior to unified Ø17.0 (+0.2/0) drilling, mounted on a \textbf{10~mm G10/FR4 rigid bed cast in place ($1.5\rightarrow 7.2$~mm structural epoxy putty absorbing the 5.7~mm conical twist)} + external $6\times 6$~mm Sikaflex perimeter groove + \textbf{10$\times$ M16 A4-80} bolts ($FS = 6.99\times$ including the ISO 3506 $0.80$ countersunk-head reduction factor).
+  \item \textbf{External Twin Rudders (ISO 12215-8 at 10 kt):} solid \textbf{cold-drawn AISI 316L Ø50.00~h7/h8 ($f_y \ge 350$~MPa, $FS_{\text{von Mises}} = 2.65\times$)} stocks, single-mandrel line-bored bearings ($\le 0.05$~mm coaxiality), POM/Delrin bushings with $0.40\text{--}0.60$~mm marine clearance + 4 axial flushing grooves, and an M12 tie-bar on a solid 36~mm transom.
+  \item \textbf{Seamless Ø5½"$\times$3/16" Aluminum Mast and CE Category B Stability:} single-piece 8.30~m seamless tube in certified \textbf{6061-T6 or 6005A-T6} ($45.2$~kg, $FS_{\text{Euler}} = 4.44\times$, split 316L collars over epoxy-bonded internal compression tubes with zero wall-piercing bolt holes, continuous 50~mm$^2$ lightning conductor); \textbf{Real ISO 12217-2 STIX = 23.8 (bare hull) / 28.8 (unsinkable) / 34.8 (pilothouse)}, \textbf{AVS = 121.7$^\circ$}, \textbf{$GM_{T,\text{eff}} = 0.921$~m}, 40~kt gust heel $44.4^\circ$ (2 reefs) / $33.9^\circ$ (3 reefs), and 15~HP 25" XL outboard anti-ventilation plate submerged 27.5~cm below DWL.
+\end{enumerate}
+\end{destaque}
+
+% ==================== 2. 1:1 VISUALIZATION ====================
+\section{1:1 Photorealistic Visualization}
+
+The visualizations below strictly preserve the 1:1 geometry of the 3D CAD model ($7.80 \times 2.80$~m hull, \textbf{1.85~m} reference human figure, 20~mm steel-plate twin keels + 32$^\circ$ bulbs, external Ø50~mm rudders, 15~HP 25" XL outboard on vertical rail, 2-level folding stern platform, and 1.95~m headroom panoramic cabin).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\linewidth]{../_assets_pdf/renders/minuano26_rev2_ultra_praia_popa.jpg}\hfill
+\includegraphics[width=0.49\linewidth]{../_assets_pdf/renders/minuano26_rev2_ultra_praia_proa.jpg}\\[6pt]
+\includegraphics[width=0.68\linewidth]{../_assets_pdf/renders/minuano26_rev2_ultra_interior.jpg}
+\caption{1:1 photorealistic renders with a 1.85~m human scale figure: (top left) upright beaching stern view showing twin keels, external rudders, 25" XL outboard, and folding platform; (top right) dry bow 3/4 view highlighting the 10~mm double-chine conical hull, bowsprit, and 32$^\circ$ anti-snag keel leading edge; (bottom) true 26-foot interior ($B_{\max}=2.80$~m, 1.95~m headroom, enclosed head and galley to port, open dinette/saloon to starboard, and $80\times 100$~mm compression post at Q3).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{../_assets_pdf/renders/render_perfil_lateral.png}
+\caption{Parametric 3D CAD model — Side profile at design waterline ($T = 1.02$~m) showing anti-snag twin keels, external rudders, 25" XL outboard, and gaff sloop rig.}
+\end{figure}
+
+% ==================== 3. DEVELOPABLE GEOMETRY ====================
+\section{Developable Geometry ($K \equiv 0$), Lines Plan, and Offsets}
+
+The three double-chine hull surfaces (Bottom, Lower Topside, and Upper Topside) are defined by \textbf{3 exact analytical cones} guaranteeing identically zero Gaussian curvature ($K \equiv 0$):
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{Bottom (10~mm):} maximum warp = \textbf{0.000~mm}, minimum bend radius $R_{\min} = \mathbf{6.95\text{ m}}$.
+  \item \textbf{Lower Topside (10~mm):} maximum warp = \textbf{0.000~mm}, minimum bend radius $R_{\min} = \mathbf{2.68\text{ m}}$.
+  \item \textbf{Upper Topside (10~mm):} maximum warp = \textbf{0.000~mm}, minimum bend radius $R_{\min} = \mathbf{8.08\text{ m}}$.
+\end{itemize}
+Because 10~mm marine plywood bends cold comfortably down to $R \approx 1.5\text{--}1.8$~m, every panel seats cleanly across the 16 frames without twisting stress or bow cracking.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-HL.png}
+\caption{Drawing \texttt{M26-HL}: Complete Lines Plan (Profile, Half-Breadth, and Body Plan) of the developable 3-cone hull ($K \equiv 0$).}
+\end{figure}
+
+\subsection{External Table of Offsets (in mm)}
+Origin: $x=0$ at stemhead; $y=0$ at centerline; $z=0$ at baseline (amidships keel). Values represent the outer hull skin (deduct 10~mm perpendicular to cut internal frames — already deducted in \texttt{M26-frames1/2} and DXF files).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+\textbf{Sta.} & \textbf{$x$ (mm)} & \textbf{$z_{\text{keel}}$} & \textbf{$y_{\text{C1}}$} & \textbf{$z_{\text{C1}}$} & \textbf{$y_{\text{C2}}$} & \textbf{$z_{\text{C2}}$} & \textbf{$y_{\text{sheer}}$} & \textbf{$z_{\text{sheer}}$} & \textbf{$z_{\text{deck CL}}$} \\
+\midrule
+E00 & 0 & 1659.4 & 0.0 & 340.0 & 0.0 & 1018.6 & 50.8 & 1659.4 & 1663.0 \\
+E01 & 520 & 284.5 & 98.6 & 312.8 & 167.1 & 964.2 & 225.2 & 1607.9 & 1624.0 \\
+E02 & 1170 & 181.8 & 325.0 & 274.5 & 391.7 & 903.7 & 450.6 & 1550.1 & 1582.3 \\
+E03 & 1690 & 116.6 & 503.7 & 258.0 & 569.9 & 862.8 & 628.4 & 1509.6 & 1554.5 \\
+E04 & 2340 & 55.5 & 705.2 & 247.1 & 778.2 & 821.0 & 837.4 & 1466.2 & 1526.0 \\
+E05 & 2990 & 16.7 & 866.4 & 241.2 & 958.9 & 789.6 & 1021.7 & 1430.9 & 1503.9 \\
+E06 & 3510 & 1.3 & 958.7 & 237.8 & 1077.0 & 772.0 & 1145.6 & 1408.5 & 1490.3 \\
+E07 & 4160 & 1.3 & 1023.6 & 234.5 & 1186.7 & 759.3 & 1266.4 & 1387.7 & 1478.1 \\
+E08 & 4680 & 16.5 & 1035.0 & 233.7 & 1242.8 & 756.6 & 1334.0 & 1376.8 & 1472.1 \\
+E09 & 5330 & 54.4 & 1003.3 & 238.4 & 1274.8 & 762.6 & 1382.3 & 1370.5 & 1469.3 \\
+E10 & 5980 & 113.2 & 930.9 & 254.5 & 1268.6 & 778.9 & 1392.7 & 1372.3 & 1471.7 \\
+E11 & 6500 & 175.3 & 854.9 & 280.1 & 1240.0 & 799.5 & 1376.6 & 1379.5 & 1477.8 \\
+E12 & 7150 & 272.0 & 756.3 & 333.0 & 1180.5 & 834.6 & 1330.2 & 1395.7 & 1490.7 \\
+E13 & 7800 & 390.0 & 680.0 & 412.8 & 1101.1 & 879.9 & 1260.0 & 1419.7 & 1509.7 \\
+\bottomrule
+\end{tabular}
+\caption{External offsets (mm) of the 3-cone $K \equiv 0$ hull — file \texttt{03\_construcao\_cnc\_e\_pranchas/moldes\_e\_cotas/tabela\_de\_cotas.csv}.}
+\end{table}
+
+% ==================== 4. 3D WEIGHT SCHEDULE ====================
+\section{3D Weight Schedule ($x, y, z$) and Longitudinal / Transverse Balance}
+
+All structural, appendage, rig, interior, and system masses are tracked in 3D coordinates $(x, y, z)$, achieving near-level longitudinal trim (\textbf{$-0.17^\circ$}) and transverse equilibrium (\textbf{$+0.75^\circ$ static heel}) by counterbalancing the port head and galley ($y<0$) against the starboard 100~L baffled water tank, 22~kg LiFePO4 battery, and stern platform ($y>0$).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrrrr@{}}
+\toprule
+\textbf{Group} & \textbf{Component Description (Version 3.0)} & \textbf{Mass (kg)} & \textbf{$x$ (m)} & \textbf{$y$ (m)} & \textbf{$z$ (m)} \\
+\midrule
+Structure & 10~mm marine plywood hull (38.5~m$^2$) + stringers ($28\times 52$ / $30\times 60$) + ext. EBX300 + int. epoxy/tapes & 446.0 & 4.16 & 0.00 & 0.62 \\
+Structure & 16 structural frames (Q1--Q8 + F0--F7, incl. Q3/Q4/Q5 18~mm, Q8 36~mm) + fillets/EBX300 tabbing & 207.0 & 3.98 & 0.00 & 0.58 \\
+Structure & Keel backing (40~mm solid base + 10~mm G10 bed + $80\times 100$ floors + molding/M16 A4-80) & 96.0 & 3.95 & 0.00 & 0.15 \\
+Structure & 10~mm deck + $30\times 55$ beams + 1$\times$ RE190P, self-draining cockpit (4$\times$ Ø50~mm) + LPG locker & 189.0 & 4.52 & 0.00 & 1.36 \\
+Superstruct. & Pilothouse 10~mm + 1$\times$ RE190P/epoxy + 10~mm polycarbonate windows (ISO 12216) & 144.0 & 4.12 & 0.00 & 1.84 \\
+\textbf{Ballast} & \textbf{Slotless twin keels: 2$\times$ (20~mm blade 117 + 16~mm flange 53 + tube 28 + 262~kg Pb = 460~kg/side)} & \textbf{920.0} & \textbf{3.85} & \textbf{0.00} & \textbf{$-$0.470} \\
+Appendages & External twin NACA 0015 rudders + 2$\times$ 316L Ø50.00~h7/h8 stocks + POM bearings + M12 tie-bar & 64.0 & 7.82 & 0.00 & 0.35 \\
+Rigging & Seamless Ø5½"$\times$3/16" aluminum mast (6061-T6/6005A-T6, 45.2~kg) + collars/boom/gaff/bowsprit/5 stays & 108.0 & 3.22 & 0.00 & 4.15 \\
+Sails & Gaff mainsail + roller-furling jib + deck hardware/halyards/pulpits/lifelines & 58.0 & 3.62 & 0.00 & 2.25 \\
+Propulsion & 15~HP 2-stroke outboard 25" XL shaft (40~kg) + stainless telescopic vertical rail (10~kg) & 50.0 & 7.90 & $-$0.18 & 0.85 \\
+Stern Ext. & 2-level folding stern platform + telescopic stainless MOB ladder (Starboard) & 26.0 & 7.92 & +0.35 & 0.88 \\
+Interior & Lightweight bow berth (6--9~mm) + starboard dinette furniture + cabin sole & 68.0 & 3.15 & +0.12 & 0.72 \\
+Interior & Enclosed port head + port galley (counter, sink, 2-burner gimbaled stove) & 62.0 & 4.35 & $-$0.68 & 0.88 \\
+Systems & 2$\times$150~W solar + RPi/AIS/VHF + manual \& electric bilge pumps + ISO 13297 wiring & 34.0 & 4.20 & +0.25 & 1.35 \\
+Systems & Marine LiFePO4 12V 200Ah battery + BMS + Class T fuse (under starboard settee) & 22.0 & 4.35 & +0.72 & 0.36 \\
+Ground Tack. & 12~kg primary anchor + 15~m 8~mm chain + 40~m rode + kedge anchor & 45.0 & 0.95 & 0.00 & 1.02 \\
+\midrule
+\textbf{LIGHTSHIP} & \textbf{Ready-to-sail empty boat (no crew or consumables)} & \textbf{2,539.0} & \textbf{4.125} & \textbf{$-$0.004} & \textbf{0.540} \\
+\midrule
+Cruising (+) & 2 adults (175~kg), baffled water (100+40~L stbd), fuel+LPG (33~kg), provisions (82~kg) & +430.0 & 4.841 & +0.105 & 0.816 \\
+\textbf{CRUISING} & \textbf{Design Condition (2 adults overnight — Trim $-0.17^\circ$, Heel $+0.75^\circ$)} & \textbf{2,969.0} & \textbf{4.228} & \textbf{+0.012} & \textbf{0.580} \\
+\midrule
+Max Load (+) & +4 additional day-sailing adults in cockpit (320~kg) + dinghy/extra gear (60~kg) & +380.0 & 5.347 & 0.000 & 1.189 \\
+\textbf{MAX LOAD} & \textbf{6 adults day-sailing condition} & \textbf{3,349.0} & \textbf{4.355} & \textbf{+0.011} & \textbf{0.649} \\
+\bottomrule
+\end{tabularx}
+\caption{Consolidated 3D weight and CG schedule (\texttt{pesos\_cg.json}). Hull planking + stringers + lamination cross-check: 444.1~kg calculated vs. 446.0~kg budgeted ($-0.41\%$ variance).}
+\end{table}
+
+% ==================== 5. HYDROSTATICS & STABILITY ====================
+\section{3D Free-Trim Hydrostatics, $GZ$ Stability, and ISO 12217-2 (Real STIX)}
+
+The 3D hydrostatic engine integrates 51 transverse stations with \textbf{iterative free-trim ($\theta$) and sinkage ($z$) equilibrium} at every $5^\circ$ heel step ($\phi = 0^\circ\text{--}180^\circ$, $\rho = 1,025$~kg/m$^3$), explicitly modeling the \textbf{open cockpit recess}, \textbf{exclusion of emerged appendages} at large heel angles ($\phi > 85^\circ$), \textbf{free-surface correction of baffled tanks ($\Delta GM_{FS} = 0.8$~mm)}, and the \textbf{exact ISO 12217-2:2015 STIX factors}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r @{\hspace{0.55cm}} >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{Hydrostatic Parameter (Cruising)} & \textbf{Value} & \textbf{Stability / Ratio Index} & \textbf{Value} \\
+\midrule
+Displacement $\Delta$ / $\nabla_{\text{total}}$ & 2,969~kg / 2.897~m$^3$ & Displacement/Length ($D/L$) & 193.0 (agile cruiser) \\
+Submerged appendage volume & 0.0898~m$^3$ & Sail Area/Displacement ($SA/D$) & 16.95 (very lively) \\
+Waterline ($LWL$) / $BWL$ & 7.54~m / 2.22~m & Ballast Ratio ($B/D$) & 31.0\% (920~kg) \\
+Hull / Total Draft ($T$) & 0.421~m / 1.02~m & Capsize Screening ($CSF$) & \textbf{1.96} ($\le 2.0$) \\
+Hull wetted surface ($S_w$) & 14.083~m$^2$ & Hull Speed ($V_{\text{hull}}$) & 6.66~kt \\
+$A_{wp}$ / $TPC$ / $MTC$ & 12.13~m$^2$ / 124.3~kg/cm / 50.7~kgm/cm & $KB$ / $KG$ / $BM_T$ & 0.265 / 0.580 / 1.237~m \\
+$LCB$ vs. $LCG$ / Static trim & 4.228 / 4.228~m ($-0.17^\circ$) & $GM_{T,\text{eff}}$ ($\Delta GM_{FS}=0.8$~mm) & \textbf{0.921~m} \\
+Static transverse heel & \textbf{+0.75$^\circ$} ($y_{CG}=+12.1$~mm) & $GZ_{\max}$ @ $55^\circ$ / $RM_{30}$ & \textbf{0.472~m} / 10,292~N$\cdot$m \\
+$C_b$ / $C_p$ / $C_m$ / $C_{wp}$ & 0.398 / 0.590 / 0.675 / 0.724 & $AVS$ bare / w/ Pilothouse & \textbf{121.7$^\circ$} / \textbf{180.0$^\circ$} \\
+Outboard 25" XL plate depth & \textbf{27.5~cm} ($\ge 25$~cm OK) & $GZ_{90^\circ}$ bare / w/ PH & +0.308~m / +0.453~m \\
+\bottomrule
+\end{tabularx}
+\caption{Hydrostatic and stability summary at Cruising condition (2,969~kg, 920~kg ballast with 262~kg Pb/bulb at $z_{CG}=-0.470$~m, Ø5½" aluminum mast).}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth]{../05_simulacoes_e_resultados/resultados/curva_gz.png}
+\caption{Free-trim static stability curves $GZ(0^\circ\text{--}180^\circ)$ for Cruising (bare hull and ISO 12216 pilothouse), Lightship, and Max Load (6 adults).}
+\end{figure}
+
+\subsection{ISO 12217-2 (CE Category B) Verification and 40-Knot Gust Response}
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+\textbf{ISO 12217-2 Scenario ($L_{BS}=7.63$~m, $\phi_D = 98^\circ$ sealed / $61.9^\circ$ open)} & \textbf{Bare Hull} & \textbf{Hull+Unsink.} & \textbf{PH+Unsink.} \\
+\midrule
+Factors: $F_{DL} / F_{BD} / F_{WM} / F_{DF}$ & \multicolumn{3}{c}{$0.953 \;/\; 1.063 \;/\; 1.250 \;/\; 1.089$} \\
+Dynamic factors: $F_{KR} / F_{IR} / F_{DS}$ & 0.696 / 1.105 / 0.917 & 0.696 / 1.105 / 0.917 & 0.788 / 1.500 / 0.935 \\
+Flotation bonus ($\delta$, buoyancy $2,850$~kg / $FS=2.76\times$) & +0.0 & +5.0 & +5.0 \\
+\textbf{Real ISO 12217-2 STIX (Cat. B minimum = 23.0)} & \textbf{23.8 (PASS)} & \textbf{28.8 (PASS)} & \textbf{34.8 (PASS)} \\
+\textbf{AVS (Cat. B minimum = 110.0$^\circ$)} & \textbf{121.7$^\circ$} & \textbf{121.7$^\circ$} & \textbf{180.0$^\circ$} \\
+\bottomrule
+\end{tabularx}
+\caption{Exact ISO 12217-2:2015 factor breakdown (\texttt{resultados\_minuano26.json}).}
+\end{table}
+
+\begin{destaque}[40-Knot Gust Safety ($\cos^{1.3}\phi$ Model, Unclipped) and Unsinkability]
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Full CE Category B compliance (even bare hull):} with 262~kg of lead per bulb ($z_{CG}=-0.470$~m, 920~kg total), \textbf{even ignoring the flotation bonus and pilothouse buoyancy}, the bare hull achieves \textbf{STIX = 23.8 ($\ge 23$)} and \textbf{AVS = 121.7$^\circ$ ($\ge 110^\circ$)} — rising to \textbf{STIX = 28.8} with the sealed watertight compartments ($2.78$~m$^3$, $FS=2.76\times$) and \textbf{STIX = 34.8} ($AVS = 180^\circ$) with the ISO 12216 pilothouse (18~mm washboard mandatory offshore / $>20$~kt for $\phi_D = 98^\circ$).
+  \item \textbf{40-knot gust (Beaufort Force 8--9):} bare poles = \textbf{8.2$^\circ$ (stable)}; 2 reefs (72\% sail area) = \textbf{44.4$^\circ$ (stable equilibrium)}; 3 reefs (56\% sail area) = \textbf{33.9$^\circ$ (stable equilibrium)}.
+\end{itemize}
+\end{destaque}
+
+% ==================== 6. HYDRODYNAMICS, XFOIL, VPP, CFD ====================
+\section{Hydrodynamics, Aerodynamics, XFOIL 6.99, VPP, and OpenFOAM 3D CFD}
+
+\subsection{2D Viscous Section Analysis (XFOIL 6.99) and 20 mm Flat-Plate Keel Trade-Off}
+Full viscous polars were computed in \textbf{XFOIL 6.99} at actual 5.5~kt Reynolds numbers ($Re_{\text{keel}} = 3.01\times 10^6$, $Re_{\text{rudder}} = 7.85\times 10^5$), directly comparing the \textbf{20~mm beveled steel flat plate ($t/c \approx 1.6\text{--}2\%$)} against symmetric NACA reference foils:
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lrrrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Appendage / Section} & \textbf{$Re$} & \textbf{$C_{d,0}$} & \textbf{$C_{L,\max}$} & \textbf{$\alpha_{\text{stall}}$} & \textbf{$(L/D)_{\max}$ and Design Selection} \\
+\midrule
+\textbf{Keel 20~mm Flat Plate ($\sim$2\%)} & $\mathbf{3.01\times 10^6}$ & \textbf{0.00663} & \textbf{0.766} & \textbf{10.0$^\circ$} & \textbf{7.3 — SELECTED (100\% solid steel, zero foam core, lower 0$^\circ$ drag in CFD)} \\
+Keel NACA 0010 (ref.) & $3.01\times 10^6$ & 0.00470 & 1.611 & 17.0$^\circ$ & 95.8 — faired reference (optional future fairing) \\
+Keel NACA 0012 (ref.) & $3.01\times 10^6$ & 0.00509 & 1.655 & 18.0$^\circ$ & 99.4 — faired reference (higher pure pointing) \\
+Rudder NACA 0012 (ref.) & $7.85\times 10^5$ & 0.00557 & 1.312 & 14.0$^\circ$ & 70.0 — root thickness 48~mm (tight for Ø50 stock) \\
+\textbf{Rudder NACA 0015} & $\mathbf{7.85\times 10^5}$ & \textbf{0.00666} & \textbf{1.365} & \textbf{17.0$^\circ$} & \textbf{73.6 — SELECTED (17$^\circ$ stall + 60~mm root for Ø50~mm stock)} \\
+\bottomrule
+\end{tabularx}
+\caption{2D viscous polar results computed in XFOIL 6.99 (\texttt{resultados\_xfoil.json}).}
+\end{table}
+
+\begin{nota}[Direct Hydrodynamic Comparison: 20 mm Flat-Plate Keel vs. Faired NACA 0012]
+The choice of \textbf{20~mm beveled steel plates + 32$^\circ$ bulbs + face-machined 16~mm flanges (slotless)} over foam-faired NACA~0012 blades was quantified under identical OpenFOAM 3D, XFOIL 6.99, VPP, and ISO 12217-2 runs:
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Hydrodynamic / Stability Metric} & \textbf{Faired NACA 0012} & \textbf{20 mm Flat Plate} & \textbf{Real Difference} \\
+\midrule
+OpenFOAM 3D (5.5~kt double-body drag) & 365.1~N ($4.33$~HP) & \textbf{362.1~N ($4.30$~HP)} & \textbf{$-$0.8\% (slightly lower motoring drag)} \\
+OpenFOAM 3D (6.5~kt double-body drag) & 503.8~N ($10.52$~HP) & \textbf{499.5~N ($10.48$~HP)} & \textbf{$-$0.9\% (lower straight-line drag)} \\
+VPP Max Speed (reaching, TWS 14~kt) & 6.54~kt & \textbf{6.53~kt} & $-$0.01~kt (virtually identical) \\
+VPP Upwind VMG (TWS 10 / 14~kt) & 2.84 / 3.24~kt & \textbf{2.78 / 3.14~kt} & $-$0.06 to $-$0.10~kt ($\sim$2--3\% lower) \\
+XFOIL 2D ($C_{L,\max}$ / $\alpha_{\text{stall}}$) & 1.66 / 18$^\circ$ & \textbf{0.77 (eff. 0.95) / 10$^\circ$} & Slightly narrower close-hauled margin ($<45^\circ$) \\
+ISO 12217-2 Stability ($GM_T$ / bare STIX) & 0.859~m / 22.6 & \textbf{0.921~m / 23.8} & \textbf{+6.2~cm $GM_T$ / +1.2 STIX} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Engineering conclusion:} motoring, reaching, and downwind speeds are identical or slightly improved ($-0.9\%$ drag). Close-hauled VMG ($TWA < 48^\circ$) drops by just 2--3\% ($0.06\text{--}0.10$~kt) in exchange for 100\% solid steel construction, zero foam delamination risk, superior grounding durability, and higher $GM_T$ and STIX.
+\end{nota}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../05_simulacoes_e_resultados/resultados/xfoil_polares_comparacao.png}
+\caption{2D viscous polars in XFOIL 6.99 comparing the 2\% flat plate, NACA 0010/0012/0015 keel sections, and NACA 0012/0015 rudders.}
+\end{figure}
+
+\subsection{Gaff Sail Plan (Sailcut CAD), Ø5½" Aluminum Mast, and $CE / CLR$ Balance}
+The \textbf{single-piece seamless Ø5½"$\times$3/16" aluminum mast} (\texttt{139.7$\times$4.76~mm}, 45.2~kg, certified \textbf{6061-T6} or \textbf{6005A-T6}) is deck-stepped at $x = 2.81$~m ($h = 8.30$~m above deck, masthead at $z = 9.74$~m). Boom $E = 4.20$~m, luff $P = 4.70$~m, and gaff $G = 3.45$~m at $46^\circ$ deliver \textbf{21.54~m$^2$} of mainsail (3 reefs), paired with a \textbf{12.90~m$^2$} roller-furling jib on a fixed 0.70~m bowsprit (total upwind area \textbf{34.44~m$^2$}, plus an optional 36~m$^2$ gennaker). Native \texttt{.saildef} files are provided in \texttt{05\_simulacoes\_e\_resultados/arquivos\_software\_simulacao/sailcut\_cad/}.
+
+Geometric balance yields $x_{CE} = 3.522$~m ($z_{CE} = 4.853$~m) and $x_{CLR} = 4.269$~m ($z_{CLR} = -0.056$~m) $\Rightarrow$ \textbf{Lead = 9.91\% of $LWL$} — right in the ideal 8\%--12\% sweet spot for light, predictable weather helm.
+
+\begin{nota}[Spreaderless 5-Stay Rig + Seamless Ø5½" Aluminum Mast (100\% Clear for Mast Hoops)]
+Because the gaff mainsail runs on mast hoops (no track), the standing rigging uses \textbf{exactly 5 stays — all terminating above the gaff jaws ($z = 7.08$~m)}, eliminating backstay, spreaders, and running backstays:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{Seamless Ø5½"$\times$3/16" Aluminum Mast (\texttt{139.7$\times$4.76~mm}, 45.2~kg, 6061-T6/6005A-T6):} completely unobstructed from $z=1.44$ to $z=7.25$~m (unsupported span $L_{\text{eff}} = 5.81$~m), delivering \textbf{$FS_{\text{Euler}} = 4.44\times$} at the base, \textbf{$FS_{\text{stress}} = 6.37\times$ base / $4.46\times$ top (6061-T6) / $4.00\times$ (6005A-T6)}, split 316L collars + 2~mm EPDM isolation + epoxy-bonded internal compression tubes Ø130$\times$3$\times$100~mm (zero structural bolt holes through the mast wall), continuous \textbf{50~mm$^2$} lightning conductor to the steel keel ($R\le 1\,\Omega$), internal $80\times 100$~mm compression post ($FS=11.0\times$), and \textbf{zero deck penetration} (\texttt{M26-mastro\_aluminio\_ferragens.pdf}).
+  \item \textbf{1 Forestay (Ø7~mm AISI 316 1$\times$19, 37.5~kN):} bowsprit ($x=-0.70$~m) to upper collar ($z=9.07$~m).
+  \item \textbf{2 Aft Upper Shrouds (Ø7~mm AISI 316 1$\times$19, 37.5~kN):} mounted on \textbf{external zero-deck-hole chainplates} at Q5 ($x=4.40$~m, $y=\pm 1.30$~m, 27~cm clear outboard of the pilothouse; $6\times 60\times 450$~mm 316L strap + 30~mm hardwood pad + 4$\times$ M12 A4-80, $FS_{\text{shear}} = 7.3\times$, $FS_{\text{bearing}} = 2.88\times$) to $z=9.15$~m ($FS = \mathbf{3.13\times}$ on a single shroud; $FS = \mathbf{6.89\times}$ under 36~m$^2$ gennaker). Free boom swing $\approx 39.3^\circ$ (\textbf{mandatory boom preventer} and chafe guards downwind).
+  \item \textbf{2 Throat Shrouds (Ø6~mm AISI 316 1$\times$19, 27.5~kN):} on \textbf{external zero-hole chainplates} at Q3 ($x=2.81$~m, $y=\pm 0.97$~m; $5\times 50\times 350$~mm 316L strap + 25~mm pad + 3$\times$ M10 A4-80, $FS_{\text{shear}} = 10.3\times$) to the \textbf{throat collar at $z=7.25$~m} (17~cm above the top mast hoop — $FS = \mathbf{6.26\times}$).
+\end{itemize}
+\end{nota}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-sailplan.png}
+\caption{Drawing \texttt{M26-sailplan}: Complete Gaff Sloop Sail Plan, seamless Ø5½"$\times$3/16" aluminum mast (100\% clear for hoops up to $z=7.25$~m), 5-stay rig, and $CE/CLR$ balance (Lead = 9.91\%).}
+\end{figure}
+
+\subsection{Velocity Prediction Program (CFD-Coupled VPP) and Auxiliary Propulsion}
+The VPP couples directly to the 3D OpenFOAM form factor ($k_{\text{form}} = 1.568$ over ITTC hull friction), including pilothouse windage and real 20~mm flat-plate keel lift/drag efficiency.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+\textbf{$TWS$ (kt)} & \textbf{Reef} & \textbf{$V_s$ @ $42^\circ$} & \textbf{$V_s$ @ $48^\circ$} & \textbf{Upwind VMG} & \textbf{$TWA_{\text{up}}$} & \textbf{Max Speed ($V_s$)} & \textbf{Downwind VMG} \\
+\midrule
+6 & 100\% & 0.94~kt & 2.41~kt & 1.87~kt & 55$^\circ$ & 4.23~kt & 2.47~kt \\
+10 & 100\% & 1.56~kt & 3.91~kt & 2.78~kt & 55$^\circ$ & 5.77~kt & 4.11~kt \\
+14 & 100\% & 2.10~kt & 4.69~kt & 3.14~kt & 48$^\circ$ & 6.53~kt & 5.43~kt \\
+18 & 85\% (1st) & 2.26~kt & 5.02~kt & 3.36~kt & 48$^\circ$ & 6.91~kt & 6.13~kt \\
+22 & 72\% (2nd) & 2.28~kt & 5.13~kt & 3.44~kt & 48$^\circ$ & 7.19~kt & 6.61~kt \\
+28 & 56\% (3rd) & 2.35~kt & 5.24~kt & 3.51~kt & 48$^\circ$ & 7.50~kt & 7.12~kt \\
+\bottomrule
+\end{tabular}
+\caption{Final CFD-coupled VPP speed polars for the Minuano 26.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\linewidth]{../05_simulacoes_e_resultados/resultados/polar_vpp.png}\hfill
+\includegraphics[width=0.53\linewidth]{../05_simulacoes_e_resultados/resultados/resistencia_e_motor.png}
+\caption{(Left) VPP Polar Diagram ($TWS = 6$--28~kt); (right) 3D CFD-calibrated resistance curve + Delft wave drag and shaft power required for the 15~HP 2-stroke outboard.}
+\end{figure}
+
+\subsection{3D RANS CFD Simulation (OpenFOAM $k$-$\omega$ SST — 5.5 kt and 6.5 kt)}
+The 3D CAD geometry of the 3-cone hull ($K \equiv 0$) with twin flat-plate keels, 32$^\circ$ bulbs, and external rudders was meshed via \texttt{blockMesh} + \texttt{surfaceFeatureExtract} + \texttt{snappyHexMesh} (\textbf{103,392 cells}, \textbf{2.65 prism boundary layers}, 8,016 half-hull faces, total $S_w = 18.48$~m$^2$) and solved in \textbf{OpenFOAM v1912 (\texttt{simpleFoam}, $k$-$\omega$ SST)} by direct field integration of $(p, \mathbf{U}, \nu_t)$:
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Speed} & \textbf{Iter.} & \textbf{$F_p$ (Form)} & \textbf{$F_v$ (Visc.)} & \textbf{$F_{db}$ CFD} & \textbf{$y^+_{p50}$} & \textbf{$R_{\text{wave}}$ Delft} & \textbf{$R_{\text{total}}$ Hyb.} & \textbf{Power ($\eta=48\%$)} \\
+\midrule
+\textbf{5.5~kt} ($2.83$~m/s) & 168 & 170.3~N & 191.8~N & \textbf{362.1~N} & 239.5 & 182.1~N & \textbf{544.2~N} & \textbf{4.30~HP} \\
+\textbf{6.5~kt} ($3.34$~m/s) & 169 & 238.2~N & 261.3~N & \textbf{499.5~N} & 279.6 & 622.6~N & \textbf{1,122.1~N} & \textbf{10.48~HP} \\
+\bottomrule
+\end{tabular}
+\caption{OpenFOAM 3D CFD results (\texttt{resultados\_cfd.json}).}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../05_simulacoes_e_resultados/resultados/cfd_pressao_velocidade.png}
+\caption{OpenFOAM 3D RANS ($k$-$\omega$ SST): pressure coefficient $C_p$ on the 3-cone hull + twin keels + external rudders and velocity field $|U|/V_0$ at the waterline (5.5~kt and 6.5~kt).}
+\end{figure}
+
+% ==================== 7. STRUCTURAL SCANTLINGS ISO 12215 ====================
+\section{Complete Structural Scantlings (ISO 12215-5 / 12215-8 / 12215-9 / 12216)}
+
+\subsection{Orthotropic 10 mm Plywood Panels and Continuous Stringers (ISO 12215-5)}
+All panels were verified using the conservative cross-grain design strength of BS 1088 / ABNT NBR 9532 marine plywood ($\sigma_{d,\perp} = 15$~MPa) — \textbf{even without crediting internal fiberglass} (external hull 100\% \texttt{EBX300}, interior sealed with 3 coats epoxy + corner tapes) — over the reduced spans of \textbf{16 frames (Q1--Q8 + F0--F7)} ($l_u = 550$~mm max. bottom; $950$~mm max. topsides) with bottom stringers routed at fractions \texttt{0.36/0.77} clear of the 40~mm keel pad:
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrrrrrr@{}}
+\toprule
+\textbf{Panel / Zone (Uniform 10 mm)} & \textbf{$b$ (mm)} & \textbf{$l$ (mm)} & \textbf{$P$ (kPa)} & \textbf{$t_{\text{req}}$ (bare)} & \textbf{$t_{\text{req}}$ (w/ glass)} & \textbf{$t_{\text{adopted}}$} & \textbf{Status} \\
+\midrule
+Bow Bottom (Slamming) & 335 & 550 & 26.9 & 9.57~mm & 8.62~mm & \textbf{10.0~mm} & PASS \\
+Midship Bottom & 335 & 550 & 23.7 & 8.98~mm & 8.08~mm & \textbf{10.0~mm} & PASS \\
+Lower Topside & 325 & 950 & 15.7 & 7.44~mm & 6.70~mm & \textbf{10.0~mm} & PASS \\
+Upper Topside & 340 & 950 & 13.3 & 7.16~mm & 6.45~mm & \textbf{10.0~mm} & PASS \\
+Deck \& Pilothouse & 450 & 950 & 9.1 & 7.83~mm & 7.05~mm & \textbf{10.0~mm} & PASS \\
+\bottomrule
+\end{tabularx}
+\caption{Orthotropic verification of 10~mm marine plywood panels (ISO 12215-5). Verify actual plywood sheet thickness $\ge 9.6$~mm and apply local internal 1$\times$ \texttt{EBX300} across Q1--Q3 and Q4--Q5. Watertight bulkheads: req. $11.9$~mm $\rightarrow$ adopted 12~mm (18~mm at Q3/Q4/Q5; 36~mm at Q8).}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrrrrrr@{}}
+\toprule
+\textbf{Stringer / Beam (Hardwood/C25)} & \textbf{Section (mm)} & \textbf{$s$ (mm)} & \textbf{$l_u$ (mm)} & \textbf{$SM / SM_{\text{req}}$ (cm$^3$)} & \textbf{$FS_{\text{bend}}$} & \textbf{Deflection} & \textbf{$\tau$ (MPa)} \\
+\midrule
+Bow Bottom Stringer & $28\times 52$ & 335 & 550 & 24.8 / 11.4 & \textbf{2.18$\times$} & $L/1379$ & 1.70 \\
+Midship Bottom Stringer & $28\times 52$ & 335 & 550 & 24.8 / 10.0 & \textbf{2.48$\times$} & $L/1565$ & 1.50 \\
+Lower Topside Stringer & $\mathbf{30\times 60}$ & 325 & 950 & 33.3 / 19.2 & \textbf{1.74$\times$} & $L/699$ & 1.35 \\
+Upper Topside Stringer & $\mathbf{30\times 60}$ & 340 & 950 & 33.3 / 17.0 & \textbf{1.96$\times$} & $L/788$ & 1.19 \\
+Deck / Pilothouse Beam & $30\times 55$ & 450 & 950 & 28.8 / 15.4 & \textbf{1.87$\times$} & $L/705$ & 1.18 \\
+\bottomrule
+\end{tabularx}
+\caption{Section modulus ($SM$), deflection ($<L/200$), and shear ($\tau < 2.8$~MPa) verification of continuous longitudinal stringers across 16 frames.}
+\end{table}
+
+\subsection{Twin Keels (ISO 12215-9), Cast-in-Place G10 Bed, Rudders (ISO 12215-8), and Ø5½" Mast}
+
+\begin{nota}[Compensating the 5.7 mm Conical Hull Twist on the 10 mm G10/FR4 Rigid Bed]
+Because the conical hull bottom deadrise transitions from $14.61^\circ$ at $x=2,925$~mm to $12.58^\circ$ at $x=4,305$~mm (mean $13.7^\circ$), a rigid 320~mm-wide flat plane experiences a geometric twist of $\Delta z = 320 \cdot (\tan 14.61^\circ - \tan 12.58^\circ) \approx \mathbf{5.7\text{ mm}}$ between diagonal corners. To guarantee 100\% solid bearing under $110\text{--}130$~N$\cdot$m bolt torque with zero elastomeric creep, the 10~mm G10/FR4 plate is bonded over a \textbf{cast-in-place structural leveling bed} of epoxy + 50\% milled glass fibers + colloidal silica (varying from $\sim 1.5$~mm at high corners to $\sim 7.2$~mm at low corners), pressed flat with the release-wrapped steel flange to achieve $\le 0.3$~mm/300~mm flatness. Sikaflex 291i acts exclusively as a perimeter seal inside the $6\times 6$~mm groove outboard of the bolt line.
+\end{nota}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+\textbf{Standard / Element} & \textbf{Critical Load Case} & \textbf{Adopted Engineering (Version 3.0)} & \textbf{Stress / Safety Factor} \\
+\midrule
+\textbf{ISO 12215-9} Keel (Knockdown) & $90^\circ \times 2.5$ dynamic heel: $M = 4,755$~N$\cdot$m per keel & 20~mm ASTM A36 flat plate welded at $86.3^\circ\pm 0.5^\circ$ (exact $10.0^\circ$ splay) + 32$^\circ$ bulb w/ \textbf{262~kg Pb/side = 460~kg/side} & $\sigma = 51.7$~MPa $\Rightarrow$ \textbf{$FS = 4.84\times$} \\
+\textbf{ISO 12215-9} Beaching & Dry beaching \textbf{2g asymmetric 65/35}: $F_v = 37.9$~kN, $M_{\text{lat}} = 4,075$~N$\cdot$m & 20~mm plate + 40~mm solid base + \textbf{cast-in-place 10~mm G10 rigid bed} + \textbf{3 floors $80\times 100$~mm to Chine~1} & Blade \textbf{$FS = 5.48\times$}; Floors \textbf{$FS = 2.50\times$} \\
+\textbf{ISO 12215-9} Grounding 1.8g & Longitudinal impact $1.8g$: $F = 52.4$~kN, $M = 29.3$~kN$\cdot$m (slotless) & \textbf{Flange 18$\rightarrow$machined 16.0$\pm$0.2~mm} on \textbf{G10 10~mm bed} (ext. $6\times 6$~mm Sikaflex groove) + \textbf{10$\times$ M16 A4-80} (Ø17.0) in Ø32 G10 bushings & M16 \textbf{$FS = 6.99\times$} (w/ 0.80 factor); G10 \textbf{$FS = 4.40\times$} \\
+\textbf{ISO 12215-9} Weld / Galv. & Double-bevel $45^\circ\pm 5^\circ$ full-penetration weld & E7018 weld + \textbf{100\% PT/UT NDT mandatory} + post-weld facing + Sa 2½ + zinc-rich primer + G10 + 2$\times$ 0.5~kg Zn anodes & $\tau = 11.6$~MPa $\Rightarrow$ \textbf{$FS = 15.46\times$} \\
+\textbf{ISO 12215-8} External Rudders & Design speed \textbf{10~kt}: $F=4,351$~N, $M=1,608$~N$\cdot$m, $T=244$~N$\cdot$m & Solid \textbf{cold-drawn AISI 316L Ø50.00~h7/h8 ($f_y \ge 350$~MPa)}, POM bearings ($0.40\text{--}0.60$~mm) + M12 tie-bar; $R_{\inf}=649$~kgf & $\sigma_{vm}=132.2$~MPa $\Rightarrow$ \textbf{$FS = 2.65\times$} (Duplex $2.48\times$) \\
+\textbf{Ø5½" Mast} + Q5/Q3 Chainplates & Base comp. $20.9$~kN / $M_{\text{top}}=3.0$~kN$\cdot$m ($5.81$~m clear hoop span) & Seamless \textbf{Ø5½"$\times$3/16"} aluminum tube (\textbf{6061-T6/6005A-T6}, 45.2~kg) + 316L collars + internal compression tubes + 50~mm$^2$ lightning & $FS_{\text{Euler}}=\mathbf{4.44\times}$; top $\mathbf{4.46\times}$/$\mathbf{4.00\times}$; Q5 $\mathbf{7.3\times}$; post $\mathbf{11.0\times}$ \\
+\textbf{ISO 12216 / 11812 / 15083} & Glazing, cockpit drains, bilge, electrical, LPG & \textbf{10~mm} polycarbonate (req. 8.0~mm); 18~mm washboard; 4$\times$ Ø50 scuppers; manual+elec. bilge; LiFePO4 200Ah + Class T; LPG solenoid & \textbf{100\% CE CAT. B PASS} \\
+\bottomrule
+\end{tabularx}
+\caption{Consolidated structural verification summary (\texttt{escantilhoes\_iso12215.json}).}
+\end{table}
+
+% ==================== 8. EXECUTIVE DRAWINGS & CNC ====================
+\section{Executive Construction Drawings (\texttt{M26-*}) and 1:1 CNC Package}
+
+The complete vessel is detailed across \textbf{13 dimensioned executive drawings (PNG + PDF, mm)} and two 1:1 CNC vector master files: \textbf{\texttt{M26-LOFT.dxf}} (26 standardized layers: \texttt{CUT\_OUTER}, \texttt{CUT\_INNER}, \texttt{DOG\_BONE} $R=4.5$~mm, \texttt{SCARF\_1\_8}, \texttt{DRILL\_*}, \texttt{COUNTERSINK\_90\_D30}, \texttt{GROOVE\_SIKA\_6x6}, \texttt{ENGRAVE\_CL/DWL/LABEL}, steel/G10/stainless; 631 entities, \textbf{0 open polylines}) and \textbf{\texttt{M26-NESTING-2200x1600.dxf}} (real $2200\times 1600$~mm plywood sheets, 276 entities, \textbf{0 open polylines} — \textbf{51 total sheets}, ~46--47 with concave CAM nesting).
+
+\subsection{Table of the 16 Structural Frames (8 Full Bulkheads Q1--Q8 + 8 Auxiliaries F0--F7)}
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{@{}crrclrrrr@{}}
+\toprule
+\textbf{ID} & \textbf{$X$ (mm)} & \textbf{$\Delta X$ (mm)} & \textbf{Ply} & \textbf{Structural Role} & \textbf{$z_k$ (mm)} & \textbf{$y_1 / z_1$} & \textbf{$y_2 / z_2$} & \textbf{$y_s / z_s$} \\
+\midrule
+\textbf{F0} & 550 & 550 & 12~mm & Bow Semi-Frame (reduces span $1100\rightarrow 550$~mm) & 279 & 99 / 320 & 167 / 961 & 226 / 1605 \\
+\textbf{Q1} & 1100 & 550 & 12~mm & Watertight Collision Bulkhead & 192 & 290 / 288 & 357 / 910 & 416 / 1556 \\
+\textbf{F1} & 1580 & 480 & 12~mm & Bow Floor Frame (under berth) & 129 & 457 / 271 & 523 / 871 & 581 / 1518 \\
+\textbf{Q2} & 2050 & 470 & 12~mm & Bow Berth Ring Bulkhead & 80 & 609 / 261 & 678 / 838 & 737 / 1485 \\
+\textbf{F2} & 2430 & 380 & 12~mm & Berth Floor Frame & 49 & 720 / 256 & 795 / 816 & 855 / 1461 \\
+\textbf{Q3} & 2810 & 380 & \textbf{18~mm} & Mast Structural Ring + Compression Post + Q3 Chainplate & 25 & 817 / 253 & 902 / 797 & 964 / 1440 \\
+\textbf{F3} & 3180 & 370 & 12~mm & Cabin Entry Floor Frame & 9 & 894 / 250 & 995 / 782 & 1060 / 1422 \\
+\textbf{Q4} & 3550 & 370 & \textbf{18~mm} & Forward Keel / Galley Ring Bulkhead & 1 & 954 / 248 & 1075 / 771 & 1144 / 1407 \\
+\textbf{F4} & 3980 & 430 & 12~mm & Central Keel Box-Floor Frame & $-$1 & 1001 / 245 & 1151 / 762 & 1227 / 1393 \\
+\textbf{Q5} & 4400 & 420 & \textbf{18~mm} & Aft Keel / Head Ring Bulkhead + Q5 Chainplate & 7 & 1023 / 244 & 1206 / 757 & 1291 / 1382 \\
+\textbf{F5} & 4880 & 480 & 12~mm & Head / Dinette Floor Frame & 26 & 1020 / 244 & 1247 / 757 & 1343 / 1374 \\
+\textbf{Q6} & 5350 & 470 & 12~mm & Aft Pilothouse / Companionway Bulkhead & 56 & 992 / 249 & 1265 / 763 & 1373 / 1370 \\
+\textbf{F6} & 6050 & 700 & 12~mm & Cockpit Ring Frame (full height to sheer: 700~mm span) & 121 & 911 / 267 & 1256 / 781 & 1382 / 1373 \\
+\textbf{Q7} & 6750 & 700 & 12~mm & Watertight Cockpit / Stern Bulkhead & 210 & 806 / 307 & 1210 / 812 & 1352 / 1385 \\
+\textbf{F7} & 7280 & 530 & 12~mm & Stern Semi-Frame (reduces span $1050\rightarrow 525$~mm) & 294 & 728 / 357 & 1156 / 843 & 1308 / 1400 \\
+\textbf{Q8} & 7800 & 520 & \textbf{36~mm} & Reinforced Transom (2$\times$18~mm: Rudders + Outboard) & 387 & 670 / 422 & 1091 / 880 & 1251 / 1420 \\
+\bottomrule
+\end{tabular}
+\caption{Internal cut geometry (10~mm hull skin already deducted) of the 16 structural frames. Real CNC sheet list (\texttt{M26-NESTING-2200x1600.dxf}): 22$\times$ 10~mm, 12$\times$ 12~mm, 12$\times$ 18~mm, and 5$\times$ 6--9~mm = \textbf{51 total sheets} (~46--47 with concave CAM nesting).}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-frames1.png}
+\caption{Drawing \texttt{M26-frames1}: Frames F0, Q1, F1, Q2, F2, Q3 (18~mm mast ring), F3, and Q4 (18~mm forward keel bulkhead) dimensioned in mm with stringer notches.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-frames2.png}
+\caption{Drawing \texttt{M26-frames2}: Frames F4, Q5 (18~mm aft keel bulkhead), F5, Q6, F6 (full-height cockpit ring), Q7, F7 (stern semi-frame), and Q8 (36~mm transom) dimensioned in mm.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-structure.png}
+\caption{Drawing \texttt{M26-structure}: Longitudinal section, structural bottom plan (16 frames + deviated $28\times 52$~mm bottom stringers + $30\times 60$~mm topside stringers), and deck framing ($30\times 55$~mm beams).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-appendages.png}
+\caption{Drawing \texttt{M26-appendages}: Slotless twin keel fabrication — 20~mm A36 blade welded at $86.3^\circ\pm 0.5^\circ$ + 32$^\circ$ bulb with 262~kg Pb/side (460~kg/side) + face-machined $16.0\pm 0.2$~mm flange on 10~mm G10 rigid bed + $80\times 100$~mm floors and steel/stainless CNC cut list.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-cadastes_e_fixacao_quilha.png}
+\caption{Drawing \texttt{M26-cadastes\_e\_fixacao\_quilha}: Executive drawings (mm) of external zero-hole chainplates Q5 and Q3, pilothouse deck clearance, internal keel grid, and close-up of the $h=26$~mm molding + 10~mm G10 bed + $6\times 6$~mm Sikaflex groove + M16 A4-80.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-leme_usinagem_solda_50mm.png}
+\caption{Drawing \texttt{M26-leme\_usinagem\_solda\_50mm}: Machine-shop and TIG welding drawing for twin rudders — Ø50.00~h7/h8 AISI 316L stock, full-penetration tangs + PT, POM bearings with $0.40\text{--}0.60$~mm marine clearance, and $\le 0.05$~mm coaxiality.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-mastro_aluminio_ferragens.png}
+\caption{Drawing \texttt{M26-mastro\_aluminio\_ferragens}: Executive hardware drawing for the seamless Ø5½"$\times$3/16" aluminum mast (6061-T6/6005A-T6) — 8~mm 316L step + UHMW plug with drains, split 316L collars + internal compression tubes, masthead sheave box, and 50~mm$^2$ lightning grounding.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-popa_motor_plataforma.png}
+\caption{Drawing \texttt{M26-popa\_motor\_plataforma}: Executive transom drawing (36~mm) — Ø50~mm bearing coordinates, telescopic 15~HP 25" XL outboard rail, and 2-level folding stern platform.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-LO_Color.png}
+\caption{Drawing \texttt{M26-LO\_Color}: Color general arrangement interior layout (1.95~m headroom, port head \& galley, starboard 2.10~m dinette \& nav station, starboard water/LiFePO4 counterbalancing transverse trim).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-panels_hull.png}
+\caption{Drawing \texttt{M26-panels\_hull}: 1:1 flat panel development (0.000~mm warp) of the 3 hull panels (10~mm) dimensioned every 500~mm (Bottom $7605\times 1064$~mm, Lower Topside $7992\times 684$~mm, Upper Topside $7996\times 750$~mm).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-panels_deck_pilothouse.png}
+\caption{Drawing \texttt{M26-panels\_deck\_pilothouse}: Flat patterns for deck, pilothouse, 10~mm polycarbonate window cutouts (ISO 12216), self-draining cockpit, and keel backing pads.}
+\end{figure}
+
+% ==================== 9. TRANSPARENCY & CERTIFICATION ====================
+\section{Methodological Transparency, Audit Gates, and Certification}
+
+\begin{aviso}[Engineering Responsibility, Construction Quality Gates, and Statutory Approval]
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Numerical reproducibility:} all 3D free-trim hydrostatics, $GZ(0^\circ\text{--}180^\circ)$ curves, exact ISO 12217-2 STIX calculations, ISO 12215-5/8/9/12216 scantlings, XFOIL 6.99 polars, CFD-coupled VPP, and OpenFOAM v1912 3D RANS $k$-$\omega$ SST simulations (5.5 and 6.5~kt) are fully auditable in \texttt{05\_simulacoes\_e\_resultados/}.
+  \item \textbf{Mandatory workshop quality gates (independent audit):} (1) cast the structural epoxy leveling bed ($1.5\rightarrow 7.2$~mm) in place beneath the 10~mm G10 plate to absorb the 5.7~mm conical hull twist; (2) archive mill/batch certificates for the \texttt{6061-T6/6005A-T6} mast tube, \texttt{M16 DIN 7991 A4-80} bolts, actual marine plywood thickness ($\ge 9.6$~mm), and 100\% \textbf{PT/UT} weld inspection reports; (3) weigh the completed hull and ballast bulbs and execute an inclining test prior to offshore voyaging to confirm actual $GM_T$, $\phi_D$, and STIX.
+  \item \textbf{Statutory certification:} as an offshore coastal vessel (\textbf{CE Category B}), submit this engineering report, 3D CAD models (\texttt{minuano-26.FCStd}/\texttt{.step}), and CNC package (\texttt{M26-LOFT.dxf}) to a licensed Naval Architect for formal design sign-off (e.g., CREA ART / NORMAM-211 in Brazil or CE RCD Notified Body review in Europe) prior to construction.
+\end{itemize}
+\end{aviso}
+
+\end{document}

@@ -1,0 +1,53 @@
+# Minuano 26 Open-Source Sailboat Project — Dual Open License
+
+Copyright (c) 2026 Minuano 26 Project Contributors
+
+This project is released as **Free and Open-Source Naval Design & Software** so anyone can freely **use, build, study, modify, adapt, and share** the vessel design, plans, CNC files, documentation, and engineering code — including for personal or commercial builds — provided appropriate attribution is given.
+
+---
+
+## 1. Boat Design, Plans, CAD, CNC/DXF, Manuals, Reports & Media
+**License: Creative Commons Attribution 4.0 International (CC BY 4.0)**  
+Applies to: `01_relatorio_engenharia/`, `02_manual_construtor/`, `03_construcao_cnc_e_pranchas/`, `04_orcamento_e_fornecedores/`, `05_simulacoes_e_resultados/resultados/`, CAD/STEP/STL/DXF files, Sailcut `.saildef` files, renders, and technical drawings.
+
+You are free to:
+- **Share** — copy and redistribute the material in any medium or format for any purpose, even commercially.
+- **Adapt** — remix, transform, and build upon the material (including building boats from these plans or creating derivative sailboat designs) for any purpose, even commercially.
+
+Under the following terms:
+- **Attribution** — You must give appropriate credit to the **Minuano 26 Open-Source Sailboat Project**, provide a link to the license (`https://creativecommons.org/licenses/by/4.0/`), and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your build.
+- **No additional restrictions** — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+---
+
+## 2. Simulation Scripts, Engineering Code & GitHub Pages Website
+**License: MIT License**  
+Applies to: Python calculation scripts (`*.py`), OpenFOAM/XFOIL case configurations and scripts, and the GitHub Pages website (`docs/`).
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## 3. Maritime Engineering & Construction Safety Disclaimer (Aviso de Segurança Naval)
+
+**EN:** All drawings, CNC cutting files, structural calculations, hydrostatic/stability data, and construction instructions in this repository are provided **"AS IS"**, without warranty of any kind, express or implied. Boatbuilding, welding, rigging, and offshore navigation involve inherent risks to life and property. The builder assumes sole responsibility for material quality, workmanship, structural verification, inclining tests, and compliance with applicable maritime regulations — including obtaining formal review and sign-off from a licensed Naval Architect (e.g., CREA ART / NORMAM-211 in Brazil or CE RCD conformity assessment in Europe) prior to construction and offshore operation.
+
+**PT-BR:** Todas as pranchas, arquivos CNC, cálculos estruturais, dados hidrostáticos/de estabilidade e instruções construtivas deste repositório são fornecidos **"NO ESTADO EM QUE SE ENCONTRAM" ("AS IS")**, sem garantias expressas ou implícitas. Construção naval, caldeiraria, mastreação e navegação em mar aberto envolvem riscos inerentes. O construtor assume integral responsabilidade pela qualidade dos materiais, execução, testes de estanqueidade/inclinação e conformidade com as normas marítimas aplicáveis — incluindo revisão formal e emissão de **ART por Engenheiro Naval habilitado no CREA** e regularização junto à Capitania dos Portos (**NORMAM-211/DPC**) antes da construção e navegação.

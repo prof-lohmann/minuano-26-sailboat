@@ -1,0 +1,21 @@
+etapa,categoria,item,ultra_diy_brl,enxuto_novo_brl,completo_brl,observacao
+1. Casco e Estrutura,Madeira,Compensado naval 10/12/18/6–9 mm (51 chapas CNC reais 2200×1600 mm ABNT; ~46–47 c/ CAM côncavo),16200,18400,21200,22×10 mm + 12×12 mm + 12×18 mm + 5×6–9 mm — 100% sincronizado com M26-NESTING-2200x1600.dxf!
+1. Casco e Estrutura,Madeira,"Madeira maciça estrutural + grelha quilhas 8×10 cm (0,75 m³ Garapeira/Freijó)",3890,4690,5490,"Longarinas fundo 28×52 + costado 30×60, vaus 30×55, chines, pilar 8×10, grelha quilhas 8×10 + base 20 mm"
+1. Casco e Estrutura,Corte,Serviço de corte CNC Router (M26-NESTING-2200x1600.dxf — chapas 10/12/18 mm),0,3100,3800,UltraDIY: corte manual na serra c/ pranchas cotadas
+1. Casco e Estrutura,Epóxi/Fibra,Resina epóxi náutica + endurecedor (110 kg) + cargas técnicas (18 kg),9800,11300,12700,Economia de 5 kg epóxi sem camada interna cheia e sem mastro de madeira
+1. Casco e Estrutura,Epóxi/Fibra,Fibra sem manta: 170 m² Biaxial ±45° EBX300 + 35 m² RE190P (e-Composites / Barracuda),4300,4950,5700,Casco externo 100% EBX300 + fitas internas EBX300 + convés/pilothouse 1× RE190P + Peel-Ply
+1. Casco e Estrutura,Consumíveis,"Lixas, rolos, pincéis, luvas nitrílicas, peel-ply (40 m² + tape 15/25), acetona",1800,2400,3000,Peel-ply achata costura do EBX300 e reduz 70% do lixamento
+2. Apêndices e Pintura,Quilhas,Quilhas duplas A36 20 mm + flange 18→16 faceado + 2× bulbo Ø180×1350 c/ 262 kg Pb (920 kg) + G10 10 mm,12800,15200,18200,Inclui solda full-pen E7018 + LP/UT + faceamento pós-solda + 2× chapa cama rígida G10/FR4 10 mm
+2. Apêndices e Pintura,Inox/Lemes,20× M16×100 DIN 7991 A4-80 + 2× eixos 316L Ø50×1780 h7/h8 + 4 mancais POM (649 kgf) + tie-bar M12,4900,5800,6800,"Atualizado Rev. 2.2 para AISI 316L Ø50 mm, buchas POM L=120/100 e rótulas M12 (Parafusos São José/SC)"
+2. Apêndices e Pintura,Pilothouse,Janelas policarbonato compacto 10 mm UV fumê (ISO 12216) + escotilha proa + Sikaflex 295 UV,2600,3500,4800,Policarbonato 10 mm normativo Cat. B (2× laterais 820×460 + 2× frontais 620×450)
+2. Apêndices e Pintura,Pintura,Primer epóxi barreira (12 L) + tinta PU náutica (10 L) + anti-incrustante (5 L),3900,4600,6200,Anti-incrustante indispensável para poita em Floripa
+3. Mastreação e Velas,Mastro,"Mastro tubo único alumínio Ø5½""×3/16"" (8,50 m 6061-T6/6005A-T6) + sapata 316L + colares/compression tubes + raio 50 mm²",5200,6900,9800,Peça única sem emendas (Farol/Manotaço/distribuidores Sul) + pino UHMW + retranca + carangueja
+3. Mastreação e Velas,Estaiamento,5 cabos AISI 316 1×19 (Ø7 proa/Q5 + Ø6 Q3) + esticadores + 4 cadastes externos Q5/Q3 + preventer,3300,3800,4700,Cadastes externos zero-furo no convés + buchas epóxi no costado
+3. Mastreação e Velas,Velas,"Mestra carangueja (21,5 m², 3 rizos) + Buja (12,9 m²) + enrolador + aros Ø180",8800,11500,17500,UltraDIY: buja c/ mosquetões; Completo inclui Gennaker 36 m² + snuffer
+3. Mastreação e Velas,Convés,"Catracas, moitões, cunhos, trilhos, escotas e adriças poliéster",3800,5800,8200,UltraDIY: catracas usadas revisadas + ferragens nacionais
+"4. Motor, Interior e Sistemas",Motor,"Motor 15 HP 2T rabeta 25"" XL (40 kg) + trilho telescópio 1"" (58 cm) + plataforma dobrável 2 níveis + escada MOB",8200,11800,16600,"Submersão real placa anticavitação -27,5 cm DWL + adoçamento no balde"
+"4. Motor, Interior e Sistemas",Piloto,Piloto automático de cana + controle remoto,3200,4200,5500,Essencial para operar sozinho de dentro do pilothouse
+"4. Motor, Interior e Sistemas",Interior/Água,"Porta-potti, chuveiro 12V quente (40 L), tanque 100 L chicanado, bomba elétrica+manual (ISO 15083), fogão gimbal + paiol GLP/detector",3900,5600,7600,Inclui bomba manual obrigatória Cat. B + solenoide/detector GLP ISO 10239
+"4. Motor, Interior e Sistemas",Elétrica DIY,LiFePO4 12V 200Ah + BMS/Classe T 250A + 2× painéis 150 W + MPPT + cabos estanhados + VHF + RPi/AIS,4200,5400,7200,Bateria marinha LiFePO4 segura (ISO 13297) — sem risco térmico das 18650 NMC
+"4. Motor, Interior e Sistemas",Fundeio/Seg.,Âncora 12 kg + 15 m corrente 8 mm + 40 m cabo + salvatagem + ART/registro,3200,4300,6200,Inclui reserva para ART Engenheiro Naval CREA e Capitania (NORMAM-211)
+TOTAL,,Soma de materiais e equipamentos (sem aluguel de galpão),103990,133240,171190,Mão de obra própria (~850 h)

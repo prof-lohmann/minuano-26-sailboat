@@ -1,0 +1,55 @@
+{
+  "revisao": "2.0 — Geometria 3-Cones K=0 + Quilhas 32° NACA 0012 + Lemes Pop 25 + Prism Layers + FeatureEdges",
+  "solver": "OpenFOAM v1912 simpleFoam (RANS k-omega SST, double-body z<=0, integração direta exata de p/U/nut em polyMesh sem fallback)",
+  "malha": {
+    "total_celulas": 103392,
+    "media_camadas_prisma_hull": 2.65
+  },
+  "resultados_por_velocidade": {
+    "5.5_kt": {
+      "velocidade_kt": 5.5,
+      "velocidade_ms": 2.829,
+      "iteracoes_convergencia": 168,
+      "area_molhada_malha_m2": 18.48,
+      "arrasto_pressao_forma_N": 170.3,
+      "arrasto_viscoso_real_N": 191.8,
+      "arrasto_double_body_N": 362.1,
+      "yPlus_hull": {
+        "min": 10.2,
+        "p50_mediana": 239.5,
+        "avg": 259.4,
+        "p95": 463.8,
+        "max": 1306.9
+      }
+    },
+    "6.5_kt": {
+      "velocidade_kt": 6.5,
+      "velocidade_ms": 3.344,
+      "iteracoes_convergencia": 169,
+      "area_molhada_malha_m2": 18.48,
+      "arrasto_pressao_forma_N": 238.2,
+      "arrasto_viscoso_real_N": 261.3,
+      "arrasto_double_body_N": 499.5,
+      "yPlus_hull": {
+        "min": 13.2,
+        "p50_mediana": 279.6,
+        "avg": 302.6,
+        "p95": 542.0,
+        "max": 1530.8
+      }
+    }
+  },
+  "acoplamento_analitico": {
+    "5.5_kt_cfd_double_body_N": 362.1,
+    "5.5_kt_analitico_fric_app_N": 365.2,
+    "5.5_kt_ondas_delft_N": 182.1,
+    "5.5_kt_total_hibrido_cfd_ondas_N": 544.2,
+    "5.5_kt_potencia_hibrida_HP_eta48": 4.3,
+    "6.5_kt_cfd_double_body_N": 499.5,
+    "6.5_kt_ondas_delft_N": 622.6,
+    "6.5_kt_total_hibrido_cfd_ondas_N": 1122.1,
+    "6.5_kt_potencia_hibrida_HP_eta48": 10.48,
+    "fator_forma_3d_derivado": 1.166
+  },
+  "nota_fisica": "Escoamento double-body captura fricção viscosa 3D real (via U/nut na 1ª célula prismática) + arrasto de forma/separação do casco 3-cones, quilhas 32° NACA 0012, bulbos e lemes Pop 25. A resistência de ondas é acoplada via correlação Delft DSYHS."
+}

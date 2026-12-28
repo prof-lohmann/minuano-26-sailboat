@@ -1,0 +1,109 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      snappyHexMeshDict;
+}
+castellatedMesh true;
+snap            true;
+addLayers       true;
+
+geometry
+{
+    minuano26.stl { type triSurfaceMesh; name hull; }
+    refineBox
+    {
+        type searchableBox;
+        min (-1.0 0.0 -1.6);
+        max (10.5 2.5  0.0);
+    }
+}
+
+castellatedMeshControls
+{
+    maxLocalCells 350000;
+    maxGlobalCells 600000;
+    minRefinementCells 5;
+    maxLoadUnbalance 0.10;
+    nCellsBetweenLevels 2;
+    features
+    (
+        {
+            file "minuano26.eMesh";
+            level 3;
+        }
+    );
+    refinementSurfaces
+    {
+        hull
+        {
+            level (3 4);
+            patchInfo { type wall; }
+        }
+    }
+    resolveFeatureAngle 30;
+    refinementRegions
+    {
+        refineBox
+        {
+            mode inside;
+            levels ((1E15 2));
+        }
+    }
+    locationInMesh (-4.0 4.0 -3.0);
+    allowFreeStandingZoneFaces true;
+}
+
+snapControls
+{
+    nSmoothPatch 3;
+    tolerance 2.0;
+    nSolveIter 30;
+    nRelaxIter 5;
+}
+
+addLayersControls
+{
+    relativeSizes true;
+    layers
+    {
+        "hull.*"
+        {
+            nSurfaceLayers 3;
+        }
+    }
+    expansionRatio 1.25;
+    finalLayerThickness 0.45;
+    minThickness 0.08;
+    nGrow 0;
+    featureAngle 60;
+    nRelaxIter 3;
+    nSmoothSurfaceNormals 1;
+    nSmoothNormals 3;
+    nSmoothThickness 10;
+    maxFaceThicknessRatio 0.5;
+    maxThicknessToMedialRatio 0.3;
+    minMedialAxisAngle 90;
+    nBufferCellsNoExtrude 0;
+    nLayerIter 30;
+}
+
+meshQualityControls
+{
+    maxNonOrtho 65;
+    maxBoundarySkewness 20;
+    maxInternalSkewness 4;
+    maxConcave 80;
+    minVol 1e-13;
+    minTetQuality -1e30;
+    minArea -1;
+    minTwist 0.02;
+    minDeterminant 0.001;
+    minFaceWeight 0.02;
+    minVolRatio 0.01;
+    minTriangleTwist -1;
+    nSmoothScale 4;
+    errorReduction 0.75;
+}
+mergeTolerance 1e-6;

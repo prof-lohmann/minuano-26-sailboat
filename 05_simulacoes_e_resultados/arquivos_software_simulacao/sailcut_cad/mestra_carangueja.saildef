@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!DOCTYPE SailcutData>
+<SailcutData>
+ <CSailDef name="saildef">
+  <int name="sailType" value="0"/>
+  <int name="sailCut" value="1"/>
+  <real name="LOA" value="7800"/>
+  <real name="foreI" value="7350"/>
+  <real name="foreJ" value="3510"/>
+  <real name="tackX" value="2810"/>
+  <real name="tackY" value="930"/>
+  <real name="luffL" value="4700"/>
+  <real name="rake" value="140"/>
+  <real name="gaffDeg" value="44.0"/>
+  <real name="gaffL" value="3450"/>
+  <real name="footL" value="4200"/>
+  <real name="luffR" value="45"/>
+  <real name="gaffR" value="60"/>
+  <real name="leechR" value="110"/>
+  <real name="footR" value="95"/>
+  <real name="luffRP" value="50"/>
+  <real name="gaffRP" value="50"/>
+  <real name="leechRP" value="50"/>
+  <real name="footRP" value="50"/>
+  <real name="clothW" value="910"/>
+  <real name="seamW" value="15"/>
+  <real name="leechHemW" value="35"/>
+  <real name="footHemW" value="35"/>
+  <real name="hemsW" value="25"/>
+  <real name="twistDeg" value="14"/>
+  <real name="sheetDeg" value="6"/>
+  <string name="sailID" value="Minuano26_Rev2_Mestra_Carangueja_Tiki30"/>
+ </CSailDef>
+</SailcutData>

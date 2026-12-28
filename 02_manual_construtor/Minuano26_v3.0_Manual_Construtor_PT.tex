@@ -1,0 +1,772 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=1.8cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{fontspec}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{siunitx}
+
+\sisetup{
+  output-decimal-marker = {,},
+  group-separator = {.},
+  group-minimum-digits = 4,
+  per-mode = symbol
+}
+
+\definecolor{navy}{HTML}{1A365D}
+\definecolor{slate}{HTML}{2D3748}
+\definecolor{accent}{HTML}{2B6CB0}
+\definecolor{okbg}{HTML}{F0FFF4}
+\definecolor{okbd}{HTML}{2F855A}
+\definecolor{warnbg}{HTML}{FFF5F5}
+\definecolor{warnbd}{HTML}{C53030}
+\definecolor{infobg}{HTML}{EBF8FF}
+\definecolor{infobd}{HTML}{2B6CB0}
+\definecolor{goldbg}{HTML}{FFFBEB}
+\definecolor{goldbd}{HTML}{B7791F}
+
+\setmainfont{Liberation Sans}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=accent,
+  pdftitle={Manual Passo a Passo do Construtor — Veleiro Minuano 26 (Versão 3.0)},
+  pdfauthor={Projeto Naval Minuano 26 — Versão 3.0}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}\textbf{MINUANO 26 (Versão 3.0)} — Manual do Construtor Passo a Passo}
+\fancyhead[R]{\footnotesize\color{slate}Casco 10~mm ($K\equiv 0$) $\cdot$ 16 Frames $\cdot$ Quilhas Duplas $\cdot$ Alumínio Ø5½"}
+\fancyfoot[C]{\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection.}{0.55em}{}[\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{0.45em}{}
+
+\newtcolorbox{checkfase}[1][Checklist de Aprovação — Só Avance Quando Tudo Estiver OK]{
+  colback=okbg, colframe=okbd, fonttitle=\bfseries, title={#1}, boxrule=0.8pt, arc=3pt
+}
+\newtcolorbox{armadilha}[1][Armadilhas de Oficina — Erros que Você DEVE Evitar]{
+  colback=warnbg, colframe=warnbd, fonttitle=\bfseries, title={#1}, boxrule=0.8pt, arc=3pt
+}
+\newtcolorbox{dica}[1][Dica Prática de Estaleiro]{
+  colback=infobg, colframe=infobd, fonttitle=\bfseries, title={#1}, boxrule=0.8pt, arc=3pt
+}
+\newtcolorbox{dadosfase}[1][Folha Rápida da Fase]{
+  colback=goldbg, colframe=goldbd, fonttitle=\bfseries, title={#1}, boxrule=0.8pt, arc=3pt
+}
+
+\begin{document}
+\shorthandoff{"}
+
+% ==================== CAPA ====================
+\begin{titlepage}
+\centering
+\vspace*{0.2cm}
+{\color{navy}\rule{\linewidth}{2.6pt}}\\[0.45cm]
+{\Huge\bfseries\color{navy} MANUAL DO CONSTRUTOR}\\[0.2cm]
+{\LARGE\bfseries\color{accent} VELEIRO MINUANO 26 --- VERSÃO 3.0}\\[0.25cm]
+{\normalsize\color{slate} Guia Cronológico Completo de Oficina: Do 1º Corte ao Lançamento na Água\\
+Casco 10~mm Desenvolvível ($K\equiv 0$) $\cdot$ 16 Frames (Q1--Q8 + F0--F7, Vão Máx. 950~mm) $\cdot$ Longarinas Contínuas\\
+Quilhas Duplas Sem Haste (Flange Faceado 16~mm + Cama Rígida G10 Moldada In-Loco + 262~kg Pb/lado = 920~kg)\\
+Mastro Tubo Único de Alumínio Ø5½"$\times$3/16" (6061-T6/6005A-T6) $\cdot$ 5 Cabos Sem Cruzetas $\cdot$ Cadastes Externos Zero-Furo}\\[0.35cm]
+{\color{navy}\rule{\linewidth}{1.2pt}}\\[0.5cm]
+
+\includegraphics[width=0.90\linewidth]{../_assets_pdf/renders/minuano26_rev2_ultra_praia_popa.jpg}\\[0.45cm]
+
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Método Construtivo} & Casco Invertido (EBX300 Ext. + Cantos/Epóxi Int.) & \textbf{Tempo Estimado (DIY)} & $\sim$775 horas (1--2 pessoas) \\
+\textbf{Compensado Naval} & 51 chapas CNC (2200$\times$1600, ~46--47 CAM) & \textbf{Arquivos CNC 1:1 (mm)} & \texttt{M26-LOFT.dxf} + \texttt{M26-NESTING-2200x1600.dxf} \\
+\textbf{Dimensões do Casco} & 7,80~m $\times$ 2,80~m ($T = 1{,}02$~m) & \textbf{Peso Cruzeiro / Lastro} & 2.969~kg / 920~kg (2$\times$460~kg c/ Pb) \\
+\textbf{Normas Atendidas} & CE Cat. B (STIX 23,8/28,8/34,8) $\cdot$ ISO 12215 & \textbf{Pranchas Executivas} & 13 pranchas (\texttt{M26-*.pdf/.png}) \\
+\bottomrule
+\end{tabularx}}
+
+\vfill
+{\small\color{slate} Manual de Construção Naval — Versão 3.0 (2026).\\
+Siga rigorosamente a ordem cronológica das Fases 0 a 14 — cada etapa prepara e garante a precisão estrutural da seguinte.}
+\end{titlepage}
+
+% ==================== PREFÁCIO: CONCEPÇÃO E ESTUDO COMPARATIVO ====================
+\section*{Prefácio --- Concepção, Embarcações Analisadas e Proposta do Minuano 26}
+\addcontentsline{toc}{section}{Prefácio --- Concepção, Embarcações Analisadas e Proposta do Minuano 26}
+
+Este manual guia passo a passo a construção artesanal do \textbf{Minuano 26}, um monocasco \textit{pilothouse} de 7,80~m concebido para a navegação costeira no Atlântico Sul (Categoria CE B), para tripulantes de até 1,85~m e 100--110~kg, unindo abrigo seco 360$^\circ$, capacidade de varar em pé em praias de maré sem enroscar em redes de pesca e execução limpa em oficina doméstica.
+
+\subsection*{Por que o Minuano 26 foi projetado assim? (Problemas observados em barcos estudados)}
+Durante a fase de concepção, cinco embarcações consagradas de cruzeiro costeiro e construção amadora foram analisadas para identificar tanto boas soluções quanto limitações práticas no uso e na oficina:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2.5pt]
+  \item \textbf{Wharram Tiki 26 e Tiki 30:} mostraram o enorme ganho de leveza e rapidez construtiva de chapas finas de compensado apoiadas em longarinas contínuas e estaiamento enxuto; \textit{porém}, como catamarãs, têm boca muito larga para marinas e poitas, deixam o timoneiro exposto ao vento/chuva sem cabine panorâmica, não oferecem pé-direito integral contínuo e exigem alto trabalho de carpintaria quando utilizam mastros artesanais ocos de madeira.
+  \item \textbf{Pop 25:} demonstrou a praticidade das quilhas duplas de aço e lemes externos para varagem e construção em compensado/epóxi; \textit{contudo}, carece de \textit{pilothouse} panorâmico fechado para travessias frias/úmidas, possui pé-direito mais baixo, pode apresentar risco de infiltração quando se abre rasgo/haste atravessando o fundo do casco e exige trabalho pesado se toda a face interna for laminada com tecido cheio.
+  \item \textbf{Haber 660:} serviu de referência ergonômica pelo abrigo panorâmico de 360$^\circ$, pé-direito amplo e arranjo interno eficiente de banheiro e cozinha; \textit{mas} possui custo proibitivo de fabricação industrial/importação, comprimento curto (22 pés) que restringe velocidade e beliches, além de caixa de bolina central vulnerável a areia e redes.
+  \item \textbf{Lagoa 25:} confirmou a utilidade de cabine habitável e armação carangueja de centro vélico baixo; \textit{entretanto}, demanda modernização estrutural para corte CNC em chapas rigorosamente desenvolvíveis, apêndices dedicados a varagem anti-enrosco e sistemas atualizados às exigências atuais da Categoria CE B.
+  \item \textbf{Kavalier 800:} evidenciou a clareza de um pacote completo de pranchas cotadas e corte CNC em compensado; \textit{porém}, usa quilha única profunda (incompatível com varagem na areia) e não conta com cabine fechada panorâmica.
+\end{itemize}
+
+\subsection*{A Proposta Construtiva do Minuano 26}
+O \textbf{Minuano 26} sintetiza essas lições em um projeto próprio e integralmente calculado: \textbf{casco 100\% desenvolvível ($K \equiv 0$)} em compensado 10~mm sobre \textbf{16 frames} (vão máximo de 950~mm nos costados e 550~mm no fundo) e longarinas contínuas desviadas da área das quilhas; \textbf{laminação prática de oficina} (externo 100\% biaxial \texttt{EBX300} sem manta, interior sem fibra cheia — apenas cantos filetados com fitas \texttt{EBX300} e 3 demãos de epóxi — e convés/cabine em \texttt{1$\times$ RE190P}); \textbf{quilhas duplas sem nenhum rasgo no fundo} apoiadas em \textbf{cama rígida G10 moldada in-loco} (absorvendo a torção cônica do fundo sem elastômero sob aperto); \textbf{lemes duplos externos Ø50~mm} em espelho fechado de 36~mm; \textbf{mastro em tubo único de alumínio Ø5½" sem emendas} com 5 cabos sem cruzetas e cadastes externos zero-furo; e \textbf{cabine panorâmica com 1,95~m de pé-direito real}.
+
+\newpage
+\tableofcontents
+\newpage
+
+% ==================== FASE 0 ====================
+\section{Fase 0 --- Preparação da Oficina, Lista Mestre de Compras e Guia de Epóxi}
+
+\begin{dadosfase}[Resumo da Fase 0 --- Antes do Primeiro Corte]
+\textbf{Objetivo:} montar um ambiente seco, nivelado e seguro, conferir toda a lista de materiais (com certificados de lote dos itens críticos) e dominar as 5 receitas de epóxi usadas do primeiro ao último dia da obra. \textbf{Tempo:} 15--25 horas.
+\end{dadosfase}
+
+\subsection{Espaço Mínimo da Oficina, Clima e EPIs Obrigatórios}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Galpão / Cobertura:} mínimo de \textbf{10,0~m $\times$ 4,5~m} (para circular em volta dos 7,80~m do barco com folga para prancha longa e painéis de 8~m) e \textbf{pé-direito mínimo de 3,2~m} (3,8~m se for virar o casco com talha de teto).
+  \item \textbf{Bancada auxiliar:} 1 bancada plana e rígida de pelo menos \textbf{2,50~m $\times$ 1,20~m} para fazer os \textit{scarfs} das chapas de compensado e colar peças menores.
+  \item \textbf{Clima para resina epóxi:} trabalhe entre \textbf{18$^\circ$C e 30$^\circ$C} com umidade relativa \textbf{$< 75\%$}. Nunca lamine com chuva próxima ou queda brusca de temperatura à noite; prefira laminar no final da tarde, quando a temperatura estiver \textbf{caindo} (evita \textit{outgassing} / bolhas saindo da madeira).
+  \item \textbf{EPIs obrigatórios (zero exceção):} luvas de nitrila grossas (nunca látex fino), respirador semifacial com filtros \textbf{PFF2/P3} para poeira de fibra/madeira e \textbf{cartucho VO} para solventes/pintura PU, óculos fechados e macacão descartável Tyvek ao lixar fibra.
+\end{enumerate}
+
+\subsection{Folha Mestre de Compras (BOM Completo — Versão 3.0)}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xr>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Categoria} & \textbf{Material / Especificação Exata} & \textbf{Qtd.} & \textbf{Onde Vai na Obra} \\
+\midrule
+Compensado 10~mm & Naval certificado ABNT NBR 9532 / BS 1088 (2200$\times$1600, \textbf{espessura real $\ge 9{,}6$~mm!}) & \textbf{22 chapas} & Casco $K\equiv 0$ (3 painéis/lado), dobra quilha, convés proa+laterais, cockpit bancos, \textit{pilothouse} \\
+Compensado 12~mm & Naval certificado ABNT / BS 1088 (2200$\times$1600) & \textbf{12 chapas} & Anteparas Q1, Q2, Q6, Q7, auxiliares F0--F7, piso cockpit, antepara ré \textit{pilothouse} \\
+Compensado 18~mm & Naval certificado ABNT / BS 1088 (2200$\times$1600) & \textbf{12 chapas}* & Q3, Q4, Q5, espelho Q8 (2$\times$18=36~mm), 3$\times$ roda de proa, tábua tempestade (*~8--9 c/ CAM côncavo) \\
+Compensado 6--9~mm & Naval leve (2200$\times$1600) & \textbf{5 chapas} & Beliche proa, móveis internos, portas e divisórias (\textbf{Total CNC: 51 chapas}) \\
+\midrule
+Madeira Maciça & Freijó, Cedro Rosa ou Pinus C25 seco ($<14\%$ umid., s/ nós): & & \textit{Comprar com +15\% sobra p/ scarfs 1:12!} \\
+\quad Quilha interna & 2$\times$ ripas $18 \times 60$~mm $\times$ 8,0~m (laminadas $= 36 \times 60$) & 16~m lin. & Quilha interna na Linha de Centro \\
+\quad Long. Fundo & 4$\times$ ripas \textbf{28 $\times$ 52~mm} $\times$ 7,6~m & 31~m lin. & Fundo (desviadas p/ fracs 0,36/0,77 — ZERO choque c/ base quilha; vão máx. 550~mm) \\
+\quad Long. Costado & 4$\times$ ripas \textbf{30 $\times$ 60~mm} $\times$ 7,8~m & 32~m lin. & Costado Inf. e Sup. (vão máx. 950~mm; $FS = 1{,}74\text{--}1{,}96\times$) \\
+\quad Chine 1 / Chine 2 & 2$\times$ \textbf{36$\times$36~mm} + 2$\times$ \textbf{34$\times$34~mm} $\times$ 7,8~m & 32~m lin. & Quinas 1 e 2 (BB e EB) \\
+\quad Borda (Sheer) & 2$\times$ \textbf{35 $\times$ 45~mm} $\times$ 8,0~m & 16~m lin. & Borda interna superior (BB e EB) \\
+\quad Vaus e Carlingas & 18$\times$ \textbf{30$\times$55~mm} (vaus) + 2$\times$ \textbf{35$\times$60~mm} (carlingas) & 45~m lin. & Convés, teto \textit{pilothouse} e apoio cockpit \\
+\quad Base Quilhas & Madeira dura (Itaúba/Garapeira/Ipê): 4$\times$ \textbf{20$\times$180$\times$1420~mm} & 4 tábuas & Base interna intacta (40~mm) + calços cadastes Q5/Q3 \\
+\quad Grelha Quilhas & 6$\times$ travessas \textbf{80$\times$100~mm} $\times$ 1,1~m + 4$\times$ vigas \textbf{40$\times$40~mm} & 13~m lin. & 3 travessas/bordo entre os 5 pares M16 até Chine 1 \\
+\quad Pilar Mastro & Freijó/Garapeira maciço \textbf{80 $\times$ 100~mm} $\times$ 1,55~m & 1 peça & Pilar de compressão em Q3 ($FS = 11{,}0\times$) \\
+\midrule
+Mastro Alumínio & Tubo redondo sem costura \textbf{Ø5½" $\times$ 3/16"} (\texttt{139,7$\times$4,76~mm}), peça única \textbf{8,50~m} (corte 8,30~m), \textbf{Liga CERTIFICADA 6061-T6 ou 6005A-T6} anodizada ($\ge 25\,\mu$m) & \textbf{1 barra} (45,2~kg) & Mastro inteiro sem emendas ($FS_{\text{Euler}} = 4{,}44\times$) + sapata 316L 8~mm + pino UHMW + 2 colares 316L + \textit{compression tubes} Ø130$\times$3$\times$100 + cabo raio 50~mm$^2$ (\texttt{M26-mastro\_aluminio\_ferragens.pdf}) \\
+\midrule
+Epóxi e Cargas & Resina epóxi náutica baixa viscosidade + endurecedor lento/médio & \textbf{110~kg} & Selagem interna 3$\times$, colagem, filetes, laminação e leito G10 \\
+Cargas Técnicas & Sílica coloidal (6~kg) + Microesfera \textit{fairing} (8~kg) + Fibra moída (4~kg) & 18~kg & Cola estrutural, filetes, \textit{fairing} e leito estrutural G10 \\
+Fibra Biaxial & Tecido Biaxial $\pm 45^\circ$ \textbf{EBX300} (300~g/m$^2$, \textbf{sem manta!}, larg. 1,27~m) & \textbf{170~m$^2$} & Casco externo 100\% EBX300 (3$\times$ fundo, 5$\times$ quilhas, 2$\times$ costados) + fitas internas 150/200/250~mm + reforços locais \\
+Fibra Acabamento & Tecido Plano E-glass \textbf{RE190P} ($\sim$190~g/m$^2$, 0$^\circ$/90$^\circ$, comp. epóxi) & \textbf{35~m$^2$} & Convés externo 1$\times$, \textit{pilothouse} externo 1$\times$, cockpit e bandeja banho \\
+Consumíveis & \textit{Peel-ply} (40~m$^2$ largo + \textit{Tape} 15/25~cm), rolos, rodos, lixas P40--P320 & 1 kit & Achata costura do EBX300 e elimina \textit{amine blush} \\
+\midrule
+Aço Quilhas (CNC) & ASTM A36: 2$\times$ chapa \textbf{20~mm} (117~kg/lado) + 2$\times$ flange \textbf{18$\rightarrow$16,0$\pm$0,2~mm} faceado (53~kg/lado) + 2$\times$ tubo bulbo Ø180$\times$6,3$\times$1350 (28~kg) + \textbf{524~kg chumbo} (262~kg/bulbo) & \textbf{920~kg} & Soldar chapa a $86{,}3^\circ\pm 0{,}5^\circ$ (\textit{splay} $10^\circ$), \textit{full-pen} E7018 + LP/UT + faceamento pós-solda \\
+Cama Rígida G10 & 2$\times$ Chapa \textbf{G10/FR4 10~mm} (\texttt{1380$\times$320~mm}, R=160, 10$\times$ Ø17,0 + sulco Sikaflex $6\times 6$~mm) & \textbf{2 peças} & Assentamento rígido moldado in-loco sobre Receita 4 (elimina fluência de elastômero sob torque!) \\
+Inox AISI 316L & 2$\times$ eixos tref. \textbf{Ø50,00~h7/h8} (1,78~m) + mancais POM (L=120/100) + tie-bar M12 + 10$\times$ contrachapas $6\times 80\times 300$ + 4 cadastes Q5/Q3 + ferragens mastro Ø5½" & 1 lote & Ver pranchas \texttt{M26-leme\_usinagem\_solda\_50mm.pdf} e \texttt{M26-mastro\_aluminio\_ferragens.pdf} \\
+Fixadores A4-80 & 20$\times$ M16$\times$100 DIN 7991 \textbf{A4-80 c/ certificado} + Nyloc; 8$\times$ M12 + 6$\times$ M10 \textbf{A4-80}; 20$\times$ buchas G10 Ø32~mm; Sikaflex 291i (10 tubos) e 295 UV (4 tubos) & 1 lote & Furos unificados Ø17,0 (+0,2/0), escariado 90$^\circ$ Ø30$\times$8,8~mm \\
+\bottomrule
+\end{tabularx}
+\caption{Lista Mestre de Compras (BOM completo — Versão 3.0). Ferramentas essenciais: serra circular + guia, tico-tico, plaina elétrica, lixadeira roto-orbital, furadeira + brocas HSS/Forstner Ø32, balança digital (precisão 1~g), nível a laser/mangueira d'água, 20 grampos sargento, 10 cintas catraca e torquímetro 20--150~N$\cdot$m.}
+\end{table}
+
+\subsection{As 5 Receitas Oficiais de Epóxi (Mantenha Impresso na Parede da Oficina)}
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+\textbf{Receita} & \textbf{Composição (após misturar Resina + Endurecedor na balança)} & \textbf{Consistência e Aplicação} & \textbf{Regra Crítica} \\
+\midrule
+\textbf{1. Selagem / Laminação} & Epóxi puro (0\% carga) & Líquido (mel fino). Selagem interna (3$\times$) e saturação do \texttt{EBX300} e \texttt{RE190P}. & Misture 2~min raspando fundo e paredes do copo! \\
+\textbf{2. Cola Estrutural} & Epóxi + Sílica coloidal + 20\% Fibra moída & Maionese firme (não escorre). \textit{Scarf} 1:8/1:12, colagem de longarinas, frames, casco e reforços. & \textbf{SEMPRE} umedeça as duas faces com epóxi puro antes! \\
+\textbf{3. Filete Estrutural} & Epóxi + Sílica coloidal + 30\% Fibra moída & Pasta de amendoim firme (fica em pé na espátula). Cantos anteparas/casco ($R = 20$~mm). & Aplique as fitas de \texttt{EBX300} \textbf{molhado sobre molhado}! \\
+\textbf{4. Leito Estrutural / Bucha} & Epóxi + 50\% Fibra moída + Sílica & Massa densa de altíssima resistência à compressão. \textbf{Leito moldado in-loco sob a cama G10 ($1{,}5\rightarrow 7{,}2$~mm)}, parede da moldura e buchas G10. & \textbf{NUNCA} use microesfera aqui (microesfera não é estrutural)! \\
+\textbf{5. Massa de \textit{Fairing}} & Epóxi + Microesfera (fenólica ou vidro) + 10\% Sílica & Manteiga macia, fácil de lixar. Calafetação externa do casco antes do primer. & \textbf{NUNCA} use para colar peças estruturais! \\
+\bottomrule
+\end{tabularx}
+\caption{Guia de mistura de epóxi. Pesagem SEMPRE em balança digital (erro $>3\%$ impede cura total). Nunca misture mais de 300--400~g em copo alto (despeje logo em bandeja rasa para evitar exotermia!).}
+\end{table}
+
+\newpage
+
+% ==================== FASE 1 ====================
+\section{Fase 1 --- Corte dos 16 Frames (Q1--Q8 e F0--F7), Entalhes e Espelho Q8}
+
+\begin{dadosfase}[Resumo da Fase 1 --- O Primeiro Corte da Obra]
+\textbf{Tempo estimado:} 25--40~h (1 dia se cortar em router CNC via \texttt{M26-NESTING-2200x1600.dxf}; 4--5 dias no traçado manual). \textbf{Materiais:} 12 chapas 12~mm + 12 chapas 18~mm (incl. Q8 36~mm e roda de proa 3$\times$18) + 2~kg epóxi puro. \textbf{Pranchas:} \texttt{M26-frames1.pdf}, \texttt{M26-frames2.pdf}, \texttt{M26-LOFT.dxf} e \texttt{M26-NESTING-2200x1600.dxf}.
+\end{dadosfase}
+
+\subsection{Folha de Dados Exatos dos 16 Frames e Alturas dos Pés do Picadeiro}
+Todos os valores abaixo já têm os \textbf{10~mm do casco descontados} (medida exata de corte da madeira). Com \textbf{F0 ($x=550$)}, \textbf{F6 ($x=6050$)} estendido até a borda no cockpit e \textbf{F7 ($x=7280$)}, o vão real máximo dos costados fica limitado a \textbf{950~mm} e o do fundo a \textbf{550~mm}. A última coluna (\textbf{Pé Picadeiro}) é o comprimento exato do pé temporário até o topo das vigas ($z_{\text{ref}} = 1.800$~mm):
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{@{}crrclrrrrrr@{}}
+\toprule
+\textbf{ID} & \textbf{$X$ (mm)} & \textbf{Esp.} & \textbf{Tipo} & \textbf{Função} & \textbf{$z_k$} & \textbf{$y_1 / z_1$} & \textbf{$y_2 / z_2$} & \textbf{$y_s / z_s$} & \textbf{$z_{\text{apoio}}$} & \textbf{Pé ($z_{\text{ref}}$)} \\
+\midrule
+\textbf{F0} & 550 & 12~mm & Semi & Semi-Caverna Proa (vão 550~mm) & 279 & 99/320 & 167/961 & 226/1605 & 1560 & \textbf{240~mm} \\
+\textbf{Q1} & 1100 & 12~mm & Comp. & Antepara Colisão Estanque & 192 & 290/288 & 357/910 & 416/1556 & 1556 & \textbf{244~mm} \\
+\textbf{F1} & 1580 & 12~mm & Baixa & Caverna Baixa Proa & 129 & 457/271 & 523/871 & 581/1518 & 560 & \textbf{1240~mm} \\
+\textbf{Q2} & 2050 & 12~mm & Comp. & Caverna-Anel Beliche Proa & 80 & 609/261 & 678/838 & 737/1485 & 1485 & \textbf{315~mm} \\
+\textbf{F2} & 2430 & 12~mm & Baixa & Caverna Baixa Beliche & 49 & 720/256 & 795/816 & 855/1461 & 520 & \textbf{1280~mm} \\
+\textbf{Q3} & 2810 & \textbf{18~mm} & Comp. & Anel Mastro + Pilar + Cad. Q3 & 25 & 817/253 & 902/797 & 964/1440 & 1440 & \textbf{360~mm} \\
+\textbf{F3} & 3180 & 12~mm & Baixa & Caverna Baixa Entrada Cabine & 9 & 894/250 & 995/782 & 1060/1422 & 340 & \textbf{1460~mm} \\
+\textbf{Q4} & 3550 & \textbf{18~mm} & Comp. & Antepara Quilhas Vante / Cozinha & 1 & 954/248 & 1075/771 & 1144/1407 & 1407 & \textbf{393~mm} \\
+\textbf{F4} & 3980 & 12~mm & Baixa & Caverna-Caixa Central Quilhas & $-$1 & 1001/245 & 1151/762 & 1227/1393 & 220 & \textbf{1580~mm} \\
+\textbf{Q5} & 4400 & \textbf{18~mm} & Comp. & Antepara Quilhas Ré / Cad. Q5 & 7 & 1023/244 & 1206/757 & 1291/1382 & 1382 & \textbf{418~mm} \\
+\textbf{F5} & 4880 & 12~mm & Baixa & Caverna Baixa Banheiro / Dinette & 26 & 1020/244 & 1247/757 & 1343/1374 & 220 & \textbf{1580~mm} \\
+\textbf{Q6} & 5350 & 12~mm & Comp. & Antepara Ré Pilothouse / Entrada & 56 & 992/249 & 1265/763 & 1373/1370 & 1370 & \textbf{430~mm} \\
+\textbf{F6} & 6050 & 12~mm & Anel & Caverna-Anel Cockpit (até borda) & 121 & 911/267 & 1256/781 & 1382/1373 & 1373 & \textbf{427~mm} \\
+\textbf{Q7} & 6750 & 12~mm & Comp. & Antepara Estanque Cockpit/Popa & 210 & 806/307 & 1210/812 & 1352/1385 & 1385 & \textbf{415~mm} \\
+\textbf{F7} & 7280 & 12~mm & Semi & Semi-Caverna Popa (vão 525~mm) & 294 & 728/357 & 1156/843 & 1308/1400 & 1400 & \textbf{400~mm} \\
+\textbf{Q8} & 7800 & \textbf{36~mm} & Comp. & Espelho Popa (2$\times$18~mm coladas) & 387 & 670/422 & 1091/880 & 1251/1420 & 1420 & \textbf{380~mm} \\
+\bottomrule
+\end{tabular}
+\caption{Tabela mestre dos 16 frames estruturais (em mm, medidas internas de corte) + altura exata dos pés temporários do picadeiro ($z_{\text{ref}} = 1.800$~mm).}
+\end{table}
+
+\subsection{Passo a Passo de Execução (Fase 1)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Corte dos 16 contornos:} envie \texttt{M26-NESTING-2200x1600.dxf} (e \texttt{M26-LOFT.dxf}) para uma fresadora CNC (camadas \texttt{CUT\_OUTER}, \texttt{CUT\_INNER}, \texttt{DOG\_BONE} $R=4{,}5$~mm para fresa Ø8~mm e \texttt{ENGRAVE\_CL/DWL/LABEL}, com 0 polilinhas abertas) \textbf{OU} trace manualmente usando a Tabela acima e \texttt{M26-frames1.pdf}/\texttt{M26-frames2.pdf}.
+  \item \textbf{Conferência dos entalhes das longarinas:} confira com retalhos das ripas reais se cada entalhe encaixa com folga de ~1~mm para cola: Quilha \texttt{60×35}, Fundo \texttt{28×52} (desviadas p/ frações \texttt{0,36/0,77} fora da base de 40~mm das quilhas), Chine 1 \texttt{36×36}, \textbf{Costado Inf. e Sup. \texttt{30×60}}, Chine 2 \texttt{34×34} e Borda \texttt{35×45}.
+  \item \textbf{Recortes internos de passagem (Q2, Q3, Q4, Q5, Q6, F6):} faça os recortes das portas/passagens conforme \texttt{M26-frames1/2}, \textbf{sempre com raio mínimo $R \ge 50$~mm nos cantos internos} (use serra-copo Ø100~mm nos 4 cantos antes de ligar com a tico-tico — jamais deixe canto vivo 90$^\circ$). \textbf{NÃO recorte Q1 nem Q7} (são anteparas estanques integrais).
+  \item \textbf{Colagem do Espelho de Popa Q8 (36~mm maciço):} corte 2 peças idênticas em compensado 18~mm, umedeça ambas com epóxi puro, espalhe Receita 2 com desempenadeira dentada 3~mm e prense sobre superfície plana com parafusos temporários a cada 25~cm (retire os parafusos após 24~h). Cole a moldura perimetral interna \texttt{40×40~mm}.
+  \item \textbf{Marcação das linhas de referência:} risque com caneta permanente nas \textbf{duas faces} de cada frame a \textbf{Linha de Centro (CL)}, a \textbf{Linha d'Água ($z = 421$~mm)} e marque o ID (\texttt{Q1} a \texttt{Q8}, \texttt{F0} a \texttt{F7}) + seta indicando \textbf{"PROA"}.
+  \item \textbf{Fixação dos pés temporários:} parafuse (sem colar) 2 pernas de pinus \texttt{40×70~mm} em cada frame com o comprimento exato da coluna \textbf{Pé ($z_{\text{ref}}$)} da Tabela acima (até $z = 1.800$~mm).
+  \item \textbf{Selagem prévia obrigatória:} aplique \textbf{2 demãos de epóxi puro} na face de vante de \textbf{Q1} e na face de ré de \textbf{Q7} (áreas que ficarão fechadas dentro dos compartimentos estanques).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig01_corte_frames_e_entalhes.png}
+\caption{Fase 1: Exemplo detalhado do anel do mastro Q3 (18~mm) com entalhes das longarinas, pés temporários até $z_{\text{ref}}=1800$~mm, sanduíche do espelho Q8 (36~mm) e checklist de preparo.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-frames1.png}
+\caption{Referência de corte em mm — Frames F0, Q1, F1, Q2, F2, Q3, F3 e Q4 (\texttt{M26-frames1.pdf}).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-frames2.png}
+\caption{Referência de corte em mm — Frames F4, Q5, F5, Q6, F6, Q7, F7 e Q8 (\texttt{M26-frames2.pdf}).}
+\end{figure}
+
+\begin{armadilha}[Erros Comuns na Fase 1]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{Descontar os 10~mm do casco duas vezes no traçado manual:} os números da Tabela acima e de \texttt{M26-frames1/2} \textbf{já estão descontados}.
+  \item \textbf{Usar compensado de 10~mm fino demais:} meça com paquímetro o lote recebido — a espessura real deve ser $\ge 9{,}6$~mm para manter a margem estrutural da ISO 12215-5.
+\end{itemize}
+\end{armadilha}
+
+\newpage
+
+% ==================== FASE 2 ====================
+\section{Fase 2 --- Construção do Picadeiro (\textit{Strongback}) e Montagem dos 16 Frames Invertidos}
+
+\begin{dadosfase}[Resumo da Fase 2 --- A Espinha Dorsal da Precisão]
+\textbf{Tempo estimado:} 15--20~h. \textbf{Materiais:} 2 vigas retas de pinus/eucalipto \texttt{50×150 mm × 8,0 m}, 8 pés \texttt{70×70 mm}, travessas \texttt{50×100 mm}, parafusos 6$\times$90~mm, nível a laser (ou mangueira cristal 12~m com água) e linha de nylon 0,8~mm. \textbf{Tolerância:} nivelamento $\pm 1$~mm; alinhamento lateral $\pm 2$~mm; diagonais $\le 5$~mm.
+\end{dadosfase}
+
+\subsection{Passo a Passo de Execução (Fase 2)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Construção do picadeiro rígido:} monte 2 vigas longitudinais paralelas de \texttt{50×150 mm × 8,0 m} afastadas de \textbf{700~mm} (eixo a eixo), unidas por travessas a cada 1,2~m, apoiadas sobre 4 pares de cavaletes bem contraventados (topo das vigas a \textbf{600--700~mm do chão}).
+  \item \textbf{Nivelamento absoluto (zero torção):} use nível a laser ou mangueira d'água nos 4 cantos e a cada 1,0~m. Calce os pés com cunhas e \textbf{fixe o picadeiro ao piso} para nunca sair do lugar durante a obra.
+  \item \textbf{Marcação da Linha de Centro (CL) e das 16 posições $X$:} estique uma linha de nylon 0,8~mm tensionada exatamente no eixo central (de $x=0$ a $x=7.850$~mm). Com trena de 10~m (sempre medindo a partir do zero $x=0$ na proa), risque as 16 posições exatas: \texttt{550, 1100, 1580, 2050, 2430, 2810, 3180, 3550, 3980, 4400, 4880, 5350, 6050, 6750, 7280, 7800 mm}.
+  \item \textbf{Montagem invertida dos 11 frames que sobem até a borda (F0, Q1--Q8, F6 e F7) primeiro:} apoie os pés temporários sobre as vigas (fundo voltado para cima). Alinhe a face de \textbf{vante} de F0--Q4 no risco e a face de \textbf{ré} de Q5--Q8 no risco (facilita o chanfro).
+  \item \textbf{Alinhamento fino e conferência de esquadro:} prumo vertical $\pm 1$~mm, alinhamento lateral na CL $\pm 2$~mm e \textbf{diagonais BB Q1 $\leftrightarrow$ EB Q8 ($D_1$) vs. EB Q1 $\leftrightarrow$ BB Q8 ($D_2$) com $|D_1 - D_2| \le 5$~mm}.
+  \item \textbf{Montagem das 5 cavernas baixas (F1--F5):} fixe os pés longos (\texttt{1240} a \texttt{1580 mm}) de F1--F5 nas posições exatas, conferindo com uma régua flexível (\textit{batten}) de 3~m que a curva do fundo e Chine 1 corre lisa e sem degraus.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig02_picadeiro_14_frames_invertido.png}
+\caption{Fase 2: Perfil e planta do picadeiro nivelado com os frames invertidos, alturas dos pés temporários em mm, linha de centro tensionada e conferência obrigatória das diagonais $D_1 = D_2$.}
+\end{figure}
+
+\begin{checkfase}[Checklist da Fase 2]
+$\square$ Topo do picadeiro nivelado em $\pm 1$~mm e travado no chão \quad $\square$ Todos os 16 frames no prumo e na posição $X$ exata \quad $\square$ Diagonais $|D_1 - D_2| \le 5$~mm \quad $\square$ Régua flexível corre lisa sobre todas as quinas sem degraus.
+\end{checkfase}
+
+\newpage
+
+% ==================== FASE 3 ====================
+\section{Fase 3 --- Emenda \textit{Scarf} 1:12, Roda de Proa, Longarinas Contínuas e Chanfro (\textit{Beveling})}
+
+\begin{dadosfase}[Resumo da Fase 3 --- O Esqueleto Longitudinal Contínuo]
+\textbf{Tempo estimado:} 40--55~h. \textbf{Materiais:} todas as ripas de madeira maciça da Fase 0 (\texttt{60×35}, \texttt{28×52}, \texttt{30×60}, \texttt{36×36}, \texttt{34×34}, \texttt{35×45}), ~6~kg de epóxi + sílica/fibra moída, parafusos inox A4 \texttt{4,5×50~mm}. \textbf{Prancha:} \texttt{M26-structure.pdf}.
+\end{dadosfase}
+
+\subsection{Passo a Passo de Execução (Fase 3)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Emendas \textit{Scarf} 1:12 nas ripas (para atingir 8,0~m contínuos):} emende as longarinas com chanfro \textbf{1:12} ($L_{\text{scarf}} = 12 \times \text{espessura}$: 340~mm p/ 28~mm; 360~mm p/ 30~mm; 430~mm p/ 36~mm). Umedeça com epóxi puro, aplique Receita 2, alinhe sobre plástico em tábua reta e prense 24~h. \textbf{Regra estrutural:} alterne as emendas em pelo menos 1,2~m entre longarinas vizinhas!
+  \item \textbf{Roda de Proa laminada (3$\times$18~mm CNC) e Quilha Interna (\texttt{60 × 35~mm}):}
+    \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+      \item Lamine a roda de proa unindo as 3 camadas de compensado 18~mm (\texttt{M26-LOFT.dxf}, de $x=0, z=1660$ até $x=1100, z=192$ passando por F0) com Receita 2;
+      \item Instale a \textbf{quilha interna na Linha de Centro} laminando \textbf{2 tiras de \texttt{18 × 60~mm}} uma sobre a outra dentro do entalhe central de todos os 16 frames. Fixe com Receita 2 + 2 parafusos inox em cada frame.
+    \end{itemize}
+  \item \textbf{Instalação das longarinas na ORDEM EXATA (simétrica BB e EB juntos):}
+    \begin{enumerate}[label=\alph*),leftmargin=1.5em,itemsep=1pt]
+      \item \textbf{1º Borda (\textit{Sheer clamp} \texttt{35×45~mm}):} trava o perímetro superior de F0 a Q8 até a roda de proa;
+      \item \textbf{2º \textit{Chine 1} (\texttt{36×36~mm}) e \textit{Chine 2} (\texttt{34×34~mm}):} encaixe nos entalhes dos frames completos/semi-completos (e Chine 1 em F1--F5);
+      \item \textbf{3º Longarinas de Fundo (\texttt{28×52~mm}, 2/bordo, desviadas p/ frações \texttt{0,36/0,77} fora da base da quilha) e Longarinas de Costado (\texttt{30×60~mm}, 2/bordo):} cole em todos os entalhes dos 16 frames com Receita 2, nivelando a face externa com o contorno dos frames.
+    \end{enumerate}
+  \item \textbf{Chanfro (\textit{Beveling}):} após 24~h, apoie uma régua reta de alumínio atravessando entre quinas/quilha em cada frame. Passe a plaina e lixa P40 nas quinas de chines, longarinas e bordas de antepara até a régua assentar \textbf{100\% plana em toda a largura da madeira}. Confira longitudinalmente com régua flexível de 3~m.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig03_longarinas_scarf_e_beveling.png}
+\caption{Fase 3: Emenda \textit{scarf} 1:12 nas ripas, ordem de montagem simétrica BB/EB na armação invertida e técnica correta de chanfro (\textit{beveling}) com régua de conferência.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-structure.png}
+\caption{Prancha estrutural mestre (\texttt{M26-structure.pdf}) — corte longitudinal, espaçamento dos 16 frames (Q1--Q8 + F0--F7) e distribuição completa das longarinas (\texttt{28×52} fundo desviadas da quilha, \texttt{30×60} costado).}
+\end{figure}
+
+\newpage
+
+% ==================== FASE 4 ====================
+\section{Fase 4 --- Corte e Emenda \textit{Scarf} 1:8 dos 3 Painéis do Casco (10~mm $K \equiv 0$)}
+
+\begin{dadosfase}[Resumo da Fase 4 --- Os 6 Grandes Painéis Planos do Casco]
+\textbf{Tempo estimado:} 25--35~h. \textbf{Materiais:} 16 chapas de compensado naval 10~mm (2200$\times$1600~mm), 4~kg epóxi + sílica, plástico grosso, 4 tábuas retas para prensagem e grampos. \textbf{Pranchas:} \texttt{M26-panels\_hull.pdf} e \texttt{M26-NESTING-2200x1600.dxf}.
+\end{dadosfase}
+
+\subsection{Dimensões Exatas dos 3 Painéis Desenvolvíveis ($0{,}000$~mm de Empenamento)}
+Cada painel abaixo é montado em \textbf{2 exemplares espelhados (Bombordo e Estibordo)} a partir de \textbf{4 chapas de 10~mm emendadas topo a topo com \textit{scarf} 1:8 (80~mm de sobreposição)}:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Painel 1 --- Fundo (10~mm):} $7.605 \times 1.064$~mm ($5{,}52$~m$^2$/lado; raio mínimo $R = 6{,}95$~m).
+  \item \textbf{Painel 2 --- Costado Inferior (10~mm):} $7.992 \times 684$~mm ($4{,}31$~m$^2$/lado; raio mínimo $R = 2{,}68$~m).
+  \item \textbf{Painel 3 --- Costado Superior (10~mm):} $7.996 \times 750$~mm ($4{,}83$~m$^2$/lado; raio mínimo $R = 8{,}08$~m).
+\end{itemize}
+
+\subsection{Passo a Passo do \textit{Scarf} 1:8 em Lote}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Corte das tiras antes do \textit{scarf}:} se cortar em CNC (\texttt{M26-NESTING-2200x1600.dxf}), os subpainéis já saem segmentados nas chapas reais de $2200\times 1600$~mm com linha de \textit{scarf} 1:8; no corte manual, serre tiras retangulares com sobra (1.120 / 760 / 800~mm) e recorte a curva exata depois de emendar o painel inteiro.
+  \item \textbf{Execução do chanfro 1:8 (80~mm em 10~mm):} empilhe 4 chapas na borda da bancada, \textbf{escalonadas exatamente 80~mm uma atrás da outra}, e passe plaina elétrica + lixa P60 até as linhas das lâminas ficarem paralelas e retas.
+  \item \textbf{Colagem sem escorregar:} forre a bancada com plástico, umedeça com epóxi puro, passe Receita 2, alinhe com régua lateral, \textbf{bata 2 pregos finos sem cabeça fora da linha de corte} para travar o deslizamento e prense sob plástico + tábua reta + pesos por 24~h.
+  \item \textbf{Recorte final (se manual):} transfira as ordenadas a cada 500~mm de \texttt{M26-panels\_hull.pdf}, ligue com régua flexível e corte deixando \textbf{+15~mm de sobra} nas bordas para refile posterior.
+  \item \textbf{Selagem interna prévia (Dica de estaleiro):} como o interior do casco \textbf{não leva camada cheia de fibra}, aproveite os painéis ainda planos na bancada para passar \textbf{2 demãos de epóxi puro na face interna}, mascarando com fita crepe as faixas de 40~mm onde haverá colagem das longarinas/frames (ou lixando P80 antes de colar).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig04_scarf_1para8_paineis_10mm.png}
+\caption{Fase 4: Emenda das 4 chapas de 10~mm com \textit{scarf} 1:8 (80~mm exatos) e sistema de prensagem com pregos-guia para não escorregar durante a cura.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-panels_hull.png}
+\caption{Folha exata de ordenadas a cada 500~mm dos 3 painéis 10~mm do casco (\texttt{M26-panels\_hull.pdf}).}
+\end{figure}
+
+\newpage
+
+% ==================== FASE 5 ====================
+\section{Fase 5 --- Fechamento e Colagem do Casco (Ordem Exata dos 3 Painéis 10~mm)}
+
+\begin{dadosfase}[Resumo da Fase 5 --- O Casco Ganha Forma]
+\textbf{Tempo estimado:} 35--45~h (2 pessoas na apresentação e colagem de cada painel). \textbf{Materiais:} 6 painéis 10~mm prontos, ~10~kg epóxi + sílica/fibra moída, 400 parafusos drywall \texttt{3,5×35~mm} + quadradinhos de compensado (arruelas) para retirada em 24~h, 10 cintas catraca.
+\end{dadosfase}
+
+\subsection{Passo a Passo na Ordem Obrigatória (Costado Sup. $\rightarrow$ Costado Inf. $\rightarrow$ Fundo)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Ordem obrigatória invertida:} cole de baixo para cima no picadeiro (\textbf{1º Costado Superior $\rightarrow$ 2º Costado Inferior $\rightarrow$ 3º Fundo}), permitindo refilar cada junta rente antes de apoiar o painel seguinte e fechar o fundo horizontalmente por cima.
+  \item \textbf{Ensaio a seco (\textit{Dry-Fit}):} apresente o \textbf{Costado Superior} (BB e EB) prendendo do meio (Q4--Q5) rumo à proa e à popa com cintas catraca. Confira assentamento total em todas as longarinas \texttt{30×60} e chines e risque por dentro o contorno das linhas de colagem.
+  \item \textbf{Colagem do 1º par (Costado Superior):} umedeça as linhas riscadas e a estrutura com epóxi puro, aplique cordão de 6~mm de Receita 2 e reponha o painel. Prenda com cintas e \textbf{parafusos temporários a cada 15--20~cm SEMPRE com quadradinho de compensado sob a cabeça}. Limpe o excesso de cola espremida.
+  \item \textbf{Refile e colagem do 2º par (Costado Inferior):} após 24~h, retire 100\% dos parafusos temporários, refile a sobra no \textit{Chine 2} no ângulo do painel seguinte e repita o \textit{dry-fit} + colagem.
+  \item \textbf{Refile e fechamento do 3º par (Fundo):} após 24~h, retire os parafusos, refile o \textit{Chine 1} e cole os 2 painéis do \textbf{Fundo}, encontrando-se no eixo da quilha interna \texttt{60×35~mm} e na roda de proa.
+  \item \textbf{Retirada de 100\% dos parafusos + Arredondamento das quinas:} retire absolutamente todos os parafusos temporários, preencha os furinhos com Receita 2 e arredonde \textbf{Chine 1, Chine 2, Quilha Central e Roda de Proa} com \textbf{raio externo de $R = 12\text{--}15$~mm} para a fibra \texttt{EBX300} dobrar sem bolhas.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig05_fechamento_colagem_casco_10mm.png}
+\caption{Fase 5: Ordem obrigatória de colagem dos painéis 10~mm invertidos (1º Costado Sup., 2º Costado Inf., 3º Fundo), parafuso temporário com calço e arredondamento $R = 14$~mm.}
+\end{figure}
+
+\begin{armadilha}[Nunca Deixe Parafusos Comuns de Aço no Casco]
+Parafusos drywall oxidam, expandem e trincam o laminado. \textbf{Retire 100\% deles após 24~h} — toda a resistência estrutural definitiva vem da colagem epóxi + filetes internos + laminação externa.
+\end{armadilha}
+
+\newpage
+
+% ==================== FASE 6 ====================
+\section{Fase 6 --- Laminação Externa do Casco (100\% Biaxial $\pm 45^\circ$ \texttt{EBX300} + Epóxi)}
+
+\begin{dadosfase}[Resumo da Fase 6 --- A Armadura Externa Impermeável]
+\textbf{Tempo estimado:} 30--40~h (ideal em 2 pessoas). \textbf{Materiais:} ~105~m$^2$ tecido biaxial $\pm 45^\circ$ \textbf{EBX300} (300~g/m$^2$, \textbf{sem manta CSM}), ~38~kg epóxi puro (Receita 1), 40~m$^2$ \textit{peel-ply}, rodos plásticos, rolos fura-bolhas.
+\end{dadosfase}
+
+\subsection{Mapa Exato de Camadas Externas (100\% \texttt{EBX300} — ISO 12215-5 / 12215-9)}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Costados (Inf. e Sup.) e Espelho Q8:} \textbf{2 camadas} completas de \texttt{EBX300} ($600$~g/m$^2$ totais).
+  \item \textbf{Fundo completo (subindo 10~cm acima do Chine 1):} \textbf{3 camadas} de \texttt{EBX300} ($900$~g/m$^2$ totais).
+  \item \textbf{Zona das Quilhas Duplas ($x = 2.750\text{--}4.550$~mm, $y = \pm 300\text{--}820$~mm):} \textbf{+2 camadas extras escalonadas} (+10~cm de degrau entre camadas) = \textbf{5 camadas de \texttt{EBX300} ($1.500$~g/m$^2$)} sob a moldura da quilha.
+  \item \textbf{Reforços lineares:} +1 fita 200~mm cortada do próprio \texttt{EBX300} em toda a linha da quilha central, roda de proa, Chine 1, Chine 2 e arestas do espelho Q8.
+\end{itemize}
+
+\subsection{Passo a Passo da Laminação (\textit{Wet-on-Wet} + \textit{Peel-Ply})}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Preparo:} lixe o casco externo com P80, aspire o pó, limpe com acetona e aplique \textbf{1 demão fina de selagem (epóxi puro)} com rolo de espuma.
+  \item \textbf{Corte a seco dos panos:} desenrole o \texttt{EBX300} transversalmente de borda a borda em faixas de 1,27~m com \textbf{sobreposição de 50~mm} e deixe tudo pré-cortado em tubos de PVC antes de misturar a resina.
+  \item \textbf{Aplicação da 1ª camada:} estenda o \texttt{EBX300} seco, despeje epóxi puro em tiras a partir da quilha descendo para as bordas e espalhe com \textbf{rodo plástico macio} até ficar 100\% transparente (zero manchas brancas e zero poças). Passe rolo fura-bolhas nas quinas.
+  \item \textbf{2ª e 3ª camadas \textit{Wet-on-Wet}:} quando a camada anterior estiver pegajosa firme (3--5~h, sem sujar o dedo), aplique imediatamente a camada seguinte criando ligação química primária sem lixar.
+  \item \textbf{Camadas 4 e 5 na zona das quilhas + \textit{Peel-Ply} obrigatório:} aplique os dois reforços extras (\texttt{1800×520 mm} e \texttt{1600×460 mm}) e cubra toda a última camada ainda úmida com \textbf{\textit{peel-ply}} alisado com rodo — achata a costura do biaxial, elimina \textit{amine blush} e reduz drasticamente o lixamento de \textit{fairing}.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig06_laminacao_externa_casco.png}
+\caption{Fase 6: Mapa exato de camadas 100\% Biaxial $\pm 45^\circ$ \texttt{EBX300} (5$\times$ zona quilhas, 3$\times$ fundo, 2$\times$ costados) e sequência \textit{wet-on-wet} com \textit{peel-ply}.}
+\end{figure}
+
+\newpage
+
+% ==================== FASE 7 ====================
+\section{Fase 7 --- Moldura Externa ($h = 26$~mm) e Cama Rígida G10 Moldada In-Loco --- Ainda Invertido}
+
+\begin{dadosfase}[Resumo da Fase 7 --- ZERO Corte no Fundo e ZERO Elastômero sob Torque]
+\textbf{Por que fazer antes de virar o casco?} Invertido, o fundo trabalha como uma mesa horizontal perfeita para moldar o nicho e nivelar a \textbf{cama rígida G10/FR4 10~mm} ($\le 0{,}3$~mm/300~mm) compensando a torção cônica real de 5,7~mm! \textbf{Tempo:} 12--16~h. \textbf{Materiais:} gabarito oblongo do \texttt{M26-LOFT.dxf}, espuma PVC rígida 26~mm (ou compensado 26~mm), 2$\times$ chapas \textbf{G10/FR4 10~mm} (\texttt{1380$\times$320~mm}, $R=160$), 4~kg epóxi + fibra moída (Receita 4), 3,5~m$^2$ \texttt{EBX300} e o \textbf{flange de aço faceado ($16{,}0\pm 0{,}2$~mm)} embrulhado em plástico desmoldante.
+\end{dadosfase}
+
+\subsection{Medidas Exatas da Moldura Externa Oblonga (2 Lados Simétricos)}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Posição no fundo:} eixo longitudinal em \textbf{$y = \pm 560$~mm} da linha de centro, de \textbf{$x = 2.925$~mm} a \textbf{$x = 4.305$~mm} (confira simetria BB vs. EB pela CL e por Q8).
+  \item \textbf{Contorno interno do nicho:} oblongo \textbf{1.386 $\times$ 326~mm} ($R_{\text{int}} = 163$~mm — folga uniforme de \textbf{3~mm em toda a volta} do flange de 1380$\times$320~mm para o selante perimetral).
+  \item \textbf{Borda reta da moldura:} largura \textbf{40~mm} ($R_{\text{ext}} = 203$~mm), altura \textbf{$h = 26$~mm} (= \textbf{10~mm cama rígida G10 + 16~mm flange faceado} $\Rightarrow$ 100\% rente, somada à espessura local do leito estrutural moldado).
+  \item \textbf{Chanfro hidrodinâmico externo:} largura \textbf{60~mm} morrendo a zero no fundo ($R_{\text{chanfro}} = 263$~mm).
+\end{itemize}
+
+\subsection{Passo a Passo com Calço Estrutural Moldado In-Loco (Torção Cônica de 5,7 mm)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Riscagem e colagem do anel de 26~mm:} risque $y = \pm 560$~mm e os 3 contornos ($R=163, 203, 263$~mm) com o gabarito do \texttt{M26-LOFT.dxf}. Corte o anel de espuma PVC estrutural (H80/H100 26~mm) ou compensado 26~mm e cole com Receita 2.
+  \item \textbf{Chanfro externo e laminação sem dobrar em 90$^\circ$:} modele a rampa externa de 60~mm ($h=26 \rightarrow 0$~mm). Aplique \textbf{2 camadas de \texttt{EBX300} APENAS na superfície externa e no chanfro}, parando exatamente na quina superior do nicho; na parede vertical interna do nicho, alise uma camada de 2~mm de \textbf{Receita 4} (zero bolha de ar).
+  \item \textbf{Por que moldar o leito de epóxi com espessura variável ($1{,}5 \rightarrow 7{,}2$~mm)?} Como o \textit{deadrise} do fundo cônico varia de $14{,}61^\circ$ em $x=2.925$ até $12{,}58^\circ$ em $x=4.305$ (média $13{,}7^\circ$), o plano rígido de 320~mm de largura encontra \textbf{5,7~mm de desnível geométrico (torção cônica)} entre cantos diagonais. Passar cola fina uniforme deixaria vazios de ar!
+  \item \textbf{Assentamento moldado in-loco da Cama Rígida G10/FR4 10~mm (Técnica Definitiva):}
+    \begin{enumerate}[label=\alph*),leftmargin=1.5em,itemsep=1pt]
+      \item \textbf{Calços de referência:} apoie o próprio flange de aço faceado a seco dentro do nicho usando 3--4 calços finos de G10 (`1,5 mm`) nos pontos mais altos, conferindo com régua de aço e inclinômetro que o plano médio fica em \textbf{$13{,}7^\circ$} ($\le 0{,}3$~mm/300~mm). Meça a folga nos cantos baixos (será ~`5,5–7,2 mm`).
+      \item \textbf{Leito estrutural Receita 4:} retire o flange, lixe (P60) e limpe com acetona o fundo do nicho e a face inferior da chapa \textbf{G10/FR4 10~mm}. Espalhe generosamente \textbf{Receita 4 (epóxi + 50\% fibra moída + sílica — NUNCA microesfera!)} sobre todo o fundo do nicho, colocando mais massa nos cantos baixos (`~7,5 mm`) e menos nos pontos altos (`~2 mm`).
+      \item \textbf{Prensagem plana perfeita:} assente a chapa \textbf{G10/FR4 10~mm} (com o \textbf{sulco perimetral Sikaflex $6\times 6$~mm voltado para cima!}) sobre a massa mole e \textbf{prensa por cima com o flange de aço faceado embrulhado em plástico/fita desmoldante} até apoiar firmemente nos calços de referência (`1,5 mm` nos pontos altos).
+      \item \textbf{Limpeza e cura 48~h:} raspe o excesso de Receita 4 espremido pelas bordas (garantindo 0 bolhas de ar em toda a área!). Após 48~h, retire o flange desmoldado: por baixo a Receita 4 copiou 100\% da torção de 5,7~mm do casco; por cima, o G10 forma uma \textbf{mesa rígida perfeitamente plana ($\le 0{,}3$~mm/300~mm)} onde o flange de aço 16~mm ficará 100\% rente com a moldura!
+    \end{enumerate}
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig07_moldura_externa_quilha_passo_a_passo.png}
+\caption{Fase 7: Construção da moldura externa ($h = 26$~mm) e cama rígida G10/FR4 10~mm moldada in-loco sobre Receita 4 ($1{,}5\rightarrow 7{,}2$~mm) + sulco perimetral Sikaflex $6\times 6$~mm.}
+\end{figure}
+
+\newpage
+
+% ==================== FASE 8 ====================
+\section{Fase 8 --- \textit{Fairing} (Calafetação), Lixamento e Pintura Externa do Casco}
+
+\begin{dadosfase}[Resumo da Fase 8 --- Acabamento de Estaleiro Antes de Virar]
+\textbf{Tempo estimado:} 45--60~h. \textbf{Materiais:} 8~kg epóxi + 8~kg microesfera (\textit{fairing}), lixas P60/P120/P220, 4~L primer epóxi barreira, 4~L tinta PU náutico azul-marinho, 3~L anti-incrustante.
+\end{dadosfase}
+
+\subsection{Passo a Passo de Execução (Fase 8)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{1ª demão de massa de \textit{fairing} (Receita 5):} misture epóxi + microesfera até consistência de manteiga e aplique com espátula larga plástica (30~cm) sobre sobreposições, quinas e depressões.
+  \item \textbf{Lixamento com Prancha Longa (80~cm) em X a 45$^\circ$:} dê uma névoa leve de spray preto fosco (\textit{guide coat}) e lixe em movimentos cruzados a 45$^\circ$ (P60 $\rightarrow$ P120 $\rightarrow$ P220), preenchendo depressões remanescentes sem nunca expor a fibra.
+  \item \textbf{Primer Epóxi Barreira (4 demãos):} aplique 4 demãos cruzadas de primer epóxi barreira em todo o casco (lixamento leve P220/P320 após a última demão).
+  \item \textbf{Marcação da Linha d'Água (DWL $z = 421$~mm):} com nível a laser na cota \textbf{$z_{\text{plot}} = 1.800 - 421 = 1.379$~mm acima do topo do picadeiro}, marque todo o perímetro e cole fita automotiva azul (+40~mm de margem para a faixa da linha d'água).
+  \item \textbf{Pintura definitiva (PU + Anti-incrustante):}
+    \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+      \item \textbf{Acima da DWL (costado):} 3 demãos de tinta PU bicomponente azul-marinho (\textit{roll-and-tip} ou pistola HVLP);
+      \item \textbf{Abaixo da DWL (fundo):} 2 demãos de anti-incrustante compatível com primer epóxi. \textbf{CUIDADO:} mascare toda a face da cama rígida G10 dentro da moldura para \textbf{não cair anti-incrustante lá dentro} — o flange apoia limpo no G10 e o Sikaflex 291i sela apenas no sulco $6\times 6$~mm!
+    \end{itemize}
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig08_fairing_pintura_dwl.png}
+\caption{Fase 8: Lixamento com prancha longa 80~cm em X a 45$^\circ$ e sequência completa de pintura antes da viragem.}
+\end{figure}
+
+\newpage
+
+% ==================== FASE 9 ====================
+\section{Fase 9 --- Viragem Segura do Casco (\textit{Hull Turnover}) e Berço}
+
+\begin{dadosfase}[Resumo da Fase 9 --- O Grande Dia da Obra]
+\textbf{Peso do casco pronto para virar:} $\sim$640--680~kg (casco 10~mm + 16 frames + longarinas + fibra + pintura). \textbf{Equipe:} 6--8 pessoas \textbf{OU} 2 talhas de corrente (1,5~t cada) em pórtico + 3 pessoas. \textbf{Tempo:} 1 manhã (3--4~h).
+\end{dadosfase}
+
+\subsection{Passo a Passo Seguro}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Travamento transversal temporário da borda:} parafuse 3 sarrafos \texttt{50×50~mm} ligando as bordas BB--EB em \textbf{Q3, Q5 e Q7}.
+  \item \textbf{Berço definitivo acolchoado:} construa 3 cavaletes baixos recortados no ângulo do fundo (\texttt{Q2}, \texttt{Q5} e \texttt{Q7}), forrados com carpete ou EVA 20~mm, e disponha colchões/pneus ao lado para amortecer o giro.
+  \item \textbf{Soltura do picadeiro:} desparafuse os pés temporários dos 16 frames das vigas e retire o picadeiro da área de giro.
+  \item \textbf{Cintas largas (mín. 75~mm, cap. 2~t):} passe 2 cintas largas de poliéster na altura de \textbf{Q3 ($x=2,81$~m)} e \textbf{Q6 ($x=5,35$~m)} — nunca use cabos finos ou correntes na pintura.
+  \item \textbf{Giro em dois tempos e assentamento:} erga ~40~cm, gire suavemente até 90$^\circ$ apoiando sobre colchões, reposicione as cintas pelo lado oposto e complete até 180$^\circ$, baixando sobre o berço com a DWL nivelada antes de remover os pés temporários restantes.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig09_viragem_casco_berco.png}
+\caption{Fase 9: Sequência segura de viragem do casco (~650~kg) em 4 passos — travamento da borda, cintas largas, giro controlado e berço acolchoado.}
+\end{figure}
+
+\newpage
+
+% ==================== FASE 10 ====================
+\section{Fase 10 --- Filetes e Fitas Internas (\texttt{EBX300}), Grelha das Quilhas e Compartimentos Estanques}
+
+\begin{dadosfase}[Resumo da Fase 10 --- Fibra nos Cantos + Epóxi/Pintura nos Planos]
+\textbf{Tempo estimado:} 35--45~h. \textbf{Materiais:} ~22~kg epóxi + sílica/fibra moída, ~52~m$^2$ biaxial \texttt{EBX300} cortado em tiras de 150/200/250~mm, \textit{Peel-Ply Tape} 15/25~cm, 4 tábuas madeira dura \texttt{20×180×1420~mm}, 4 vigas \texttt{40×40~mm}, 6 travessas \texttt{80×100~mm}, 20 buchas G10 Ø32~mm, 3 tampas roscadas estanques Ø150~mm. \textbf{Prancha:} \texttt{M26-cadastes\_e\_fixacao\_quilha.pdf}.
+\end{dadosfase}
+
+\subsection{Parte A: Cantos com Filete + Fita \texttt{EBX300} e Selagem Interna (Sem Camada Cheia)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Lixe (P80) apenas as faixas de colagem dos cantos e aspire o interior.
+  \item Corte tiras de \textbf{150~mm, 200~mm e 250~mm} do biaxial $\pm 45^\circ$ \textbf{EBX300} (não desfia e todas as fibras cruzam a junta a 45$^\circ$).
+  \item Em \textbf{todas} as junções entre os 16 frames e o casco/longarinas, na roda de proa interna e nas bordas estanques, aplique \textbf{filetes estruturais ($R = 20$~mm, Receita 3)}.
+  \item \textbf{Molhado sobre molhado}, cubra cada filete com \textbf{2 fitas de \texttt{EBX300}} (\texttt{150 + 200 mm}) nos frames padrão e \textbf{3 fitas (\texttt{150 + 200 + 250 mm})} em \textbf{Q3 (mastro), Q4, F4 e Q5 (quilhas) e Q8 (espelho)}, finalizando com \textit{Peel-Ply Tape} 15/25~cm.
+  \item \textbf{Planos internos sem pano cheio (reforço local em 2 zonas críticas):} aplique \textbf{1 camada local de \texttt{EBX300}} apenas no \textbf{fundo de proa em \textit{slamming} (entre Q1 e Q3)} e \textbf{sobre a base de 40~mm das quilhas (entre Q4 e Q5)}. Em todo o resto do interior, complete \textbf{3 demãos totais de epóxi puro} + primer e pintura interna na Fase 11.
+\end{enumerate}
+
+\subsection{Parte B: Estrutura Interna Reforçada das Quilhas Sem Haste Passante}
+Consulte \texttt{M26-cadastes\_e\_fixacao\_quilha.pdf} (Painel 3) — mantém o fundo 100\% fechado e íntegro:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Base intacta de 40~mm (BB e EB, $x = 2.920\text{--}4.340$~mm, $y = \pm 380\text{--}740$~mm):} cole 1 dobra interna de compensado 10~mm + 2 tábuas de madeira dura seca (Itaúba/Garapeira/Ipê) de \texttt{20 × 180 × 1.420 mm} desengraxadas com acetona (total intacto = \textbf{40~mm}).
+  \item \textbf{Furação de precisão e 10 Buchas G10 Ø32~mm por quilha:}
+    \begin{enumerate}[label=\alph*),leftmargin=1.5em,itemsep=1pt]
+      \item Encaixe o flange de aço 16~mm na moldura por baixo do casco como gabarito e execute os \textbf{10 furos piloto Ø6~mm} atravessando os 40~mm + cama G10;
+      \item Retire o flange e alargue cada furo na madeira para \textbf{Ø32~mm} (Forstner perpendicular ao plano do G10);
+      \item Cole as \textbf{buchas maciças de G10 Ø32~mm} (ou preencha com Receita 4) atravessando os 40~mm e cure 24~h;
+      \item Reposicione o flange por baixo e execute o \textbf{refuro final unificado Ø17,0 (+0,2/0)~mm} no centro exato de cada bucha G10.
+    \end{enumerate}
+  \item \textbf{Vigas \texttt{40×40~mm} + 3 Travessas \texttt{80×100~mm} até Chine 1:} cole 2 vigas longitudinais \texttt{40×40~mm} nas bordas da base + \textbf{3 travessas \texttt{80×100~mm} em pé} cruzando \textbf{entre os 5 pares de M16} ($x = 3.270, 3.750, 4.230$~mm, folga $\ge 160$~mm para o torquímetro) estendendo-se da CL até colar e filetar no Chine 1! Abra \textbf{boeiros Ø25~mm} junto à CL selados com 3$\times$ epóxi puro para drenagem até a bomba 12~V. Filete e aplique 2 fitas \texttt{EBX300} em todos os cantos.
+\end{enumerate}
+
+\subsection{Parte C: Compartimentos Estanques (Insubmergibilidade $FS = 2{,}76\times$)}
+Feche hermeticamente (filetes + 2 fitas \texttt{EBX300} + 3$\times$ epóxi puro) os 3 volumes estanques: \textbf{Pique de proa à vante de Q1 ($0{,}78$~m$^3$)}, \textbf{Caixas sob o beliche ($0{,}85$~m$^3$)} e \textbf{Compartimento à ré de Q7 ($1{,}15$~m$^3$)} — total \textbf{$2{,}78$~m$^3$ ($2.850$~kg de empuxo)}. Instale 1 tampa roscada estanque Ø150~mm com O-ring em cada compartimento.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig10_grelha_interna_quilhas_e_estanques.png}
+\caption{Fase 10: Buchas isolantes G10 Ø32~mm (usando o flange como gabarito) e mapa dos 3 compartimentos estanques ($2{,}78$~m$^3$).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-cadastes_e_fixacao_quilha.png}
+\caption{Prancha executiva \texttt{M26-cadastes\_e\_fixacao\_quilha.pdf} — consulte os Painéis 3 e 4 nesta fase e os Painéis 1 e 2 na Fase 13.}
+\end{figure}
+
+\newpage
+
+% ==================== FASE 11 ====================
+\section{Fase 11 --- Interior Panorâmico, Convés, Cockpit Autoadrenante e \textit{Pilothouse}}
+
+\begin{dadosfase}[Resumo da Fase 11 --- Monte o Interior Antes de Fechar o Teto]
+\textbf{Tempo estimado:} 85--110~h. \textbf{Materiais:} 8 chapas 10~mm + 5 chapas 6--9~mm, vaus \texttt{30×55}, carlingas \texttt{35×60}, pilar \texttt{80×100}, ~18~kg epóxi, \textbf{35~m$^2$ \texttt{RE190P}} + \textbf{10~m$^2$ \texttt{EBX300}}, policarbonato 10~mm (ISO 12216), Sikaflex 295 UV + Primer 209D, 4 imbornais Ø50~mm. \textbf{Pranchas:} \texttt{M26-LO\_Color.pdf} e \texttt{M26-panels\_deck\_pilothouse.pdf}.
+\end{dadosfase}
+
+\subsection{Passo a Passo na Ordem Inteligente}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Mobiliário interno (com o barco aberto por cima):}
+    \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+      \item Monte o \textbf{piso do corredor} em $z = 220$~mm com tampas removíveis sobre porão e parafusos M16;
+      \item Monte o \textbf{beliche casal de proa} ($2.150 \times 2.100$~mm entre Q1 e Q3, $z = 720$~mm) + \textbf{pilar de compressão \texttt{80×100~mm}} em Q3 ($x = 2.810$~mm);
+      \item \textbf{Bombordo ($-Y$):} divisória do \textbf{banheiro fechado na entrada} (entre Q5 e Q6, $950\times 900$~mm, pé-direito 1,95~m, bandeja com \textbf{1$\times$ \texttt{RE190P}} + epóxi e dreno, Porta-Potti seco) + \textbf{cozinha à frente} (entre Q4 e Q5: bancada, pia inox e fogão náutico 2 bocas em balanço/\textit{gimbal});
+      \item \textbf{Estibordo ($+Y$, 100\% aberto):} banco/dinette de $2.100$~mm (3º beliche) + mesa dobrável + posto de navegação RPi/AIS/VHF à vante. Instale o \textbf{tanque de água 100~L chicanado} e a caixa ventilada da \textbf{bateria LiFePO4 12V 200Ah} sob o sofá de Estibordo (mantém a banda estática em $+0{,}75^\circ$);
+      \item Pinte o interior (primer + 2 demãos epóxi branca acetinada e verniz PU nas madeiras) antes de fechar o convés.
+    \end{itemize}
+  \item \textbf{Vaus \texttt{30×55~mm}, Convés 10~mm e Cockpit Autoadrenante:}
+    \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+      \item Cole os vaus \texttt{30×55~mm} (@ 450~mm) + carlingas \texttt{35×60~mm} + bloco maciço sob a sapata do mastro em Q3 (\texttt{40×300×300~mm} sobre o pilar \texttt{80×100~mm});
+      \item Monte o \textbf{piso do cockpit} em $z = 680$~mm (caimento 2~cm para ré) + 2 bancos laterais (construa o \textbf{paiol GLP estanque} sob o banco BB com dreno Ø25~mm para fora do casco — ISO 10239) + \textbf{4 imbornais Ø50~mm} no espelho de popa (ISO 11812);
+      \item Cole o convés de proa e laterais (10~mm), arredonde a borda ($R=12$~mm) e aplique \textbf{3 reforços locais em \texttt{EBX300}}: (i) fita 150~mm em toda a junção convés--costado, base do \textit{pilothouse} e cantos do cockpit; (ii) \textbf{1$\times$ \texttt{EBX300}} no piso do cockpit; e (iii) \textbf{1$\times$ \texttt{EBX300}} no rolete de proa e sob a sapata do mastro. Cubra todo o convés e cockpit com \textbf{1$\times$ \texttt{RE190P}} ($\sim$190~g/m$^2$).
+    \end{itemize}
+  \item \textbf{Montagem do \textit{Pilothouse} (10~mm) e Teto:} erga as 2 laterais (\texttt{2450×820 mm}), o para-brisa inclinado (\texttt{2060/1720 mm} com os \textbf{2 recortes frontais $620\times 450$~mm $R=30$}) e a antepara ré com soleira estanque alta em $z = 1.020$~mm. Feche o teto (\texttt{2330×1720 mm}, aba protetora de 33~cm), faça filetes + fita \texttt{EBX300} 150~mm, lamine \textbf{1$\times$ \texttt{RE190P}} externo e pinte em PU branco náutico (antiderrapante no convés/cockpit).
+  \item \textbf{Janelas de Policarbonato 10~mm (ISO 12216) e Tábua de Tempestade 18~mm:} corte o policarbonato 10~mm UV com +35~mm de sobreposição ($R=30$~mm), limpe com álcool isopropílico (\textbf{jamais acetona/thinner!}), aplique \textbf{Primer Sika 209D} + 5~mm de \textbf{Sikaflex 295 UV}, fixe parafusos M5 em furos \textbf{Ø8~mm (+3~mm folga térmica)} sem esmagar os 5~mm de selante. Monte a \textbf{tábua de tempestade 18~mm} (\texttt{M26-LOFT.dxf}) em calhas com EPDM e trava interna/externa ($\phi_D = 98^\circ$).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig11_conves_pilothouse_interior_haber660.png}
+\caption{Fase 11: Ordem inteligente de fechamento (móveis e tanques EB antes do teto) e corte de instalação estanque das janelas de policarbonato 10~mm (ISO 12216).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-LO_Color.png}
+\caption{Planta e corte do interior panorâmico (\texttt{M26-LO\_Color.pdf}) — confira posições de banheiro BB, cozinha BB, dinette EB e tanques/bateria EB.}
+\end{figure}
+
+\newpage
+
+% ==================== FASE 12 ====================
+\section{Fase 12 --- Quilhas Duplas (460~kg/lado), Lemes Externos (Ø50~mm), Motor 25" XL e Plataforma}
+
+\begin{dadosfase}[Resumo da Fase 12 --- Apêndices e Popa Fechada]
+\textbf{Tempo estimado:} 45--60~h (além da caldeiraria/tornearia). \textbf{Materiais:} 2 quilhas prontas (460~kg/lado), 20$\times$ M16$\times$100 DIN 7991 \textbf{A4-80 c/ certificado} + Nyloc + arruelas G10, 10 contrachapas $6\times 80\times 300$, 8 tubos Sikaflex 291i, Tef-Gel, 2 anodos Zn 0,5~kg, 2 eixos 316L tref. \textbf{Ø50,00~h7/h8} + mancais POM, tie-bar M12, motor 15~HP 2T 25" XL + trilho vertical + plataforma 2 níveis. \textbf{Pranchas:} \texttt{M26-appendages.pdf}, \texttt{M26-leme\_usinagem\_solda\_50mm.pdf} e \texttt{M26-popa\_motor\_plataforma.pdf}.
+\end{dadosfase}
+
+\subsection{Parte A: Caldeiraria e Montagem das Quilhas Duplas (460~kg/lado)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Corte CNC e solda a $86{,}3^\circ\pm 0{,}5^\circ$:} corte as 2 chapas ASTM A36 \textbf{20~mm} e os 2 flanges em chapa de \textbf{18~mm} (sobremetal de 2~mm para faceamento pós-solda). Chanfre os bordos hidrodinâmicos em 65~mm ($\sim 17^\circ$) e prepare chanfro duplo $45^\circ\pm 5^\circ$ (nariz 2~mm) na raiz. Solde em \textit{back-step} com E7018 \textit{full-pen} a \textbf{$86{,}3^\circ\pm 0{,}5^\circ$} (confira o \textit{splay} real com gabarito!) e execute \textbf{ensaio LP/UT em 100\% dos cordões}.
+  \item \textbf{Faceamento pós-solda, furação e bulbo de chumbo:} faceie o flange até \textbf{$16{,}0\pm 0{,}2$~mm (planicidade $\le 0{,}3$~mm/300~mm)} e \textbf{só então} execute os \textbf{10 furos Ø17,0 (+0,2/0) + escariado $90^\circ$ Ø30,0$\times$8,8$\pm$0,2~mm}. Solde o tubo bulbo Ø180$\times$6,3$\times$1350~mm + ogivas (28~kg) e funda \textbf{262~kg de chumbo} no interior (23,1~L $\Rightarrow$ 117 + 53 + 28 + 262 = \textbf{460~kg exatos/lado}, $z_{CG}=-0{,}470$~m).
+  \item \textbf{Proteção anticorrosiva:} jateamento Sa 2½ $\rightarrow$ 2$\times$ primer rico em zinco $\rightarrow$ 3$\times$ epóxi barreira $\rightarrow$ 2$\times$ anti-incrustante + \textbf{1 anodo de zinco 0,5~kg} por bulbo em contato metálico direto.
+  \item \textbf{Montagem rígida sobre a cama G10 e torqueamento em cruz:}
+    \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+      \item Aplique \textbf{Sikaflex 291i APENAS no sulco perimetral $6\times 6$~mm} (fora da linha de aperto) e na folga lateral de 3~mm da moldura — a zona dos parafusos trabalha 100\% rígida aço $\times$ G10;
+      \item Suba a quilha guiada por 2 varões M16 temporários, instale os \textbf{10$\times$ M16$\times$100 DIN 7991 A4-80} com \textbf{Tef-Gel} + arruelas isolantes G10 + contrachapas inox \texttt{6×80×300~mm} e aplique torque em cruz (\textbf{40 $\rightarrow$ 80 $\rightarrow$ 110--130~N$\cdot$m}, $FS = 6{,}99\times$).
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Parte B: Lemes Externos (Ø50~mm), Motor 25" XL e Plataforma Dobrável}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Pás NACA 0015 e Eixo Ø50,00~h7/h8 (\texttt{M26-leme\_usinagem\_solda\_50mm.pdf}):} solde 3 aletas inox ($6\times 40\times 160$~mm, chanfro duplo $45^\circ$, TIG ER316L \textit{full-pen} + LP/PT + retificação pós-solda) em cada barra maciça \textbf{AISI 316L Ø50,00~h7/h8 ($L = 1.780$~mm, $Ra\ 0{,}8\,\mu$m)}, lamine o sanduíche de 60~mm na raiz com o gabarito NACA 0015 e revista com \textbf{2$\times$ \texttt{EBX300}} + epóxi.
+  \item \textbf{Mancais externos no espelho fechado 36~mm:} alinhe os 2 mancais 316L com \textbf{mandril único (coaxialidade $\le 0{,}05$~mm, perpendicularidade DWL $\le 0{,}10$~mm)} em $y = \pm 720$~mm ($z = 460$~mm $H=120$ e $z = 1.260$~mm $H=100$) com buchas POM Ø70~r6 (folga diametral \textbf{0,40--0,60~mm} + 4 rasgos axiais $3\times 2$~mm) e conecte pela \textit{tie-bar} com \textbf{rótulas M12} (\texttt{M26-popa\_motor\_plataforma.pdf}).
+  \item \textbf{Trilho do motor 15~HP 25" XL e Plataforma 2 níveis:} instale o trilho vertical inox 1" (curso 58~cm: placa anticavitação a \textbf{27,5~cm abaixo da DWL} $\rightarrow$ içamento total para adoçamento em balde) e a estibordo ($y=+100\text{--}650$~mm) o degrau fixo ($z=1,10$~m) + plataforma dobrável ($z=0,68$~m) com escada MOB alcançável da água.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig12_montagem_quilhas_lemes_motor_popa.png}
+\caption{Fase 12: Ordem de aperto em cruz dos 10 parafusos M16 A4-80 sobre cama rígida G10 + sulco perimetral Sikaflex $6\times 6$~mm e layout da popa fechada.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-appendages.png}
+\caption{Prancha de apêndices (\texttt{M26-appendages.pdf}) — caldeiraria das quilhas (solda $86{,}3^\circ$, flange faceado 16~mm, 262~kg Pb/bulbo), lemes NACA 0015 e plano de corte CNC.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-leme_usinagem_solda_50mm.png}
+\caption{Prancha executiva de tornearia e solda TIG do leme (\texttt{M26-leme\_usinagem\_solda\_50mm.pdf}) — eixo 316L Ø50,00~h7/h8, aletas \textit{full-pen} + LP, buchas POM e coaxialidade $\le 0{,}05$~mm.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-popa_motor_plataforma.png}
+\caption{Prancha executiva da popa fechada 36~mm (\texttt{M26-popa\_motor\_plataforma.pdf}) — mancais Ø50~mm, trilho telescópio 25" XL e plataforma dobrável.}
+\end{figure}
+
+\newpage
+
+% ==================== FASE 13 ====================
+\section{Fase 13 --- Mastro Tubo Único de Alumínio Ø5½", Cadastes Externos Zero-Furo e Estaiamento 5 Cabos}
+
+\begin{dadosfase}[Resumo da Fase 13 --- Peça Única Ø5½" (Zero Emenda, Zero Cruzetas, 100\% Livre p/ Aros)]
+\textbf{Tempo estimado:} 15--25~h. \textbf{Materiais:} 1 tubo redondo alumínio sem costura \textbf{Ø5½" $\times$ 3/16"} (\texttt{139,7$\times$4,76~mm}, peça única \textbf{8,50~m} p/ corte em 8,30~m, \textbf{Liga CERTIFICADA 6061-T6 ou 6005A-T6}), pino de base UHMW Ø128,7$\times$150~mm, 2 colares bipartidos 316L (\texttt{30×6~mm}) + \textit{compression tubes} internos Ø130$\times$3$\times$100~mm, EPDM 2~mm, \textbf{Tef-Gel} ou \textbf{Duralac}, sapata 316L 8~mm, caixa roldanas topo 4~mm, cabo raio 50~mm$^2$, 4 cadastes externos inox + contrachapas, cabos AISI 316 1$\times$19 (Ø7 proa/Q5; Ø6 Q3). \textbf{Pranchas:} \texttt{M26-mastro\_aluminio\_ferragens.pdf}, \texttt{M26-sailplan.pdf} e \texttt{M26-cadastes\_e\_fixacao\_quilha.pdf}.
+\end{dadosfase}
+
+\subsection{Especificação Estrutural do Tubo de Alumínio Ø5½" (Vão Livre $5{,}81$~m)}
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Parâmetro} & \textbf{Especificação Adotada} & \textbf{Parâmetro} & \textbf{Verificação Estrutural (CE Cat. B)} \\
+\midrule
+\textbf{Bitola Principal} & \textbf{Ø5½" $\times$ 3/16"} (\texttt{139,7 $\times$ 4,76~mm}), sem emendas & \textbf{Peso (8,30~m)} & \textbf{45,2~kg} ($\Delta GM_T = -0{,}2$~cm) \\
+\textbf{Ø Interno / $D/t$} & \texttt{130,2~mm} / $D/t = 29{,}3$ & \textbf{Inércia $I$ / $W$} & $I = 459{,}9$~cm$^4$ $\cdot$ $W = 65{,}8$~cm$^3$ \\
+\textbf{Comprimento} & \textbf{8,30~m} úteis ($z=1{,}44 \rightarrow 9{,}74$~m; cotar \textbf{8,50~m}) & \textbf{Flambagem Euler} & $P_{\text{cr}} = 92{,}8$~kN $\Rightarrow$ \textbf{$FS_{\text{Euler}} = 4{,}44\times$} \\
+\textbf{Ligas Aprovadas} & \textbf{EXIGIR 6061-T6} ($4{,}46\times$) ou \textbf{6005A-T6} ($4{,}00\times$) c/ certificado & \textbf{Proibido} & \textbf{6063-T5} e parede 1/8" (\texttt{3,17~mm}) \\
+\textbf{Alt. Leve OK} & Ø5½" $\times$ 4,0~mm (\texttt{139,7$\times$4,00~mm}, 38,2~kg, $FS_{\text{Euler}}=3{,}80\times$) & \textbf{Acabamento} & Anodização marinha ($\ge 25\,\mu$m) ou \textit{wash primer} + PU \\
+\bottomrule
+\end{tabularx}
+\caption{Memorial do mastro em tubo único de alumínio Ø5½" (lista de fornecedores no Brasil em \texttt{04\_orcamento\_e\_fornecedores/Guia\_Mastro\_Aluminio\_Fornecedores\_PT.md}).}
+\end{table}
+
+\subsection{Passo a Passo de Preparo do Mastro Ø5½" e Estaiamento 5 Cabos}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Recebimento e corte:} confira o certificado de corrida (\textbf{6061-T6 ou 6005A-T6}) e a retilinidade da barra de 8,50~m, corte no esquadro em \textbf{8,30~m} e proteja com anodização marinha $\ge 25\,\mu$m (ou \textit{wash primer} + epóxi + PU).
+  \item \textbf{Base \textit{Deck-Stepped} em Q3 ($z = 1{,}44$~m) + Drenos:} monte o \textbf{pino UHMW Ø128,7$\pm$0,1$\times$150~mm} sobre a sapata 316L 8~mm + placa isolante G10 6~mm em $x=2.810$~mm (zero furo aberto no convés) e abra \textbf{2 furos de dreno Ø8~mm} na parede do tubo logo acima do pino.
+  \item \textbf{Colares Bipartidos 316L + \textit{Compression Tubes} Internos (Zero Furos na Parede):} cole internamente \textbf{\textit{compression tubes} Ø130,0$\times$3,0$\times$100~mm} em epóxi nas cotas $z=7{,}25$~m (garganta) e $z=9{,}15$~m (topo), envolva o tubo por fora com \textbf{EPDM 2~mm + Tef-Gel} e aperte os 2 colares bipartidos 316L (\texttt{30×6~mm}, orelhas \texttt{2×30×10~mm}, furo Ø12~H8).
+  \item \textbf{Caixa de Roldanas de Topo e Proteção contra Raios:} monte a caixa de roldanas 316L 4~mm (2 polias Ø80$\times$20~mm, eixo Ø12~h7) + tampa vedada + luz LED. Instale \textbf{cabo de cobre estanhado $\ge 50$~mm$^2$ contínuo} do captor/base do mastro até um parafuso M16 da quilha de aço ($R \le 1\,\Omega$, DPS no painel, afastado $\ge 50$~cm do paiol GLP e bateria).
+  \item \textbf{Cadastes Externos Zero-Furo (Q5 e Q3):} monte por fora do costado os 2 cadastes Q5 (\texttt{6×60×450 mm}, calço interno 30~mm, contrachapa \texttt{6×60×340}, 4$\times$ M12 A4-80 em buchas epóxi) e os 2 cadastes Q3 (\texttt{5×50×350 mm}, calço 25~mm, contrachapa \texttt{5×50×260}, 3$\times$ M10 A4-80).
+  \item \textbf{5 Cabos, Carangueja, \textit{Preventer} e Aros:} passe 1 estai de proa Ø7~mm, 2 brandais altos ré Ø7~mm (Q5 $\rightarrow 9{,}15$~m) e 2 brandais de garganta Ø6~mm (Q3 $\rightarrow 7{,}25$~m). Forre a boca da carangueja e o garfo da retranca com \textbf{UHMW-PE ou couro grosso 3--5~mm}, instale luvas anti-atrito nos brandais Q5 + \textbf{\textit{preventer} obrigatório em popa rasa} (abertura livre $39{,}3^\circ$) e enfie os 7 aros Ø180~mm antes de erguer.
+\end{enumerate}
+
+\begin{armadilha}[Inox Seco no Alumínio = Corrosão Galvânica Rápida]
+Em ambiente marinho, aço inox 316 em contato direto com alumínio destrói o tubo rapidamente. Use \textbf{SEMPRE} \textbf{Tef-Gel ou Duralac}, isoladores \textbf{EPDM/G10}, rebites de \textbf{Monel} (quando aplicável) e \textbf{\textit{compression tubes} internos} sob os colares.
+\end{armadilha}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig13_mastro_aluminio_5meia_e_cadastes.png}
+\caption{Fase 13: Seção do tubo único de alumínio Ø5½"$\times$3/16" com colar inox, isolador galvânico e \textit{compression tube} interno + elevação de 8,30~m ($FS_{\text{Euler}} = 4{,}44\times$).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-mastro_aluminio_ferragens.png}
+\caption{Prancha executiva das ferragens do mastro (\texttt{M26-mastro\_aluminio\_ferragens.pdf}) — sapata 316L + pino UHMW com drenos, colares 316L + \textit{compression tubes}, caixa de roldanas e aterramento contra raios 50~mm$^2$.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-sailplan.png}
+\caption{Prancha do plano vélico final (\texttt{M26-sailplan.pdf}) — 5 cabos sem cruzetas e vão livre de $5{,}81$~m até $z=7{,}25$~m.}
+\end{figure}
+
+\newpage
+
+% ==================== FASE 14 ====================
+\section{Fase 14 --- Sistemas CE Cat. B (LiFePO4, GLP, Porão), Lançamento, Teste de Inclinação e \textit{Sea Trial}}
+
+\begin{dadosfase}[Resumo da Fase 14 --- Segurança Náutica e Primeiro Velejo]
+\textbf{Tempo estimado:} 35--45~h. \textbf{Normas:} ISO 13297 / ABYC E-11 (Elétrica), ISO 10239 (GLP), ISO 15083 (Porão), ISO 11812 (Cockpit) e NORMAM-211/DPC.
+\end{dadosfase}
+
+\subsection{Elétrica LiFePO4 (ISO 13297), Hidráulica Zero-Furo e GLP (ISO 10239)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Banco LiFePO4 12V 200Ah (sob sofá EB):} amarração rígida resistente a 90$^\circ$ de adernamento, \textbf{Fusível Classe T 250~A a menos de 18~cm do polo positivo}, chave geral, disjuntores marítimos e cabos estanhados com termo-retrátil adesivo.
+  \item \textbf{Painéis Solares 2$\times$150~W e Porão (ISO 15083):} painéis colados no teto com Sikaflex + MPPT 30~A; bomba elétrica 12~V com automático ligada antes da chave geral + \textbf{bomba de porão MANUAL fixa} acionável do cockpit fechado; todas as descargas saem +35~cm acima da DWL com curva anti-sifão.
+  \item \textbf{Sistema de Gás GLP (ISO 10239):} botijão P5 travado no paiol estanque BB (dreno livre externo no fundo), regulador + \textbf{válvula solenoide 12~V}, tubulação rígida de cobre até mangueira curta do fogão \textit{gimbal} e \textbf{detector de gás} no ponto baixo do salão.
+\end{enumerate}
+
+\subsection{Checklist Pré-Lançamento, Teste de Inclinação e 1º \textit{Sea Trial}}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Inspeção seca final:} confira torque dos 20 parafusos M16 (110--130~N$\cdot$m), cadastes Q5/Q3, mancais Ø50~mm, estanqueidade das janelas com mangueira e tampas dos 3 compartimentos estanques.
+  \item \textbf{Lançamento:} confira calado ($T_{\text{casco}} \approx 42$~cm, $T_{\text{total}} \approx 1,02$~m), trim, banda estática ($< 1^\circ$) e estanqueidade total dos 20 parafusos M16 por 1 hora com papel absorvente seco.
+  \item \textbf{Teste Prático de Inclinação (conferência do $GM_T$ real):} em água calma, suspenda pêndulo de $L = 2,00$~m, desloque peso conhecido $w = 100$~kg por $d = 2,00$~m transversalmente e meça o desvio $\Delta x$:
+  \[
+    GM_T = \frac{w \cdot d}{\Delta \cdot (\Delta x / L)} \qquad \text{(Para } \Delta \approx 2.969\text{ kg, espera-se } \Delta x \approx 14{,}6\text{ cm} \Rightarrow GM_T \approx 0{,}92\text{ m OK!)}
+  \]
+  \item \textbf{1º \textit{Sea Trial} em água abrigada:} teste motor 15~HP 25" XL (frente/ré/içamento), governo dos lemes duplos a 5--6~kt, subida da mestra e 3 rizos, \textit{preventer} em popa rasa e varagem suave na areia confirmando apoio nivelado nos bulbos e lemes livres do fundo.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../_assets_pdf/figuras_manual/fig14_sistemas_e_teste_inclinacao.png}
+\caption{Fase 14: Diagrama unifilar LiFePO4 (ISO 13297), segurança GLP/Porão e esquema prático do Teste de Inclinação na água.}
+\end{figure}
+
+\begin{checkfase}[Checklist Final de Homologação e Navegação Segura (CE Cat. B / NORMAM-211)]
+$\square$ Revisão e ART de Engenheiro Naval (CREA) + certificados de lote arquivados + inscrição na Capitania dos Portos (NORMAM-211/DPC) \quad $\square$ Tábua de tempestade 18~mm estanque a bordo (obrigatória $>20$~kt / ondas $>2$~m) \quad $\square$ Salvatagem, VHF DSC + AIS testados \quad $\square$ Re-torque dos 20 parafusos M16 e inspeção dos 5 cabos após as primeiras 20 horas de velejada!
+\end{checkfase}
+
+\end{document}

@@ -1,0 +1,81 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:                                        |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : OPENFOAM=1912 patch=200626
+Arch   : "LSB;label=32;scalar=64"
+Exec   : surfaceFeatureExtract
+Date   : Dec 27 2026
+Time   : 13:08:58
+Host   : sandbox
+PID    : 37
+--> FOAM Warning : 
+    From function Foam::fileName Foam::cwd_L()
+    in file POSIX.C at line 494
+    PWD is not the cwd() - reverting to physical description
+I/O    : uncollated
+--> FOAM Warning : 
+    From function Foam::fileName Foam::cwd_L()
+    in file POSIX.C at line 494
+    PWD is not the cwd() - reverting to physical description
+Case   : /home/daniel/Documentos/Teste_agente_multi/dev-multiagente/naval/minuano-26/simulacoes/openfoam/casco_cfd
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+
+Note: Feature line extraction only valid on closed manifold surfaces
+
+Reading surfaceFeatureExtractDict
+
+Surfaces     : minuano26.stl
+Output       : minuano26
+Load options : offset
+Write options: writeObj=no writeVTK=off
+
+Statistics:
+Triangles    : 5654 in 1 region(s)
+Vertices     : 2837
+Bounding Box : (0.26 -1.39081 -0.962477) (8.2989 1.39081 1.2956)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+
+Initial Feature set:
+    points : 54
+    edges  : 820
+    of which
+        region edges   : 0
+        external edges : 659
+        internal edges : 161
+
+Final Feature set:
+    points : 810
+    of which
+        convex             : 39
+        concave            : 0
+        mixed              : 15
+        non-feature        : 756
+    edges  : 820
+    of which
+        external edges     : 659
+        internal edges     : 161
+        flat edges         : 0
+        open edges         : 0
+        multiply connected : 0
+
+Writing extendedFeatureEdgeMesh to "/home/daniel/Documentos/Teste_agente_multi/dev-multiagente/naval/minuano-26/simulacoes/openfoam/casco_cfd/constant/extendedFeatureEdgeMesh/minuano26.extendedFeatureEdgeMesh"
+
+Writing featureEdgeMesh to "/home/daniel/Documentos/Teste_agente_multi/dev-multiagente/naval/minuano-26/simulacoes/openfoam/casco_cfd/constant/triSurface/minuano26.eMesh"
+ExecutionTime = 0 s  ClockTime = 0 s
+
+End
+
+

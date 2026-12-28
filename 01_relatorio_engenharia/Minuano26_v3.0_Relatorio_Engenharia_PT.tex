@@ -1,0 +1,610 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=1.85cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{fontspec}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{siunitx}
+
+\sisetup{
+  output-decimal-marker = {,},
+  group-separator = {.},
+  group-minimum-digits = 4,
+  per-mode = symbol
+}
+
+\definecolor{navy}{HTML}{1A365D}
+\definecolor{slate}{HTML}{2D3748}
+\definecolor{accent}{HTML}{2B6CB0}
+\definecolor{okbg}{HTML}{F0FFF4}
+\definecolor{okbd}{HTML}{2F855A}
+\definecolor{notebg}{HTML}{FFFBEB}
+\definecolor{notebd}{HTML}{D69E2E}
+\definecolor{infobg}{HTML}{EBF8FF}
+\definecolor{infobd}{HTML}{2B6CB0}
+
+\setmainfont{Liberation Sans}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=accent,
+  pdftitle={Relatório de Engenharia Naval — Veleiro Minuano 26 (Versão 3.0)},
+  pdfauthor={Projeto Naval Minuano 26 — Versão 3.0}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}\textbf{MINUANO 26 (Versão 3.0)} — Relatório de Engenharia Naval}
+\fancyhead[R]{\footnotesize\color{slate}ISO 12217-2 (Cat. B) $\cdot$ ISO 12215-5/8/9 $\cdot$ OpenFOAM 3D}
+\fancyfoot[C]{\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection.}{0.6em}{}[\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{0.5em}{}
+
+\newtcolorbox{destaque}[1][Resumo Técnico Validado]{
+  colback=okbg, colframe=okbd, fonttitle=\bfseries, title={#1}, boxrule=0.8pt, arc=3pt
+}
+\newtcolorbox{nota}[1][Nota de Engenharia]{
+  colback=infobg, colframe=infobd, fonttitle=\bfseries, title={#1}, boxrule=0.8pt, arc=3pt
+}
+\newtcolorbox{aviso}[1][Transparência Normativa e Homologação]{
+  colback=notebg, colframe=notebd, fonttitle=\bfseries, title={#1}, boxrule=0.8pt, arc=3pt
+}
+
+\begin{document}
+\shorthandoff{"}
+
+% ==================== CAPA ====================
+\begin{titlepage}
+\centering
+\vspace*{0.2cm}
+{\color{navy}\rule{\linewidth}{2.5pt}}\\[0.45cm]
+{\Huge\bfseries\color{navy} RELATÓRIO DE ENGENHARIA NAVAL}\\[0.25cm]
+{\LARGE\bfseries\color{accent} VELEIRO MINUANO 26 --- VERSÃO 3.0}\\[0.25cm]
+{\normalsize\color{slate} Monocasco \textit{Pilothouse} de 7,80~m em Compensado Naval 10~mm Desenvolvível ($K \equiv 0$)\\
+Casco Externo 100\% EBX300 $\cdot$ Convés/Cabine RE190P $\cdot$ 16 Cavernas/Anteparas (Vão Máx. 950~mm)\\
+Quilhas Duplas Sem Haste (Flange Faceado 16~mm + Cama Rígida G10 Moldada In-Loco + 920~kg Lastro)\\
+Mastro Tubo Único Alumínio Ø5½"$\times$3/16" (6061-T6/6005A-T6) $\cdot$ Lemes Ø50,00 h7/h8 $\cdot$ Cadastes Externos Zero-Furo\\
+Hidrostática Trim Livre $\cdot$ ISO 12217-2 (STIX Real) $\cdot$ ISO 12215-5/8/9/12216 $\cdot$ XFOIL $\cdot$ VPP $\cdot$ OpenFOAM RANS 3D}\\[0.35cm]
+{\color{navy}\rule{\linewidth}{1.2pt}}\\[0.55cm]
+
+\includegraphics[width=0.92\linewidth]{../_assets_pdf/renders/minuano26_rev2_ultra_navegando.jpg}\\[0.45cm]
+
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{LOA Casco / c/ Gurupés} & 7,80~m / 8,55~m & \textbf{LWL / Bmax / BWL} & 7,54~m / 2,80~m / 2,22~m \\
+\textbf{Calado Casco / Total} & 0,421~m / 1,02~m & \textbf{Deslocamento Cruzeiro} & 2.969~kg (Lastro 920~kg / 31,0\%) \\
+\textbf{Altura Metacêntrica Ef.} & $GM_{T,\text{ef}} = 0{,}921$~m & \textbf{STIX Real (Cat. B $\ge 23$)} & \textbf{23,8 (puro)} / 28,8 (insub.) / 34,8 (PH) \\
+\textbf{AVS Casco / c/ Pilothouse} & 121,7$^\circ$ / 180,0$^\circ$ & \textbf{Área Vélica / Lead} & 34,44~m$^2$ / 9,91\% $LWL$ (Ideal) \\
+\textbf{OpenFOAM CFD 3D (5,5 kt)} & $F_{db}=362{,}1$~N ($4{,}30$~HP) & \textbf{OpenFOAM CFD 3D (6,5 kt)} & $F_{db}=499{,}5$~N ($10{,}48$~HP) \\
+\bottomrule
+\end{tabularx}}
+
+\vfill
+{\small\color{slate} Projeto Completo de Engenharia Naval, Pranchas Executivas, Simulações Numéricas e Pacote CNC — Versão 3.0 — 2026\\
+Águas de Projeto: Costa de Florianópolis / Atlântico Sul (Categoria CE B). Pacote CNC 1:1 em \texttt{M26-LOFT.dxf} e \texttt{M26-NESTING-2200x1600.dxf}.}
+\end{titlepage}
+
+% ==================== PREFÁCIO: CONCEPÇÃO E ESTUDO COMPARATIVO ====================
+\section*{Prefácio --- Concepção, Estudo Comparativo e Proposta do Minuano 26}
+\addcontentsline{toc}{section}{Prefácio --- Concepção, Estudo Comparativo e Proposta do Minuano 26}
+
+O desenvolvimento do \textbf{Minuano 26} nasceu de uma necessidade concreta de navegação costeira no Sul do Brasil (especialmente na costa de Florianópolis/SC, sujeita a frentes frias rápidas, vento sul/sudoeste de 25--40 nós, ondas curtas de 2--4~m, baixios de areia e grande densidade de redes de pesca artesanais). O objetivo central era conceber um veleiro de \textbf{26 pés (7,80~m)} operável em solitário ou em casal por um tripulante de \textbf{1,85~m e 100--110~kg}, capaz de oferecer abrigo seco 360$^\circ$, pé-direito real de \textbf{1,95~m}, varagem segura em pé na praia, excelente desempenho à vela e viabilidade econômica para construção artesanal precisa em compensado naval e epóxi.
+
+\subsection*{Estudo Comparativo das Embarcações Analisadas e suas Limitações}
+Antes de congelar a arquitetura do Minuano 26, cinco embarcações de referência mundial e nacional foram analisadas em profundidade quanto à hidrodinâmica, estabilidade, ergonomia, custo e construtibilidade. Embora cada projeto apresente méritos reconhecidos, nenhum deles atendia integralmente aos requisitos simultâneos de abrigo, varagem anti-enrosco, porte ergonômico e simplicidade construtiva:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Catamarãs costeiros em compensado (Wharram Tiki 26 e Tiki 30):} demonstram excelente relação leveza/resistência em construção amadora com chapas finas de compensado apoiadas em longarinas contínuas, compartimentos estanques simples e estaiamento enxuto. \textit{Problemas identificados para o perfil desejado:} boca muito larga (dificultando poitas, rampas e vagas em marinas costeiras), ausência de cabine panorâmica fechada e seca para travessias frias/úmidas, falta de pé-direito interno integral e elevado esforço artesanal quando se exige fabricar mastros ocos de madeira sob medida.
+  \item \textbf{Monocascos de cruzeiro econômico com quilhas duplas (Pop 25):} provam a viabilidade de varar em pé em praias de maré com quilhas duplas de chapa de aço e lemes externos robustos, combinando simplicidade construtiva e boa resistência estrutural. \textit{Problemas identificados:} ausência de \textit{pilothouse} panorâmico abrigado (deixando o timoneiro exposto ao tempo em navegações de inverno), pé-direito restrito para tripulantes acima de 1,80~m, vulnerabilidade potencial a infiltrações ou concentração de esforços quando se utilizam rasgos/hastes passantes atravessando o fundo do casco, além do alto trabalho manual caso se exija laminação interna integral em todo o costado.
+  \item \textbf{Veleiros \textit{pilothouse} compactos de produção industrial (Haber 660):} destacam-se pela visão panorâmica de 360$^\circ$, pé-direito generoso e excelente aproveitamento interno com banheiro fechado e cozinha funcional integrados ao salão. \textit{Problemas identificados:} custo elevado de fabricação/importação em fibra moldada (inviável para construção artesanal econômica), comprimento reduzido de 22 pés (limitando velocidade de casco, comprimento de beliches e volume de cockpit), e sistemas de quilha/bolina retrátil com caixa central que consomem espaço habitável e ficam sujeitos a travamentos por areia e redes.
+  \item \textbf{Veleiros de cruzeiro costeiro com cabine alta e armação carangueja (Lagoa 25):} comprovam o valor prático de uma cabine habitável associada à armação carangueja de centro vélico baixo e fácil redução de pano. \textit{Problemas identificados:} maior peso estrutural relativo, menor adaptação geométrica para corte CNC de painéis rigorosamente desenvolvíveis, ausência de arquitetura dedicada a varagem frequente anti-enrosco e necessidade de atualização completa dos sistemas de segurança e elétrica às normas atuais (CE Categoria B).
+  \item \textbf{Monocascos \textit{multi-chine} de construção amadora com planos CNC (Kavalier 800):} oferecem excelente padronização de pranchas técnicas e corte CNC de anteparas e painéis desenvolvíveis. \textit{Problemas identificados:} adoção de quilha única profunda (incompatível com varagem em pé na areia e mais exposta a enroscos em águas rasas), ausência de cabine de pilotagem panorâmica fechada e necessidade de reforço adicional dos vãos estruturais quando se busca manter chapas leves de 10~mm em mar aberto.
+\end{itemize}
+
+\subsection*{A Proposta Integrada do Minuano 26 (Versão 3.0)}
+A partir do diagnóstico dessas limitações, o \textbf{Minuano 26} foi projetado do zero como uma arquitetura unificada e coerente, cujo memorial técnico detalhado neste relatório elimina os pontos fracos identificados acima:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Carena 100\% Desenvolvível ($K \equiv 0$) e Estrutura Leve Otimizada:} casco \textit{double-chine} gerado por 3 superfícies cônicas analíticas exatas (empenamento $0{,}000$~mm) em compensado naval 10~mm uniforme, apoiado em \textbf{16 cavernas/anteparas} (vãos reais limitados a 550~mm no fundo e 950~mm nos costados) e longarinas longitudinais contínuas desviadas da região das quilhas.
+  \item \textbf{Laminação Prática de Oficina:} casco externo 100\% em tecido biaxial $\pm 45^\circ$ \texttt{EBX300} (sem manta CSM), interior sem laminação cheia (apenas filetes estruturais $R=20$~mm, fitas \texttt{EBX300} nos cantos, 3 demãos de epóxi e reforço local apenas no \textit{slamming} de proa e sob as quilhas) e convés/superestrutura em tecido plano \texttt{RE190P} com reforços pontuais.
+  \item \textbf{Quilhas Duplas Sem Rasgo no Fundo e Assentamento Rígido G10:} fundo 100\% fechado e estanque; chapas de aço 20~mm chanfradas soldadas a $86{,}3^\circ$ em flanges faceados de 16~mm, bulbos anti-enrosco de 32$^\circ$ com 262~kg de chumbo/lado (920~kg totais), apoiados sobre \textbf{cama rígida G10/FR4 de 10~mm moldada in-loco} (absorvendo os 5,7~mm de torção cônica do fundo sem elastômero sob aperto!) e fixados por 10$\times$ M16 A4-80 com vedação em sulco perimetral dedicado.
+  \item \textbf{Popa Fechada Zero-Furo e Mastreação Robusta Sem Emendas:} lemes duplos externos em eixo inox Ø50,00~h7/h8 e mancais de poliacetal (POM) no espelho de 36~mm, motor auxiliar 15~HP rabeta 25" XL em trilho vertical retrátil, plataforma dobrável de 2 níveis e \textbf{mastro em tubo único de alumínio sem costura Ø5½"$\times$3/16" (6061-T6/6005A-T6)} com estaiamento simplificado de 5 cabos sem cruzetas e cadastes externos zero-furo no convés.
+  \item \textbf{Habitabilidade de 1,95~m e Conformidade CE Categoria B:} \textit{pilothouse} panorâmico com janelas de policarbonato 10~mm, banheiro fechado + cozinha com fogão em balanço a bombordo, salão/dinette aberto e tanques/bateria LiFePO4 a estibordo equilibrando o trim, atingindo \textbf{STIX real = 23,8 (casco puro) / 28,8 (com insubmergibilidade) / 34,8 (com \textit{pilothouse})}.
+\end{enumerate}
+
+\newpage
+\tableofcontents
+\newpage
+
+% ==================== 1. REQUISITOS E CONSOLIDAÇÃO DE ENGENHARIA ====================
+\section{Requisitos de Projeto e Consolidação Técnica da Versão 3.0}
+
+O \textbf{Minuano 26} foi dimensionado para operação costeira e travessias em águas abertas (\textbf{Categoria CE B} — ondas significativas de 2 a 4~m e rajadas de até 40 nós), atendendo integralmente às normas \textbf{ISO 12217-2}, \textbf{ISO 12215-5/8/9}, \textbf{ISO 12216}, \textbf{ISO 11812}, \textbf{ISO 15083}, \textbf{ISO 13297} e \textbf{ISO 10239}.
+
+\begin{destaque}[Especificações Estruturais, Hidrostáticas e Construtivas Validadas (Versão 3.0)]
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Geometria 100\% Desenvolvível ($K \equiv 0$):} carena modelada por 3 superfícies cônicas analíticas exatas com \textbf{0,000~mm de empenamento} e raios mínimos de curvatura entre $2{,}68$~m e $8{,}08$~m, permitindo dobra a frio limpa do compensado naval de 10~mm sem calor ou cortes de alívio.
+  \item \textbf{16 Cavernas/Anteparas (Q1--Q8 + F0--F7) + Longarinas Desviadas ($28\times 52$ / $30\times 60$~mm):} vãos máximos reduzidos para \textbf{550~mm (fundo)} e \textbf{950~mm (costados)} — compensado 10~mm puro aprovado sem contar fibra interna ($7{,}16\text{--}9{,}57 < 10{,}0$~mm) e longarinas com $FS = 1{,}74\text{--}2{,}48\times$. Deslocamento completo auditado de \textbf{2.539~kg leve / 2.969~kg cruzeiro} (divergência de massa do casco de apenas $-0{,}41\%$).
+  \item \textbf{Quilhas Duplas Sem Haste sobre Cama Rígida G10 Moldada In-Loco (ISO 12215-9):} chapa ASTM A36 20~mm chanfrada soldada ao flange a \textbf{$86{,}3^\circ\pm 0{,}5^\circ$} (\textit{splay} exato de $10{,}0^\circ$ sobre o \textit{deadrise} médio de $13{,}7^\circ$), solda \textit{full-pen} E7018 + 100\% LP/UT, flange cortado em 18~mm e \textbf{faceado pós-solda para $16{,}0\pm 0{,}2$~mm} antes da furação unificada Ø17,0 (+0,2/0), apoiado sobre \textbf{cama rígida G10/FR4 10~mm com leito estrutural moldado in-loco ($1{,}5\rightarrow 7{,}2$~mm absorvendo os 5,7~mm de torção cônica)} + sulco perimetral Sikaflex $6\times 6$~mm externo à linha dos parafusos + \textbf{10$\times$ M16 A4-80} ($FS = 6{,}99\times$ já considerando o fator redutor $0{,}80$ de cabeça escariada).
+  \item \textbf{Lemes Duplos Externos (ISO 12215-8 a 10 kt):} eixos maciços em \textbf{AISI 316L trefilado Ø50,00~h7/h8 ($f_y \ge 350$~MPa, $FS_{\text{von Mises}} = 2{,}65\times$)}, mancais alinhados em mandril único ($\le 0{,}05$~mm), buchas de poliacetal (POM) com folga diametral marinha $0{,}40\text{--}0{,}60$~mm + 4 rasgos axiais e barra de acoplamento (\textit{tie-bar}) M12 sobre espelho de popa fechado de 36~mm.
+  \item \textbf{Mastro Tubo Único Alumínio Ø5½"$\times$3/16" e Estabilidade CE Cat. B:} peça única sem emendas de 8,30~m em liga certificada \textbf{6061-T6 ou 6005A-T6} ($45{,}2$~kg, $FS_{\text{Euler}} = 4{,}44\times$, colares bipartidos 316L sobre \textit{compression tubes} internos sem furos na parede do tubo, aterramento contra raios 50~mm$^2$); \textbf{STIX Real ISO 12217-2 = 23,8 (casco puro) / 28,8 (insubmergibilidade) / 34,8 (\textit{pilothouse})}, \textbf{AVS = 121,7$^\circ$}, \textbf{$GM_{T,\text{ef}} = 0{,}921$~m}, rajada 40~kt em $44{,}4^\circ$ (2 rizos) / $33{,}9^\circ$ (3 rizos) e placa anticavitação do motor 15~HP 25" XL submersa a 27,5~cm abaixo da DWL.
+\end{enumerate}
+\end{destaque}
+
+% ==================== 2. VISUALIZAÇÃO 1:1 ====================
+\section{Visualização Ultrarrealista em Proporção Real 1:1}
+
+As visualizações abaixo preservam rigorosamente a escala 1:1 do modelo CAD 3D (casco $7{,}80 \times 2{,}80$~m, referência humana de \textbf{1,85~m}, quilhas duplas de aço 20~mm + bulbos 32$^\circ$, lemes externos Ø50~mm, motor 15~HP rabeta 25" em trilho vertical, plataforma dobrável de 2 níveis e interior panorâmico de 1,95~m de pé-direito).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\linewidth]{../_assets_pdf/renders/minuano26_rev2_ultra_praia_popa.jpg}\hfill
+\includegraphics[width=0.49\linewidth]{../_assets_pdf/renders/minuano26_rev2_ultra_praia_proa.jpg}\\[6pt]
+\includegraphics[width=0.68\linewidth]{../_assets_pdf/renders/minuano26_rev2_ultra_interior.jpg}
+\caption{Visualizações ultrarrealistas 1:1 com escala humana de 1,85~m: (sup. esq.) popa apoiada em seco na areia evidenciando quilhas duplas, lemes externos, motor 25" e plataforma dobrável; (sup. dir.) vista 3/4 proa em seco mostrando a carena cônica \textit{double-chine} 10~mm, gurupés e bordo de ataque 32$^\circ$ anti-enrosco; (inf.) interior real de 26 pés ($B_{\max}=2{,}80$~m, pé-direito 1,95~m, banheiro e cozinha a bombordo, salão/dinette aberto a estibordo e pilar de compressão $80\times 100$~mm em Q3).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{../_assets_pdf/renders/render_perfil_lateral.png}
+\caption{Modelo CAD 3D paramétrico — Perfil lateral na linha d'água de projeto ($T = 1{,}02$~m) com quilhas duplas anti-enrosco, lemes externos, motor 25" XL e plano vélico carangueja.}
+\end{figure}
+
+% ==================== 3. GEOMETRIA E COTAS ====================
+\section{Geometria Desenvolvível ($K \equiv 0$), Plano de Linhas e Cotas}
+
+Os três painéis do casco \textit{double-chine} (Fundo, Costado Inferior e Costado Superior) são definidos por \textbf{3 superfícies cônicas analíticas exatas} com curvatura gaussiana rigorosamente nula ($K \equiv 0$):
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{Fundo (10~mm):} empenamento máximo = \textbf{0,000~mm}, raio mínimo de curvatura $R_{\min} = \mathbf{6{,}95\text{ m}}$.
+  \item \textbf{Costado Inferior (10~mm):} empenamento máximo = \textbf{0,000~mm}, raio mínimo de curvatura $R_{\min} = \mathbf{2{,}68\text{ m}}$.
+  \item \textbf{Costado Superior (10~mm):} empenamento máximo = \textbf{0,000~mm}, raio mínimo de curvatura $R_{\min} = \mathbf{8{,}08\text{ m}}$.
+\end{itemize}
+Como compensado naval de 10~mm conforma-se a frio com facilidade até $R \approx 1{,}5\text{--}1{,}8$~m, todos os painéis assentam sobre as 16 cavernas/anteparas sem tensões de torção ou risco de trinca na proa.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-HL.png}
+\caption{Prancha \texttt{M26-HL}: Plano de Linhas completo (Perfil, Planta \textit{Half-Breadth} e \textit{Body Plan}) da carena 3-cones desenvolvível ($K \equiv 0$).}
+\end{figure}
+
+\subsection{Tabela de Cotas Externas (\textit{Table of Offsets} em mm)}
+Origem: $x=0$ na roda de proa; $y=0$ na linha de centro; $z=0$ na linha de base (fundo em meia-nau). Medidas da face externa do casco (descontar 10~mm perpendiculares para cortar as anteparas internas, já descontado automaticamente nas pranchas \texttt{M26-frames1/2} e nos arquivos DXF).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+\textbf{Est.} & \textbf{$x$ (mm)} & \textbf{$z_{\text{quilha}}$} & \textbf{$y_{\text{Q1}}$} & \textbf{$z_{\text{Q1}}$} & \textbf{$y_{\text{Q2}}$} & \textbf{$z_{\text{Q2}}$} & \textbf{$y_{\text{borda}}$} & \textbf{$z_{\text{borda}}$} & \textbf{$z_{\text{convés CL}}$} \\
+\midrule
+E00 & 0 & 1659,4 & 0,0 & 340,0 & 0,0 & 1018,6 & 50,8 & 1659,4 & 1663,0 \\
+E01 & 520 & 284,5 & 98,6 & 312,8 & 167,1 & 964,2 & 225,2 & 1607,9 & 1624,0 \\
+E02 & 1170 & 181,8 & 325,0 & 274,5 & 391,7 & 903,7 & 450,6 & 1550,1 & 1582,3 \\
+E03 & 1690 & 116,6 & 503,7 & 258,0 & 569,9 & 862,8 & 628,4 & 1509,6 & 1554,5 \\
+E04 & 2340 & 55,5 & 705,2 & 247,1 & 778,2 & 821,0 & 837,4 & 1466,2 & 1526,0 \\
+E05 & 2990 & 16,7 & 866,4 & 241,2 & 958,9 & 789,6 & 1021,7 & 1430,9 & 1503,9 \\
+E06 & 3510 & 1,3 & 958,7 & 237,8 & 1077,0 & 772,0 & 1145,6 & 1408,5 & 1490,3 \\
+E07 & 4160 & 1,3 & 1023,6 & 234,5 & 1186,7 & 759,3 & 1266,4 & 1387,7 & 1478,1 \\
+E08 & 4680 & 16,5 & 1035,0 & 233,7 & 1242,8 & 756,6 & 1334,0 & 1376,8 & 1472,1 \\
+E09 & 5330 & 54,4 & 1003,3 & 238,4 & 1274,8 & 762,6 & 1382,3 & 1370,5 & 1469,3 \\
+E10 & 5980 & 113,2 & 930,9 & 254,5 & 1268,6 & 778,9 & 1392,7 & 1372,3 & 1471,7 \\
+E11 & 6500 & 175,3 & 854,9 & 280,1 & 1240,0 & 799,5 & 1376,6 & 1379,5 & 1477,8 \\
+E12 & 7150 & 272,0 & 756,3 & 333,0 & 1180,5 & 834,6 & 1330,2 & 1395,7 & 1490,7 \\
+E13 & 7800 & 390,0 & 680,0 & 412,8 & 1101,1 & 879,9 & 1260,0 & 1419,7 & 1509,7 \\
+\bottomrule
+\end{tabular}
+\caption{Tabela de cotas externas (em mm) da carena 3-cones $K \equiv 0$ — arquivo \texttt{03\_construcao\_cnc\_e\_pranchas/moldes\_e\_cotas/tabela\_de\_cotas.csv}.}
+\end{table}
+
+% ==================== 4. PESOS E CG 3D ====================
+\section{Planilha de Pesos 3D ($x, y, z$) e Equilíbrio Transversal/Longitudinal}
+
+A planilha de pesos contabiliza integralmente as coordenadas 3D $(x, y, z)$ de todos os componentes estruturais, apêndices, mastreação e sistemas, assegurando equilíbrio longitudinal (\textbf{trim $-0{,}17^\circ$}) e transversal (\textbf{banda estática $+0{,}75^\circ$}) — contrabalançando banheiro e cozinha a bombordo ($y<0$) com tanque de água 100~L, bateria LiFePO4 22~kg e plataforma de popa a estibordo ($y>0$).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrrrr@{}}
+\toprule
+\textbf{Grupo} & \textbf{Descrição do Componente (Versão 3.0)} & \textbf{Massa (kg)} & \textbf{$x$ (m)} & \textbf{$y$ (m)} & \textbf{$z$ (m)} \\
+\midrule
+Estrutura & Casco compensado 10~mm (38,5~m$^2$) + longarinas ($28\times 52$ / $30\times 60$) + EBX300 ext. + cantos/epóxi int. & 446,0 & 4,16 & 0,00 & 0,62 \\
+Estrutura & 16 Frames estruturais (Q1--Q8 + F0--F7, incl. Q3/Q4/Q5 18~mm, Q8 36~mm) + filetes/fitas EBX300 & 207,0 & 3,98 & 0,00 & 0,58 \\
+Estrutura & Reforço quilhas (base 40~mm + cama rígida G10 10~mm + grelha travessas 8$\times$10 + moldura/M16 A4-80) & 96,0 & 3,95 & 0,00 & 0,15 \\
+Estrutura & Convés 10~mm + vaus $30\times 55$ + 1$\times$ RE190P, cockpit autoadrenante (4$\times$ Ø50~mm) + paiol GLP & 189,0 & 4,52 & 0,00 & 1,36 \\
+Superestrut. & \textit{Pilothouse} 10~mm + 1$\times$ RE190P/epóxi + janelas policarbonato 10~mm (ISO 12216) & 144,0 & 4,12 & 0,00 & 1,84 \\
+\textbf{Lastro} & \textbf{Quilhas duplas sem haste: 2$\times$ (chapa 20~mm 117 + flange 16~mm 53 + tubo 28 + 262~kg Pb = 460~kg/lado)} & \textbf{920,0} & \textbf{3,85} & \textbf{0,00} & \textbf{$-$0,470} \\
+Apêndices & Lemes duplos externos NACA 0015 + 2$\times$ eixos 316L Ø50,00~h7/h8 + mancais POM + tie-bar M12 & 64,0 & 7,82 & 0,00 & 0,35 \\
+Mastreação & Mastro tubo único alumínio Ø5½"$\times$3/16" (6061-T6/6005A-T6, 45,2~kg) + colares/retranca/carangueja/5 estais & 108,0 & 3,22 & 0,00 & 4,15 \\
+Velas & Mestra carangueja + buja enrolador + ferragens/adrizas/púlpitos/guarda-mancebo & 58,0 & 3,62 & 0,00 & 2,25 \\
+Propulsão & Motor popa 15~HP 2T rabeta extra-longa 25" (40~kg) + trilho telescópio inox (10~kg) & 50,0 & 7,90 & $-$0,18 & 0,85 \\
+Popa Ext. & Plataforma dobrável 2 níveis + escada telescópica inox (a Estibordo) & 26,0 & 7,92 & +0,35 & 0,88 \\
+Interior & Beliche proa leve (6--9~mm) + móveis/dinette EB + piso corredor & 68,0 & 3,15 & +0,12 & 0,72 \\
+Interior & Banheiro fechado BB + Cozinha BB (bancada, pia, fogão \textit{gimbal} 2 bocas) & 62,0 & 4,35 & $-$0,68 & 0,88 \\
+Sistemas & Solar 2$\times$150~W + RPi/AIS/VHF + bombas manual e elétrica + fiação ISO 13297 & 34,0 & 4,20 & +0,25 & 1,35 \\
+Sistemas & Bateria marinha LiFePO4 12V 200Ah + BMS + fusível Classe T (sob sofá EB) & 22,0 & 4,35 & +0,72 & 0,36 \\
+Fundeio & Âncora 12~kg + 15~m corrente 8~mm + 40~m cabo + âncora reserva & 45,0 & 0,95 & 0,00 & 1,02 \\
+\midrule
+\textbf{LEVE} & \textbf{Barco pronto na água (sem tripulação e fluidos)} & \textbf{2.539,0} & \textbf{4,125} & \textbf{$-$0,004} & \textbf{0,540} \\
+\midrule
+Cruzeiro (+) & 2 adultos (175~kg), água chicanada (100+40~L EB), gasol.+GLP (33~kg), provisões (82~kg) & +430,0 & 4,841 & +0,105 & 0,816 \\
+\textbf{CRUZEIRO} & \textbf{Condição de Projeto (2 adultos pernoite — Trim $-0{,}17^\circ$, Banda $+0{,}75^\circ$)} & \textbf{2.969,0} & \textbf{4,228} & \textbf{+0,012} & \textbf{0,580} \\
+\midrule
+Carga Máx (+) & +4 adultos diurno no cockpit (320~kg) + equipamentos/bote (60~kg) & +380,0 & 5,347 & 0,000 & 1,189 \\
+\textbf{CARGA MÁX.} & \textbf{6 adultos em passeio diurno} & \textbf{3.349,0} & \textbf{4,355} & \textbf{+0,011} & \textbf{0,649} \\
+\bottomrule
+\end{tabularx}
+\caption{Planilha consolidada de pesos e CG 3D (\texttt{pesos\_cg.json}). Conferência de massa do casco 10~mm + longarinas + EBX300 ext./cantos int.: 444,1~kg calculados vs. 446,0~kg na planilha (divergência de $-0{,}41\%$).}
+\end{table}
+
+% ==================== 5. HIDROSTÁTICA E ESTABILIDADE ====================
+\section{Hidrostática 3D (Trim Livre), Estabilidade $GZ$ e ISO 12217-2 (STIX Real)}
+
+O motor hidrostático 3D integra 51 estações transversais com \textbf{equilíbrio iterativo de trim livre ($\theta$) e calado ($z$)} a cada passo de $5^\circ$ de adernamento ($\phi = 0^\circ\text{--}180^\circ$, $\rho = 1.025$~kg/m$^3$), modelando explicitamente o \textbf{recesso aberto do cockpit}, a \textbf{exclusão da flutuabilidade de apêndices emersos} em grandes ângulos ($\phi > 85^\circ$), o efeito de \textbf{superfície livre dos tanques chicanados ($\Delta GM_{FS} = 0{,}8$~mm)} e os \textbf{fatores normativos reais da ISO 12217-2:2015}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r @{\hspace{0.55cm}} >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{Parâmetro Hidrostático (Cruzeiro)} & \textbf{Valor} & \textbf{Índice / Estabilidade} & \textbf{Valor} \\
+\midrule
+Deslocamento $\Delta$ / $\nabla_{\text{total}}$ & 2.969~kg / 2,897~m$^3$ & Razão $D/L$ & 193,0 (cruzeiro ágil) \\
+Volume apêndices submersos & 0,0898~m$^3$ & Razão $SA/D$ & 16,95 (muito bom) \\
+Linha d'água ($LWL$) / $BWL$ & 7,54~m / 2,22~m & Razão de lastro ($B/D$) & 31,0\% (920~kg) \\
+Calado casco / total ($T$) & 0,421~m / 1,02~m & Índice Capsize ($CSF$) & \textbf{1,96} ($\le 2{,}0$) \\
+Área molhada casco ($S_w$) & 14,083~m$^2$ & Velocidade casco ($V_{\text{hull}}$) & 6,66~kt \\
+$A_{wp}$ / $TPC$ / $MTC$ & 12,13~m$^2$ / 124,3~kg/cm / 50,7~kgm/cm & $KB$ / $KG$ / $BM_T$ & 0,265 / 0,580 / 1,237~m \\
+$LCB$ vs. $LCG$ / Trim estático & 4,228 / 4,228~m ($-0{,}17^\circ$) & $GM_{T,\text{ef}}$ ($\Delta GM_{FS}=0{,}8$~mm) & \textbf{0,921~m} \\
+Banda estática transversal & \textbf{+0,75$^\circ$} ($y_{CG}=+12{,}1$~mm) & $GZ_{\max}$ @ $55^\circ$ / $RM_{30}$ & \textbf{0,472~m} / 10.292~N$\cdot$m \\
+$C_b$ / $C_p$ / $C_m$ / $C_{wp}$ & 0,398 / 0,590 / 0,675 / 0,724 & $AVS$ casco / c/ Pilothouse & \textbf{121,7$^\circ$} / \textbf{180,0$^\circ$} \\
+Submersão placa motor 25" XL & \textbf{27,5~cm} ($\ge 25$~cm OK) & $GZ_{90^\circ}$ casco / c/ PH & +0,308~m / +0,453~m \\
+\bottomrule
+\end{tabularx}
+\caption{Resumo hidrostático e de estabilidade na condição Cruzeiro (2.969~kg, lastro 920~kg com 262~kg de chumbo/bulbo em $z_{CG}=-0{,}470$~m e mastro alumínio Ø5½").}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth]{../05_simulacoes_e_resultados/resultados/curva_gz.png}
+\caption{Curvas de estabilidade estática $GZ(0^\circ\text{--}180^\circ)$ com trim livre para Cruzeiro (casco isolado e com \textit{pilothouse} ISO 12216), Leve e Carga Máxima (6 adultos).}
+\end{figure}
+
+\subsection{Verificação Normativa Real ISO 12217-2 (Categoria CE B) e Rajada 40 kt}
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+\textbf{Cenário ISO 12217-2 ($L_{BS}=7{,}63$~m, $\phi_D = 98^\circ$ estanque / $61{,}9^\circ$ aberta)} & \textbf{Casco Puro} & \textbf{Casco+Insub.} & \textbf{PH+Insub.} \\
+\midrule
+Fatores: $F_{DL} / F_{BD} / F_{WM} / F_{DF}$ & \multicolumn{3}{c}{$0{,}953 \;/\; 1{,}063 \;/\; 1{,}250 \;/\; 1{,}089$} \\
+Fatores dinâmicos: $F_{KR} / F_{IR} / F_{DS}$ & 0,696 / 1,105 / 0,917 & 0,696 / 1,105 / 0,917 & 0,788 / 1,500 / 0,935 \\
+Bônus de insubmergibilidade ($\delta$, empuxo $2.850$~kg / $FS=2{,}76\times$) & +0,0 & +5,0 & +5,0 \\
+\textbf{STIX Real ISO 12217-2 (mínimo Cat. B = 23,0)} & \textbf{23,8 (APROV.)} & \textbf{28,8 (APROV.)} & \textbf{34,8 (APROV.)} \\
+\textbf{AVS (mínimo Cat. B = 110,0$^\circ$)} & \textbf{121,7$^\circ$} & \textbf{121,7$^\circ$} & \textbf{180,0$^\circ$} \\
+\bottomrule
+\end{tabularx}
+\caption{Decomposição exata dos fatores normativos ISO 12217-2:2015 (\texttt{resultados\_minuano26.json}).}
+\end{table}
+
+\begin{destaque}[Segurança em Rajada de 40 Nós (Modelo $\cos^{1{,}3}\phi$, sem \textit{Clipping}) e Insubmergibilidade]
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Aprovação plena na Categoria CE B (inclusive casco puro):} com 262~kg de chumbo/bulbo ($z_{CG}=-0{,}470$~m, 920~kg totais), \textbf{mesmo desconsiderando o bônus de insubmergibilidade e o \textit{pilothouse}}, o casco puro atinge \textbf{STIX = 23,8 ($\ge 23$)} e \textbf{AVS = 121,7$^\circ$ ($\ge 110^\circ$)} — elevando-se para \textbf{STIX = 28,8} com os compartimentos estanques ($2{,}78$~m$^3$, $FS=2{,}76\times$) e \textbf{STIX = 34,8} ($AVS = 180^\circ$) com o \textit{pilothouse} estanque ISO 12216 (tábua de tempestade 18~mm obrigatória em mar aberto / $>20$~kt para $\phi_D = 98^\circ$).
+  \item \textbf{Rajada de 40 kt (Força 8--9 Beaufort):} sem velas (pau seco) = \textbf{8,2$^\circ$ (estável)}; com 2 rizos (72\% pano) = \textbf{44,4$^\circ$ (equilíbrio estável)}; com 3 rizos (56\% pano) = \textbf{33,9$^\circ$ (equilíbrio estável)}.
+\end{itemize}
+\end{destaque}
+
+% ==================== 6. HIDRODINÂMICA, XFOIL, VPP, CFD ====================
+\section{Hidrodinâmica, Aerodinâmica, XFOIL 6.99, VPP e OpenFOAM CFD 3D}
+
+\subsection{Análise Viscosa 2D (XFOIL 6.99) e Avaliação da Quilha em Chapa Plana 20 mm}
+Foram executadas varreduras viscosas completas no \textbf{XFOIL 6.99} nos números de Reynolds reais a $5{,}5$~kt ($Re_{\text{quilha}} = 3{,}01\times 10^6$, $Re_{\text{leme}} = 7{,}85\times 10^5$), comparando a \textbf{chapa plana de aço chanfrada de 20~mm ($t/c \approx 1{,}6\text{--}2\%$)} com perfis NACA simétricos de referência:
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lrrrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Apêndice / Perfil} & \textbf{$Re$} & \textbf{$C_{d,0}$} & \textbf{$C_{L,\max}$} & \textbf{$\alpha_{\text{estol}}$} & \textbf{$(L/D)_{\max}$ e Decisão de Projeto} \\
+\midrule
+\textbf{Quilha Chapa Plana 20~mm ($\sim$2\%)} & $\mathbf{3{,}01\times 10^6}$ & \textbf{0,00663} & \textbf{0,766} & \textbf{10,0$^\circ$} & \textbf{7,3 — ADOTADA (100\% aço maciço, zero espuma, menor arrasto a 0$^\circ$ no CFD)} \\
+Quilha NACA 0010 (ref.) & $3{,}01\times 10^6$ & 0,00470 & 1,611 & 17,0$^\circ$ & 95,8 — referência carenada (opcional futuro) \\
+Quilha NACA 0012 (ref.) & $3{,}01\times 10^6$ & 0,00509 & 1,655 & 18,0$^\circ$ & 99,4 — referência carenada (maior orça pura) \\
+Leme NACA 0012 (ref.) & $7{,}85\times 10^5$ & 0,00557 & 1,312 & 14,0$^\circ$ & 70,0 — espessura raiz 48~mm (justo p/ eixo Ø50) \\
+\textbf{Leme NACA 0015} & $\mathbf{7{,}85\times 10^5}$ & \textbf{0,00666} & \textbf{1,365} & \textbf{17,0$^\circ$} & \textbf{73,6 — ADOTADO (estol 17$^\circ$ + raiz 60~mm p/ eixo Ø50~mm)} \\
+\bottomrule
+\end{tabularx}
+\caption{Resultados viscosos 2D obtidos diretamente no XFOIL 6.99 (\texttt{resultados\_xfoil.json}).}
+\end{table}
+
+\begin{nota}[Comparativo Hidrodinâmico Direto: Quilha Chapa Plana 20 mm vs. Carenada NACA 0012]
+A escolha pela \textbf{chapa plana de aço 20~mm com bordos chanfrados + bulbo 32$^\circ$ + flange oblongo faceado 16~mm (sem haste passante)} frente a uma carenagem de espuma NACA~0012 foi quantificada nas mesmas simulações (OpenFOAM 3D, XFOIL 6.99, VPP e ISO 12217-2):
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Métrica Hidrodinâmica / Estabilidade} & \textbf{Carenada NACA 0012} & \textbf{Chapa Plana 20 mm} & \textbf{Diferença Real} \\
+\midrule
+OpenFOAM 3D (5,5~kt — arrasto \textit{double-body}) & 365,1~N ($4{,}33$~HP) & \textbf{362,1~N ($4{,}30$~HP)} & \textbf{$-$0,8\% (leve melhora a motor)} \\
+OpenFOAM 3D (6,5~kt — arrasto \textit{double-body}) & 503,8~N ($10{,}52$~HP) & \textbf{499,5~N ($10{,}48$~HP)} & \textbf{$-$0,9\% (menor arrasto reto)} \\
+VPP Vel. Máxima (través/alheta, TWS 14~kt) & 6,54~kt & \textbf{6,53~kt} & $-$0,01~kt (praticamente idêntica) \\
+VPP VMG Contravento (TWS 10 / 14~kt) & 2,84 / 3,24~kt & \textbf{2,78 / 3,14~kt} & $-$0,06 a $-$0,10~kt ($\sim$2--3\% menor) \\
+XFOIL 2D ($C_{L,\max}$ / $\alpha_{\text{estol}}$) & 1,66 / 18$^\circ$ & \textbf{0,77 (ef. 0,95) / 10$^\circ$} & Menor margem de orça fechada ($<45^\circ$) \\
+Estabilidade ISO 12217-2 ($GM_T$ / STIX puro) & 0,859~m / 22,6 & \textbf{0,921~m / 23,8} & \textbf{+6,2~cm $GM_T$ / +1,2 STIX} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Conclusão de engenharia:} a motor, través e popa a diferença é nula ou ligeiramente favorável ($-0{,}9\%$ de arrasto em linha reta). Em orça muito fechada ($TWA < 48^\circ$), o VMG reduz cerca de 2--3\% ($0{,}06\text{--}0{,}10$~nós), em troca de construção 100\% em aço maciço, zero delaminação de espuma, resistência total contra pedras/varagem e ganho efetivo de $GM_T$ e STIX.
+\end{nota}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../05_simulacoes_e_resultados/resultados/xfoil_polares_comparacao.png}
+\caption{Polares viscosas 2D no XFOIL 6.99 comparando a chapa plana 2\%, perfis NACA 0010/0012/0015 de quilha e lemes NACA 0012/0015.}
+\end{figure}
+
+\subsection{Plano Vélico Carangueja (Sailcut CAD), Mastro Alumínio Ø5½" e Balanço $CE / CLR$}
+O mastro em \textbf{tubo único de alumínio Ø5½"$\times$3/16" sem emendas} (\texttt{139,7$\times$4,76~mm}, 45,2~kg, liga certificada \textbf{6061-T6} ou \textbf{6005A-T6}) apoiado no convés em $x = 2{,}81$~m ($h = 8{,}30$~m acima do convés, topo em $z = 9{,}74$~m), retranca $E = 4{,}20$~m, testa $P = 4{,}70$~m e carangueja $G = 3{,}45$~m a $46^\circ$ produzem \textbf{21,54~m$^2$} de mestra (3 rizos), somados à buja com enrolador de \textbf{12,90~m$^2$} no gurupés fixo de 0,70~m (total contravento \textbf{34,44~m$^2$}, + gennaker opcional de 36~m$^2$). Os moldes \texttt{.saildef} estão incluídos em \texttt{05\_simulacoes\_e\_resultados/arquivos\_software\_simulacao/sailcut\_cad/}.
+
+O balanço geométrico fornece $x_{CE} = 3{,}522$~m ($z_{CE} = 4{,}853$~m) e $x_{CLR} = 4{,}269$~m ($z_{CLR} = -0{,}056$~m) $\Rightarrow$ \textbf{Lead = 9,91\% da $LWL$} — exatamente no ponto ótimo (8\%--12\%) para \textit{weather helm} leve e seguro.
+
+\begin{nota}[Estaiamento 5 Cabos Sem Cruzetas + Mastro Tubo Único Alumínio Ø5½" (100\% Livre para Aros)]
+Com a vela mestra presa por aros ao redor do mastro (sem trilho), o estaiamento utiliza \textbf{exatamente 5 cabos — todos acima da boca da carangueja ($z = 7{,}08$~m)}, dispensando \textit{backstay}, cruzetas e burros volantes:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{Mastro Tubo Único de Alumínio Ø5½"$\times$3/16" (\texttt{139,7$\times$4,76~mm}, 45,2~kg, 6061-T6/6005A-T6):} 100\% liso de $z=1{,}44$ até $z=7{,}25$~m (vão livre $L_{\text{ef}} = 5{,}81$~m) com \textbf{$FS_{\text{Euler}} = 4{,}44\times$} na base, \textbf{$FS_{\text{tens}} = 6{,}37\times$ base / $4{,}46\times$ topo (6061-T6) / $4{,}00\times$ (6005A-T6)}, colares bipartidos 316L + EPDM 2~mm + \textit{compression tubes} internos Ø130$\times$3$\times$100~mm colados em epóxi (zero furos estruturais na parede do tubo), cabo de aterramento contra raios \textbf{50~mm$^2$} contínuo até a quilha ($R\le 1\,\Omega$), pilar interno $80\times 100$~mm ($FS=11{,}0\times$) e \textbf{zero furo no convés} (\texttt{M26-mastro\_aluminio\_ferragens.pdf}).
+  \item \textbf{1 Estai de Proa (Ø7~mm AISI 316 1$\times$19, 37,5~kN):} do gurupés ($x=-0{,}70$~m) ao colar superior ($z=9{,}07$~m).
+  \item \textbf{2 Brandais Altos de Ré (Ø7~mm AISI 316 1$\times$19, 37,5~kN):} em \textbf{cadastes externos zero-furo no convés} no costado em Q5 ($x=4{,}40$~m, $y=\pm 1{,}30$~m, 27~cm livres por fora do \textit{pilothouse}; chapa inox $6\times 60\times 450$~mm + calço interno 30~mm + 4$\times$ M12 A4-80, $FS_{\text{corte}} = 7{,}3\times$, $FS_{\text{bearing}} = 2{,}88\times$) até $z=9{,}15$~m ($FS = \mathbf{3{,}13\times}$ em um único cabo; $FS = \mathbf{6{,}89\times}$ com Gennaker 36~m$^2$). Abertura livre da retranca $\approx 39{,}3^\circ$ (usar \textbf{\textit{preventer} obrigatório} e luva anti-atrito em popa rasa).
+  \item \textbf{2 Brandais de Garganta (Ø6~mm AISI 316 1$\times$19, 27,5~kN):} em \textbf{cadastes externos zero-furo} no costado em Q3 ($x=2{,}81$~m, $y=\pm 0{,}97$~m; chapa inox $5\times 50\times 350$~mm + calço 25~mm + 3$\times$ M10 A4-80, $FS_{\text{corte}} = 10{,}3\times$) até o \textbf{colar da garganta em $z=7{,}25$~m} (17~cm acima do último aro da mestra — $FS = \mathbf{6{,}26\times}$).
+\end{itemize}
+\end{nota}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-sailplan.png}
+\caption{Prancha \texttt{M26-sailplan}: Plano Vélico Carangueja completo, mastro em tubo único de alumínio Ø5½"$\times$3/16" (100\% livre para aros até $z=7{,}25$~m), estaiamento de 5 cabos e centros $CE/CLR$ (Lead = 9,91\%).}
+\end{figure}
+
+\subsection{Previsão de Velocidade (VPP Acoplado ao CFD) e Motorização Auxiliar}
+O VPP foi acoplado diretamente ao fator de forma 3D medido no OpenFOAM ($k_{\text{forma}} = 1{,}568$ sobre a fricção ITTC do casco), incorporando o arrasto aerodinâmico do \textit{pilothouse} e a eficiência hidrodinâmica real das quilhas de chapa plana 20~mm.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+\textbf{$TWS$ (kt)} & \textbf{Rizo} & \textbf{$V_s$ @ $42^\circ$} & \textbf{$V_s$ @ $48^\circ$} & \textbf{VMG Contrav.} & \textbf{$TWA_{\text{up}}$} & \textbf{Vel. Máx. ($V_s$)} & \textbf{VMG Popa} \\
+\midrule
+6 & 100\% & 0,94~kt & 2,41~kt & 1,87~kt & 55$^\circ$ & 4,23~kt & 2,47~kt \\
+10 & 100\% & 1,56~kt & 3,91~kt & 2,78~kt & 55$^\circ$ & 5,77~kt & 4,11~kt \\
+14 & 100\% & 2,10~kt & 4,69~kt & 3,14~kt & 48$^\circ$ & 6,53~kt & 5,43~kt \\
+18 & 85\% (1º) & 2,26~kt & 5,02~kt & 3,36~kt & 48$^\circ$ & 6,91~kt & 6,13~kt \\
+22 & 72\% (2º) & 2,28~kt & 5,13~kt & 3,44~kt & 48$^\circ$ & 7,19~kt & 6,61~kt \\
+28 & 56\% (3º) & 2,35~kt & 5,24~kt & 3,51~kt & 48$^\circ$ & 7,50~kt & 7,12~kt \\
+\bottomrule
+\end{tabular}
+\caption{Polares VPP finais acopladas ao CFD 3D OpenFOAM para o Minuano 26.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\linewidth]{../05_simulacoes_e_resultados/resultados/polar_vpp.png}\hfill
+\includegraphics[width=0.53\linewidth]{../05_simulacoes_e_resultados/resultados/resistencia_e_motor.png}
+\caption{(Esq.) Diagrama Polar VPP ($TWS = 6$--28~kt); (dir.) curva de resistência hidrodinâmica calibrada pelo CFD 3D + ondas Delft e potência requerida no eixo do motor de popa 15~HP 2T.}
+\end{figure}
+
+\subsection{Simulação Hidrodinâmica CFD 3D (OpenFOAM RANS $k$-$\omega$ SST — 5,5 kt e 6,5 kt)}
+O modelo CAD 3D da carena 3-cones ($K \equiv 0$) com quilhas duplas (chapa plana 20~mm chanfrada + bulbos 32$^\circ$) e lemes externos foi malhado em \texttt{blockMesh} + \texttt{surfaceFeatureExtract} + \texttt{snappyHexMesh} com \textbf{103.392 células} e \textbf{2,65 camadas prismáticas} na carena (8.016 faces no meio casco simétrico, $S_w = 18{,}48$~m$^2$ total), resolvido em \textbf{OpenFOAM v1912 (\texttt{simpleFoam}, $k$-$\omega$ SST)} com integração direta dos campos $(p, \mathbf{U}, \nu_t)$ na malha \texttt{polyMesh}:
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Velocidade} & \textbf{Iter.} & \textbf{$F_p$ (Forma)} & \textbf{$F_v$ (Visc.)} & \textbf{$F_{db}$ CFD} & \textbf{$y^+_{p50}$} & \textbf{$R_{\text{ondas}}$ Delft} & \textbf{$R_{\text{total}}$ Híbr.} & \textbf{Pot. ($\eta=48\%$)} \\
+\midrule
+\textbf{5,5~kt} ($2{,}83$~m/s) & 168 & 170,3~N & 191,8~N & \textbf{362,1~N} & 239,5 & 182,1~N & \textbf{544,2~N} & \textbf{4,30~HP} \\
+\textbf{6,5~kt} ($3{,}34$~m/s) & 169 & 238,2~N & 261,3~N & \textbf{499,5~N} & 279,6 & 622,6~N & \textbf{1.122,1~N} & \textbf{10,48~HP} \\
+\bottomrule
+\end{tabular}
+\caption{Resultados OpenFOAM CFD 3D (\texttt{resultados\_cfd.json}).}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../05_simulacoes_e_resultados/resultados/cfd_pressao_velocidade.png}
+\caption{OpenFOAM RANS 3D ($k$-$\omega$ SST): pressão $C_p$ sobre o casco 3-cones + quilhas duplas + lemes externos e campo de velocidade $|U|/V_0$ na linha d'água (5,5~kt e 6,5~kt).}
+\end{figure}
+
+% ==================== 7. MEMORIAL ESTRUTURAL ISO 12215 ====================
+\section{Memorial Estrutural Completo (ISO 12215-5 / 12215-8 / 12215-9 / 12216)}
+
+\subsection{Painéis de Compensado 10 mm Ortótropo e Longarinas Contínuas (ISO 12215-5)}
+Todas as espessuras foram verificadas considerando a resistência conservadora perpendicular às fibras do compensado naval ABNT NBR 9532 / BS 1088 ($\sigma_{d,\perp} = 15$~MPa) — inclusive \textbf{sem contar fibra interna} (casco externo 100\% \texttt{EBX300}, interior selado com 3$\times$ epóxi + fitas nos cantos) — com o vão real reduzido pelas \textbf{16 cavernas/anteparas (Q1--Q8 + F0--F7)} ($l_u = 550$~mm máximo no fundo; $950$~mm máximo nos costados) e longarinas de fundo desviadas para frações \texttt{0,36/0,77} (zero interferência com a base de 40~mm da quilha):
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrrrrrr@{}}
+\toprule
+\textbf{Painel / Zona (10 mm Uniforme)} & \textbf{$b$ (mm)} & \textbf{$l$ (mm)} & \textbf{$P$ (kPa)} & \textbf{$t_{\text{req}}$ (s/ fibra)} & \textbf{$t_{\text{req}}$ (c/ fibra)} & \textbf{$t_{\text{adot.}}$} & \textbf{Status} \\
+\midrule
+Fundo Proa (\textit{Slamming}) & 335 & 550 & 26,9 & 9,57~mm & 8,62~mm & \textbf{10,0~mm} & APROVADO \\
+Fundo Meia-Nau & 335 & 550 & 23,7 & 8,98~mm & 8,08~mm & \textbf{10,0~mm} & APROVADO \\
+Costado Inferior & 325 & 950 & 15,7 & 7,44~mm & 6,70~mm & \textbf{10,0~mm} & APROVADO \\
+Costado Superior & 340 & 950 & 13,3 & 7,16~mm & 6,45~mm & \textbf{10,0~mm} & APROVADO \\
+Convés e \textit{Pilothouse} & 450 & 950 & 9,1 & 7,83~mm & 7,05~mm & \textbf{10,0~mm} & APROVADO \\
+\bottomrule
+\end{tabularx}
+\caption{Verificação ortótropa dos painéis de compensado naval 10~mm (ISO 12215-5). Exigir espessura real do lote de compensado $\ge 9{,}6$~mm e manter laminação local interna 1$\times$ \texttt{EBX300} em Q1--Q3 e Q4--Q5. Antepara estanque: req. $11{,}9$~mm $\rightarrow$ adotado 12~mm (18~mm em Q3, Q4 e Q5; 36~mm em Q8).}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrrrrrr@{}}
+\toprule
+\textbf{Longarina / Vau (Freijó/Pinus C25)} & \textbf{Seção (mm)} & \textbf{$s$ (mm)} & \textbf{$l_u$ (mm)} & \textbf{$SM / SM_{\text{req}}$ (cm$^3$)} & \textbf{$FS_{\text{flex}}$} & \textbf{Flecha} & \textbf{$\tau$ (MPa)} \\
+\midrule
+Longarina Fundo Proa & $28\times 52$ & 335 & 550 & 24,8 / 11,4 & \textbf{2,18$\times$} & $L/1379$ & 1,70 \\
+Longarina Fundo Meia-Nau & $28\times 52$ & 335 & 550 & 24,8 / 10,0 & \textbf{2,48$\times$} & $L/1565$ & 1,50 \\
+Longarina Costado Inf. & $\mathbf{30\times 60}$ & 325 & 950 & 33,3 / 19,2 & \textbf{1,74$\times$} & $L/699$ & 1,35 \\
+Longarina Costado Sup. & $\mathbf{30\times 60}$ & 340 & 950 & 33,3 / 17,0 & \textbf{1,96$\times$} & $L/788$ & 1,19 \\
+Vau Convés / \textit{Pilothouse} & $30\times 55$ & 450 & 950 & 28,8 / 15,4 & \textbf{1,87$\times$} & $L/705$ & 1,18 \\
+\bottomrule
+\end{tabularx}
+\caption{Verificação de módulo resistente ($SM$), flecha ($<L/200$) e cisalhamento ($\tau < 2{,}8$~MPa) das longarinas longitudinais contínuas sobre os 16 frames.}
+\end{table}
+
+\subsection{Quilhas Duplas (ISO 12215-9), Cama Rígida G10 Moldada In-Loco, Lemes (ISO 12215-8) e Mastro Ø5½"}
+
+\begin{nota}[Compensação da Torção Cônica de 5,7 mm na Cama Rígida G10/FR4 10 mm]
+Como o fundo cônico apresenta variação de \textit{deadrise} de $14{,}61^\circ$ em $x=2.925$~mm para $12{,}58^\circ$ em $x=4.305$~mm (plano médio de $13{,}7^\circ$), um plano rígido de 320~mm de largura encontra um desnível geométrico total de $\Delta z = 320 \cdot (\tan 14{,}61^\circ - \tan 12{,}58^\circ) \approx \mathbf{5{,}7\text{ mm}}$ entre cantos diagonais. Para assegurar apoio 100\% sólido sob os $110\text{--}130$~N$\cdot$m de torque sem uso de elastômero sob pré-carga, a chapa G10/FR4 de 10~mm é assentada sobre um \textbf{leito estrutural moldado in-loco} de epóxi com 50\% de fibra de vidro moída e sílica coloidal (espessura variável de $\sim 1{,}5$~mm nos cantos altos até $\sim 7{,}2$~mm nos cantos baixos), prensado contra o próprio flange faceado (com película desmoldante) até atingir planicidade $\le 0{,}3$~mm/300~mm. O selante Sikaflex 291i trabalha exclusivamente no sulco perimetral $6\times 6$~mm fora da linha dos parafusos.
+\end{nota}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+\textbf{Norma / Elemento} & \textbf{Caso de Carga Crítico} & \textbf{Dimensionamento Adotado (Versão 3.0)} & \textbf{Tensão / Fator Seg.} \\
+\midrule
+\textbf{ISO 12215-9} Quilha (Knockdown) & Tombamento $90^\circ \times 2{,}5$: $M = 4.755$~N$\cdot$m por quilha & Chapa plana ASTM A36 \textbf{20~mm} soldada a $86{,}3^\circ\pm 0{,}5^\circ$ (\textit{splay} exato $10{,}0^\circ$) + bulbo 32$^\circ$ c/ \textbf{262~kg Pb/lado = 460~kg/lado} & $\sigma = 51{,}7$~MPa $\Rightarrow$ \textbf{$FS = 4{,}84\times$} \\
+\textbf{ISO 12215-9} Varagem (Beaching) & Pouso em seco \textbf{2g assimétrico 65/35}: $F_v = 37{,}9$~kN, $M_{\text{lat}} = 4.075$~N$\cdot$m & Chapa 20~mm + base intacta 40~mm + \textbf{cama rígida G10 10~mm moldada in-loco} + \textbf{grelha 3 travessas $80\times 100$~mm até Chine~1} & Chapa \textbf{$FS = 5{,}48\times$}; Travessas \textbf{$FS = 2{,}50\times$} \\
+\textbf{ISO 12215-9} Encalhe 1,8g & Impacto longitudinal $1{,}8g$: $F = 52{,}4$~kN, $M = 29{,}3$~kN$\cdot$m (sem haste) & \textbf{Flange 18$\rightarrow$faceado 16,0$\pm$0,2~mm} sobre \textbf{cama G10 10~mm} (sulco Sikaflex $6\times 6$~mm externo) + \textbf{10$\times$ M16 A4-80} (Ø17,0) em buchas G10 Ø32 & M16 \textbf{$FS = 6{,}99\times$} (c/ fator 0,80); G10 \textbf{$FS = 4{,}40\times$} \\
+\textbf{ISO 12215-9} Solda / Galv. & Cordão bilateral \textit{full-pen} chanfro duplo $45^\circ\pm 5^\circ$ & Solda E7018 + \textbf{ensaio LP/UT 100\% obrigatório} + faceamento pós-solda + Sa 2½ + zinco-rico + G10 + 2$\times$ Zn 0,5~kg & $\tau = 11{,}6$~MPa $\Rightarrow$ \textbf{$FS = 15{,}46\times$} \\
+\textbf{ISO 12215-8} Lemes Externos & Velocidade projeto \textbf{10~kt}: $F=4.351$~N, $M=1.608$~N$\cdot$m, $T=244$~N$\cdot$m & Barra maciça \textbf{AISI 316L Trefilado Ø50,00~h7/h8 ($f_y \ge 350$~MPa)}, mancais POM ($0{,}40\text{--}0{,}60$~mm) + \textit{tie-bar} M12; $R_{\inf}=649$~kgf & $\sigma_{vm}=132{,}2$~MPa $\Rightarrow$ \textbf{$FS = 2{,}65\times$} (Duplex $2{,}48\times$) \\
+\textbf{Mastro Ø5½"} + Cadastes Q5/Q3 & Compressão $20{,}9$~kN base / $M_{\text{topo}}=3{,}0$~kN$\cdot$m (vão livre aros $5{,}81$~m) & Tubo único alumínio \textbf{Ø5½"$\times$3/16"} (\textbf{6061-T6/6005A-T6}, 45,2~kg) + colares 316L + \textit{compression tubes} + cabo raio 50~mm$^2$ + cadastes Q5/Q3 & $FS_{\text{Euler}}=\mathbf{4{,}44\times}$; topo $\mathbf{4{,}46\times}$/$\mathbf{4{,}00\times}$; Q5 $\mathbf{7{,}3\times}$; pilar $\mathbf{11{,}0\times}$ \\
+\textbf{ISO 12216 / 11812 / 15083} & Janelas, drenagem cockpit, porão, elétrica e GLP & Policarbonato \textbf{10~mm} (req. 8,0~mm); tábua tempestade 18~mm; 4$\times$ imbornais Ø50; bomba manual+elétrica; LiFePO4 200Ah + Classe T; GLP + solenoide & \textbf{100\% APROVADO CE CAT. B} \\
+\bottomrule
+\end{tabularx}
+\caption{Memorial estrutural consolidado (\texttt{escantilhoes\_iso12215.json}).}
+\end{table}
+
+% ==================== 8. PRANCHAS CONSTRUTIVAS E CNC ====================
+\section{Pranchas Executivas Completas (\texttt{M26-*}) e Pacote CNC}
+
+Todo o Minuano 26 encontra-se detalhado em \textbf{13 pranchas técnicas executivas cotadas em milímetros (PNG + PDF)} e nos arquivos vetoriais CNC 1:1 \textbf{\texttt{M26-LOFT.dxf}} (26 camadas padronizadas: \texttt{CUT\_OUTER}, \texttt{CUT\_INNER}, \texttt{DOG\_BONE} $R=4{,}5$~mm, \texttt{SCARF\_1\_8}, \texttt{DRILL\_*}, \texttt{COUNTERSINK\_90\_D30}, \texttt{GROOVE\_SIKA\_6x6}, \texttt{ENGRAVE\_CL/DWL/LABEL}, aço/G10/inox; 631 entidades, \textbf{0 polilinhas abertas}) e \textbf{\texttt{M26-NESTING-2200x1600.dxf}} (chapas reais $2200\times 1600$~mm, 276 entidades, \textbf{0 polilinhas abertas} — \textbf{51 chapas totais}, ~46--47 com otimização CAM côncava).
+
+\subsection{Tabela dos 16 Frames Estruturais (8 Completos Q1--Q8 + 8 Auxiliares F0--F7)}
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{@{}crrclrrrr@{}}
+\toprule
+\textbf{ID} & \textbf{$X$ (mm)} & \textbf{$\Delta X$ (mm)} & \textbf{Comp.} & \textbf{Função Estrutural} & \textbf{$z_k$ (mm)} & \textbf{$y_1 / z_1$} & \textbf{$y_2 / z_2$} & \textbf{$y_s / z_s$} \\
+\midrule
+\textbf{F0} & 550 & 550 & 12~mm & Semi-Caverna Proa (quebra vão $1100\rightarrow 550$~mm) & 279 & 99 / 320 & 167 / 961 & 226 / 1605 \\
+\textbf{Q1} & 1100 & 550 & 12~mm & Antepara Colisão Estanque & 192 & 290 / 288 & 357 / 910 & 416 / 1556 \\
+\textbf{F1} & 1580 & 480 & 12~mm & Caverna Baixa Proa (sob beliche) & 129 & 457 / 271 & 523 / 871 & 581 / 1518 \\
+\textbf{Q2} & 2050 & 470 & 12~mm & Caverna-Anel Beliche Proa & 80 & 609 / 261 & 678 / 838 & 737 / 1485 \\
+\textbf{F2} & 2430 & 380 & 12~mm & Caverna Baixa Beliche & 49 & 720 / 256 & 795 / 816 & 855 / 1461 \\
+\textbf{Q3} & 2810 & 380 & \textbf{18~mm} & Anel Estrutural Mastro Alumínio Ø5½" + Pilar + Cad. Q3 & 25 & 817 / 253 & 902 / 797 & 964 / 1440 \\
+\textbf{F3} & 3180 & 370 & 12~mm & Caverna Baixa Entrada Cabine & 9 & 894 / 250 & 995 / 782 & 1060 / 1422 \\
+\textbf{Q4} & 3550 & 370 & \textbf{18~mm} & Antepara-Anel Quilhas Vante / Cozinha & 1 & 954 / 248 & 1075 / 771 & 1144 / 1407 \\
+\textbf{F4} & 3980 & 430 & 12~mm & Caverna-Caixa Central das Quilhas & $-$1 & 1001 / 245 & 1151 / 762 & 1227 / 1393 \\
+\textbf{Q5} & 4400 & 420 & \textbf{18~mm} & Antepara-Anel Quilhas Ré / Banheiro + Cad. Q5 & 7 & 1023 / 244 & 1206 / 757 & 1291 / 1382 \\
+\textbf{F5} & 4880 & 480 & 12~mm & Caverna Baixa Banheiro / Dinette & 26 & 1020 / 244 & 1247 / 757 & 1343 / 1374 \\
+\textbf{Q6} & 5350 & 470 & 12~mm & Antepara Ré Pilothouse / Entrada & 56 & 992 / 249 & 1265 / 763 & 1373 / 1370 \\
+\textbf{F6} & 6050 & 700 & 12~mm & Caverna-Anel Cockpit (sobe até borda: vão 700~mm) & 121 & 911 / 267 & 1256 / 781 & 1382 / 1373 \\
+\textbf{Q7} & 6750 & 700 & 12~mm & Antepara Estanque Cockpit / Popa & 210 & 806 / 307 & 1210 / 812 & 1352 / 1385 \\
+\textbf{F7} & 7280 & 530 & 12~mm & Semi-Caverna Popa (quebra vão $1050\rightarrow 525$~mm) & 294 & 728 / 357 & 1156 / 843 & 1308 / 1400 \\
+\textbf{Q8} & 7800 & 520 & \textbf{36~mm} & Espelho de Popa Reforçado (2$\times$18~mm: Lemes + Motor) & 387 & 670 / 422 & 1091 / 880 & 1251 / 1420 \\
+\bottomrule
+\end{tabular}
+\caption{Geometria interna (já descontados 10~mm do casco) e função estrutural dos 16 frames. Lista real CNC (\texttt{M26-NESTING-2200x1600.dxf}): 22$\times$ 10~mm, 12$\times$ 12~mm, 12$\times$ 18~mm e 5$\times$ 6--9~mm = \textbf{51 chapas totais} (~46--47 com CAM côncavo).}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-frames1.png}
+\caption{Prancha \texttt{M26-frames1}: Frames F0, Q1, F1, Q2, F2, Q3 (anel do mastro 18~mm), F3 e Q4 (antepara quilhas vante 18~mm) cotados em mm com entalhes das longarinas longitudinais.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-frames2.png}
+\caption{Prancha \texttt{M26-frames2}: Frames F4 (caverna-caixa quilhas), Q5 (antepara ré quilhas 18~mm), F5, Q6, F6 (anel cockpit até borda), Q7, F7 (semi-caverna popa) e Q8 (espelho de popa 36~mm) cotados em mm.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-structure.png}
+\caption{Prancha \texttt{M26-structure}: Corte longitudinal, planta estrutural do fundo (16 frames + longarinas contínuas $28\times 52$~mm desviadas da base da quilha + $30\times 60$ costado) e convés/vaus $30\times 55$~mm.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-appendages.png}
+\caption{Prancha \texttt{M26-appendages}: Detalhamento construtivo das quilhas duplas sem haste passante — chapa plana A36 20~mm soldada a $86{,}3^\circ\pm 0{,}5^\circ$ + bulbo 32$^\circ$ com 262~kg de chumbo/lado (460~kg/lado) + flange faceado $16{,}0\pm 0{,}2$~mm sobre cama rígida G10/FR4 10~mm + travessas $80\times 100$~mm e plano de corte CNC aço/inox.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-cadastes_e_fixacao_quilha.png}
+\caption{Prancha \texttt{M26-cadastes\_e\_fixacao\_quilha}: Desenhos executivos em mm dos cadastes externos zero-furo Q5 e Q3, planta livre do \textit{pilothouse}, grelha interna reforçada da quilha e detalhe da moldura externa $h=26$~mm + cama rígida G10 10~mm + sulco Sikaflex $6\times 6$~mm + M16 A4-80.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-leme_usinagem_solda_50mm.png}
+\caption{Prancha \texttt{M26-leme\_usinagem\_solda\_50mm}: Desenho executivo de tornearia e solda TIG do leme — eixo AISI 316L Ø50,00~h7/h8, aletas \textit{full-pen} + LP, buchas POM com folga marinha $0{,}40\text{--}0{,}60$~mm e coaxialidade $\le 0{,}05$~mm.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-mastro_aluminio_ferragens.png}
+\caption{Prancha \texttt{M26-mastro\_aluminio\_ferragens}: Desenho executivo das ferragens do mastro de alumínio Ø5½"$\times$3/16" (6061-T6/6005A-T6) — sapata 316L 8~mm + pino UHMW, colares bipartidos 316L + \textit{compression tubes} internos, caixa de roldanas topo e aterramento contra raios 50~mm$^2$.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-popa_motor_plataforma.png}
+\caption{Prancha \texttt{M26-popa\_motor\_plataforma}: Detalhamento executivo do espelho de popa 36~mm — coordenadas dos mancais Ø50~mm, trilho telescópio do motor 15~HP 25" XL e plataforma dobrável de 2 níveis.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-LO_Color.png}
+\caption{Prancha \texttt{M26-LO\_Color}: Arranjo geral interno colorido cotado (pé-direito 1,95~m, banheiro e cozinha a bombordo, dinette 2,10~m e posto de navegação a estibordo, tanque/LiFePO4 equilibrando o trim transversal).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-panels_hull.png}
+\caption{Prancha \texttt{M26-panels\_hull}: Desenvolvimento plano 1:1 (empenamento 0,000~mm) dos 3 painéis do casco 10~mm cotados a cada 500~mm (Fundo $7605\times 1064$~mm, Costado Inf. $7992\times 684$~mm, Costado Sup. $7996\times 750$~mm).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-panels_deck_pilothouse.png}
+\caption{Prancha \texttt{M26-panels\_deck\_pilothouse}: Painéis planificados de convés, \textit{pilothouse}, recortes das janelas de policarbonato 10~mm (ISO 12216), cockpit autoadrenante e bases das quilhas.}
+\end{figure}
+
+% ==================== 9. TRANSPARÊNCIA E HOMOLOGAÇÃO ====================
+\section{Transparência Metodológica, Auditoria e Homologação (NORMAM-211 / ART)}
+
+\begin{aviso}[Nota Obrigatória de Engenharia, Gates de Obra e Responsabilidade Técnica]
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Reprodutibilidade numérica:} todos os modelos de hidrostática 3D (trim livre), curvas $GZ(0^\circ\text{--}180^\circ)$, fatores reais ISO 12217-2, memorial estrutural ISO 12215-5/8/9/12216, polares viscosas XFOIL 6.99, VPP acoplado e CFD 3D RANS $k$-$\omega$ SST em OpenFOAM v1912 (5,5 e 6,5~kt) são 100\% auditáveis nos arquivos contidos em \texttt{05\_simulacoes\_e\_resultados/}.
+  \item \textbf{Gates obrigatórios de execução na oficina (auditoria independente):} (1) moldar in-loco o leito de epóxi estrutural ($1{,}5\rightarrow 7{,}2$~mm) sob a cama G10 para absorver os 5,7~mm de torção cônica; (2) arquivar certificados de lote do tubo de alumínio \texttt{6061-T6/6005A-T6}, parafusos \texttt{M16 DIN 7991 A4-80}, espessura real do compensado naval ($\ge 9{,}6$~mm) e laudos \textbf{LP/UT} de todas as soldas estruturais; (3) pesar o casco/bulbos na obra e executar a prova de inclinação para recalcular $GM_T$, $\phi_D$ e STIX com as massas reais medidas.
+  \item \textbf{Regularização e ART:} por tratar-se de embarcação destinada à navegação costeira/mar aberto (\textbf{Categoria CE B}), deve-se submeter este relatório, os modelos CAD (\texttt{minuano-26.FCStd}/\texttt{.step}) e o pacote CNC (\texttt{M26-LOFT.dxf}) à revisão formal e emissão de \textbf{ART por Engenheiro Naval habilitado no CREA}, atendendo integralmente à \textbf{NORMAM-211/DPC (Marinha do Brasil)} junto à Capitania dos Portos antes do início da construção.
+\end{itemize}
+\end{aviso}
+
+\end{document}

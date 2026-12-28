@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minuano 26 — Veleiro Pilothouse Open-Source (v3.0)</title>
+  <meta name="description" content="Minuano 26 (v3.0): 7.80 m open-source CNC marine-plywood pilothouse sailboat with slotless twin bilge keels, CE Category B stability, OpenFOAM 3D CFD, and full bilingual documentation (PT/EN)." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- STICKY NAVIGATION -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span>MINUANO 26</span>
+        <span class="brand-badge">v3.0 OPEN SOURCE</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#conception" data-i18n="nav_conception">Concepção</a>
+        <a href="#gallery" data-i18n="nav_gallery">Fotos &amp; Pranchas</a>
+        <a href="#engineering" data-i18n="nav_engineering">Engenharia</a>
+        <a href="#specs" data-i18n="nav_specs">Dados &amp; Orçamento</a>
+        <a href="#downloads" data-i18n="nav_downloads">Downloads</a>
+        <a href="#license" data-i18n="nav_license">Licença</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language selector">
+        <button class="lang-btn active" id="btn-pt" data-lang="pt" type="button">🇧🇷 PT</button>
+        <button class="lang-btn" id="btn-en" data-lang="en" type="button">🇺🇸 EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <img class="hero-bg" src="images/hero_sailing.jpg" alt="Minuano 26 sailing offshore" />
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="eyebrow" data-i18n="hero_eyebrow">PROJETO NAVAL OPEN-SOURCE · CE CATEGORIA B · CC BY 4.0 + MIT</div>
+      <h1 data-i18n="hero_title">Minuano 26 — Veleiro Pilothouse em Compensado Naval CNC</h1>
+      <p class="hero-lead" data-i18n="hero_lead">
+        Monocasco costeiro/oceânico de 7,80 m com casco 100% desenvolvível (K ≡ 0), 1,95 m de pé-direito real, quilhas duplas anti-enrosco para varar em pé na areia, mastro único de alumínio Ø5½" sem emendas e pacote completo de planos CNC, CAD 3D, simulações CFD e manual passo a passo em Português e Inglês.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#downloads" data-i18n="hero_cta_dl">Baixar Planos &amp; Manuais (v3.0)</a>
+        <a class="btn btn-outline" href="#gallery" data-i18n="hero_cta_gal">Ver Galeria de Fotos &amp; Pranchas</a>
+        <a class="btn btn-outline" data-repo-tree="" href="../" data-i18n="hero_cta_repo">Abrir Repositório no GitHub</a>
+      </div>
+      <div class="stat-strip">
+        <div class="stat-card">
+          <div class="stat-val">7,80 × 2,80 m</div>
+          <div class="stat-lbl" data-i18n="stat_loa">LOA × Boca (T = 1,02 m)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">1,95 m</div>
+          <div class="stat-lbl" data-i18n="stat_headroom">Pé-direito real no Pilothouse</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">STIX 23,8–34,8</div>
+          <div class="stat-lbl" data-i18n="stat_stix">ISO 12217-2 Cat. B (AVS 121,7°)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">51 chapas CNC</div>
+          <div class="stat-lbl" data-i18n="stat_cnc">0 polilinhas abertas (DXF 1:1)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPTION / PREFACE -->
+  <section class="section section-alt" id="conception">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag" data-i18n="conc_tag">CONCEPÇÃO DO PROJETO</div>
+        <h2 data-i18n="conc_title">Por que o Minuano 26 foi criado?</h2>
+        <p data-i18n="conc_sub">
+          Projetado para enfrentar as frentes frias, ondas curtas de 2–4 m, rajadas de 40 nós, praias de maré e redes de pesca do Atlântico Sul, oferecendo abrigo seco 360° e construção artesanal acessível para um velejador de 1,85 m / 100–110 kg.
+        </p>
+      </div>
+
+      <div class="conception-grid">
+        <div class="story-box">
+          <h3 data-i18n="conc_studied_title">Embarcações analisadas na concepção e suas limitações</h3>
+          <ul class="study-list">
+            <li data-i18n="study_1"><strong>Wharram Tiki 26 &amp; 30 (Catamarãs):</strong> ótima leveza e construção simples com longarinas contínuas, mas boca larga demais para marinas/poitas, convés exposto sem cabine panorâmica, falta de pé-direito integral e alto trabalho em mastros ocos de madeira.</li>
+            <li data-i18n="study_2"><strong>Pop 25 (Quilhas Duplas):</strong> comprovou a praticidade das quilhas duplas de aço e lemes externos, porém sem pilothouse fechado para travessias frias, pé-direito menor, risco de infiltração em rasgos passantes no fundo e trabalho pesado se exigir fibra interna cheia.</li>
+            <li data-i18n="study_3"><strong>Haber 660 (Pilothouse Industrial):</strong> excelente visão 360° e arranjo interno com banheiro e cozinha, mas custo de estaleiro/importação inviável para DIY, linha d'água curta (22 pés) e caixa de bolina sujeita a areia e redes.</li>
+            <li data-i18n="study_4"><strong>Lagoa 25 (Cruzeiro Carangueja):</strong> ótima habitabilidade e vela carangueja de centro vélico baixo, mas exigia modernização estrutural para corte CNC em superfícies 100% desenvolvíveis, varagem anti-enrosco e sistemas CE Cat. B.</li>
+            <li data-i18n="study_5"><strong>Kavalier 800 (CNC Multi-Chine):</strong> documentação CNC exemplar em compensado, porém quilha única profunda (incompatível com varagem na areia) e ausência de cabine de pilotagem panorâmica.</li>
+          </ul>
+        </div>
+
+        <div class="proposal-card">
+          <h3 data-i18n="conc_prop_title">A Proposta Integrada do Minuano 26 (v3.0)</h3>
+          <ul>
+            <li data-i18n="prop_1"><strong>Carena 3-Cones 100% Desenvolvível (K ≡ 0):</strong> 0,000 mm de empenamento em compensado naval 10 mm sobre 16 frames (vão máx. 950 mm) e longarinas contínuas desviadas das quilhas.</li>
+            <li data-i18n="prop_2"><strong>Laminação Prática de Oficina:</strong> externo 100% biaxial ±45° EBX300 (sem manta CSM), interior sem tecido cheio (filetes R=20 + fitas EBX300 + 3× epóxi) e convés/cabine em 1× RE190P.</li>
+            <li data-i18n="prop_3"><strong>Quilhas Duplas Sem Rasgo no Fundo:</strong> fundo 100% fechado, chapas A36 20 mm + bulbos 32° com 262 kg de chumbo/lado (920 kg), apoiadas em cama rígida G10 10 mm moldada in-loco + sulco perimetral Sikaflex 6×6 mm.</li>
+            <li data-i18n="prop_4"><strong>Popa Fechada Zero-Furo &amp; Mastro Alumínio Ø5½":</strong> lemes duplos externos Ø50 mm h7/h8, motor 15 HP 25" XL em trilho vertical, plataforma dobrável e tubo único sem costura 6061-T6/6005A-T6 com 5 cabos livres para aros.</li>
+            <li data-i18n="prop_5"><strong>Conformidade Real CE Cat. B:</strong> validado por hidrostática trim livre, ISO 12217-2, ISO 12215-5/8/9, XFOIL 6.99, VPP e CFD 3D OpenFOAM RANS.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO & TECHNICAL GALLERY -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag" data-i18n="gal_tag">GALERIA VISUAL 1:1 &amp; PRANCHAS</div>
+        <h2 data-i18n="gal_title">Fotos em Escala Real, Pranchas Executivas e Simulações CFD</h2>
+        <p data-i18n="gal_sub">Clique em qualquer imagem para abrir em tela cheia. Use os filtros para alternar entre renders 1:1, pranchas de oficina e resultados numéricos.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist">
+        <button class="filter-btn active" data-filter="all" type="button" data-i18n="flt_all">Tudo (14)</button>
+        <button class="filter-btn" data-filter="exterior" type="button" data-i18n="flt_ext">Exterior &amp; Varagem</button>
+        <button class="filter-btn" data-filter="interior" type="button" data-i18n="flt_int">Interior 1:1</button>
+        <button class="filter-btn" data-filter="drawings" type="button" data-i18n="flt_drw">Pranchas &amp; CNC</button>
+        <button class="filter-btn" data-filter="cfd" type="button" data-i18n="flt_cfd">Estabilidade &amp; CFD</button>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <figure class="gallery-item" data-cat="exterior" data-index="0">
+          <img class="gallery-thumb" src="images/hero_sailing.jpg" alt="Minuano 26 sailing" loading="lazy" />
+          <figcaption class="gallery-cap"><strong data-i18n="g0_t">Navegando em Cruzeiro</strong><span data-i18n="g0_d">Vela carangueja 34,44 m², pilothouse panorâmico e proa seca.</span></figcaption>
+        </figure>
+        <figure class="gallery-item" data-cat="exterior" data-index="1">
+          <img class="gallery-thumb" src="images/beached_stern.jpg" alt="Beached stern view" loading="lazy" />
+          <figcaption class="gallery-cap"><strong data-i18n="g1_t">Varagem em Pé na Areia (Popa 1:1)</strong><span data-i18n="g1_d">Quilhas duplas 920 kg, lemes externos Ø50 mm, motor 25" XL e escala 1,85 m.</span></figcaption>
+        </figure>
+        <figure class="gallery-item" data-cat="exterior" data-index="2">
+          <img class="gallery-thumb" src="images/beached_bow.jpg" alt="Beached bow view" loading="lazy" />
+          <figcaption class="gallery-cap"><strong data-i18n="g2_t">Vista 3/4 Proa em Seco</strong><span data-i18n="g2_d">Casco double-chine 3-cones (K ≡ 0), gurupés fixo e ataque 32° anti-enrosco.</span></figcaption>
+        </figure>
+        <figure class="gallery-item" data-cat="interior" data-index="3">
+          <img class="gallery-thumb" src="images/interior_1to1.jpg" alt="Interior 1:1 scale" loading="lazy" />
+          <figcaption class="gallery-cap"><strong data-i18n="g3_t">Interior Real 1:1 (Pé-Direito 1,95 m)</strong><span data-i18n="g3_d">Tripulante de 1,85 m em pé, banheiro + cozinha BB e salão aberto EB.</span></figcaption>
+        </figure>
+        <figure class="gallery-item" data-cat="exterior" data-index="4">
+          <img class="gallery-thumb" src="images/cad_profile.jpg" alt="3D CAD Profile" loading="lazy" />
+          <figcaption class="gallery-cap"><strong data-i18n="g4_t">Modelo CAD 3D Paramétrico</strong><span data-i18n="g4_d">Perfil completo na linha d'água (FreeCAD + STEP universal).</span></figcaption>
+        </figure>
+        <figure class="gallery-item" data-cat="drawings" data-index="5">
+          <img class="gallery-thumb" src="images/plate_lines.jpg" alt="Lines Plan M26-HL" loading="lazy" />
+          <figcaption class="gallery-cap"><strong data-i18n="g5_t">Prancha M26-HL — Plano de Linhas</strong><span data-i18n="g5_d">Perfil, Half-Breadth e Body Plan da carena desenvolvível em mm.</span></figcaption>
+        </figure>
+        <figure class="gallery-item" data-cat="drawings" data-index="6">
+          <img class="gallery-thumb" src="images/plate_sailplan.jpg" alt="Sailplan M26-sailplan" loading="lazy" />
+          <figcaption class="gallery-cap"><strong data-i18n="g6_t">Prancha M26-sailplan — Plano Vélico</strong><span data-i18n="g6_d">Mastro tubo único alumínio Ø5½", 5 cabos sem cruzetas e Lead 9,91%.</span></figcaption>
+        </figure>
+        <figure class="gallery-item" data-cat="interior" data-index="7">
+          <img class="gallery-thumb" src="images/plate_interior.jpg" alt="Interior Layout M26-LO_Color" loading="lazy" />
+          <figcaption class="gallery-cap"><strong data-i18n="g7_t">Prancha M26-LO_Color — Arranjo Geral</strong><span data-i18n="g7_d">Planta e corte cotados com distribuição de tanques e LiFePO4 a estibordo.</span></figcaption>
+        </figure>
+        <figure class="gallery-item" data-cat="drawings" data-index="8">
+          <img class="gallery-thumb" src="images/plate_structure.jpg" alt="Structure M26-structure" loading="lazy" />
+          <figcaption class="gallery-cap"><strong data-i18n="g8_t">Prancha M26-structure — 16 Frames</strong><span data-i18n="g8_d">Vão máx. 950 mm e longarinas de fundo desviadas da zona das quilhas.</span></figcaption>
+        </figure>
+        <figure class="gallery-item" data-cat="drawings" data-index="9">
+          <img class="gallery-thumb" src="images/plate_appendages.jpg" alt="Appendages M26-appendages" loading="lazy" />
+          <figcaption class="gallery-cap"><strong data-i18n="g9_t">Prancha M26-appendages — Quilhas &amp; Lemes</strong><span data-i18n="g9_d">Solda 86,3°, flange faceado 16 mm, cama rígida G10 e 262 kg de chumbo/lado.</span></figcaption>
+        </figure>
+        <figure class="gallery-item" data-cat="drawings" data-index="10">
+          <img class="gallery-thumb" src="images/plate_mast.jpg" alt="Aluminum Mast Hardware" loading="lazy" />
+          <figcaption class="gallery-cap"><strong data-i18n="g10_t">Prancha M26-mastro_aluminio_ferragens</strong><span data-i18n="g10_d">Sapata 316L, pino UHMW, colares + compression tubes e cabo de raio 50 mm².</span></figcaption>
+        </figure>
+        <figure class="gallery-item" data-cat="cfd" data-index="11">
+          <img class="gallery-thumb" src="images/sim_cfd.jpg" alt="OpenFOAM 3D CFD" loading="lazy" />
+          <figcaption class="gallery-cap"><strong data-i18n="g11_t">OpenFOAM RANS 3D (5,5 &amp; 6,5 kt)</strong><span data-i18n="g11_d">Pressão Cp e velocidade |U|/V0 sobre casco, quilhas e lemes (103k células).</span></figcaption>
+        </figure>
+        <figure class="gallery-item" data-cat="cfd" data-index="12">
+          <img class="gallery-thumb" src="images/sim_gz.jpg" alt="GZ Stability Curves" loading="lazy" />
+          <figcaption class="gallery-cap"><strong data-i18n="g12_t">Curvas de Estabilidade GZ (0°–180°)</strong><span data-i18n="g12_d">Trim livre: GM_T = 0,921 m, AVS = 121,7° (casco) / 180° (pilothouse).</span></figcaption>
+        </figure>
+        <figure class="gallery-item" data-cat="cfd" data-index="13">
+          <img class="gallery-thumb" src="images/sim_vpp.jpg" alt="VPP Polar Diagram" loading="lazy" />
+          <figcaption class="gallery-cap"><strong data-i18n="g13_t">Diagrama Polar VPP (Acoplado ao CFD)</strong><span data-i18n="g13_d">Previsão de velocidade de 6 a 28 nós com 3 estágios de rizo (até 7,50 kt).</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGINEERING HIGHLIGHTS -->
+  <section class="section section-alt" id="engineering">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag" data-i18n="eng_tag">ENGENHARIA NAVAL &amp; CONSTRUTIBILIDADE</div>
+        <h2 data-i18n="eng_title">6 Pilares Técnicos Auditados para Construção Real</h2>
+        <p data-i18n="eng_sub">Cada detalhe de marcenaria, laminação, caldeiraria, tornearia e mastreação foi revisado para eliminar dúvidas na oficina e atender à Categoria CE B.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-icon">01</div>
+          <h3 data-i18n="c1_t">Casco 3-Cones 100% Desenvolvível (K ≡ 0)</h3>
+          <p data-i18n="c1_d">Empenamento geométrico de 0,000 mm e raios mínimos entre 2,68 m e 8,08 m. Compensado naval 10 mm dobra a frio sobre 16 frames (vão máx. 950 mm nos costados / 550 mm no fundo) sem calor ou cortes de alívio.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">02</div>
+          <h3 data-i18n="c2_t">Quilhas Duplas Sem Rasgo + Cama G10 Moldada</h3>
+          <p data-i18n="c2_d">Fundo 100% estanque sem fenda passante. Chapas A36 20 mm soldadas a 86,3° em flanges faceados de 16 mm, apoiadas em cama rígida G10 10 mm moldada in-loco (1,5→7,2 mm em Receita 4 compensando 5,7 mm de torção cônica) + 10× M16 A4-80 (FS = 6,99×).</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">03</div>
+          <h3 data-i18n="c3_t">Laminação Prática Sem Manta CSM</h3>
+          <p data-i18n="c3_d">Casco externo 100% em biaxial ±45° EBX300 (3× fundo, 5× quilhas, 2× costados + peel-ply). Interior sem pano cheio — apenas filetes R=20 + fitas EBX300 + 3× epóxi (reforço local apenas Q1–Q3 e Q4–Q5). Convés e cabine em 1× RE190P.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">04</div>
+          <h3 data-i18n="c4_t">Mastro Tubo Único de Alumínio Ø5½"</h3>
+          <p data-i18n="c4_d">Peça única sem emendas de 8,30 m (139,7×4,76 mm, 45,2 kg) em liga certificada 6061-T6 ou 6005A-T6 (FS Euler = 4,44×). Colares bipartidos 316L sobre compression tubes internos (zero furos na parede), 5 cabos sem cruzetas e aterramento contra raios 50 mm².</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">05</div>
+          <h3 data-i18n="c5_t">Popa Fechada 36 mm &amp; Lemes Ø50 h7/h8</h3>
+          <p data-i18n="c5_d">Zero furos abaixo da linha d'água. Lemes externos NACA 0015 em eixos maciços 316L Ø50,00 h7/h8 (FS = 2,65× a 10 kt), mancais POM com folga marinha 0,40–0,60 mm, tie-bar M12, trilho vertical p/ motor 15 HP 25" XL e plataforma dobrável 2 níveis.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">06</div>
+          <h3 data-i18n="c6_t">Pacote CNC Pronto (0 Polilinhas Abertas)</h3>
+          <p data-i18n="c6_d">M26-LOFT.dxf (26 camadas padronizadas, booleanos + dogbones R=4,5 mm, 631 entidades) e M26-NESTING-2200x1600.dxf com 51 chapas reais já fatiadas com scarf 1:8, além de 13 pranchas executivas de marcenaria, caldeiraria e tornearia.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNICAL SPECS & BUDGET -->
+  <section class="section" id="specs">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag" data-i18n="spec_tag">FICHA TÉCNICA, DESEMPENHO &amp; ORÇAMENTO</div>
+        <h2 data-i18n="spec_title">Números Reais Auditados (Versão 3.0)</h2>
+        <p data-i18n="spec_sub">Todos os valores abaixo são reproduzíveis diretamente pelos motores em Python, XFOIL e OpenFOAM incluídos no repositório.</p>
+      </div>
+
+      <div class="specs-grid">
+        <div class="table-card">
+          <h3 data-i18n="tb1_h">Dimensões, Pesos e Velas</h3>
+          <table class="spec-table">
+            <tr><td data-i18n="t_loa">LOA (casco / com gurupés)</td><td>7,80 m / 8,55 m</td></tr>
+            <tr><td data-i18n="t_lwl">LWL / Boca Máxima / BWL</td><td>7,54 m / 2,80 m / 2,22 m</td></tr>
+            <tr><td data-i18n="t_draft">Calado (casco / total)</td><td>0,421 m / 1,02 m</td></tr>
+            <tr><td data-i18n="t_disp">Deslocamento (Leve / Cruzeiro / Máx.)</td><td>2.539 / 2.969 / 3.349 kg</td></tr>
+            <tr><td data-i18n="t_ballast">Lastro (2× 460 kg c/ 262 kg Pb/bulbo)</td><td>920 kg (31,0%)</td></tr>
+            <tr><td data-i18n="t_sail">Área Vélica Contravento (Mestra + Buja)</td><td>34,44 m² (Lead 9,91%)</td></tr>
+            <tr><td data-i18n="t_head">Pé-Direito Real (Pilothouse / Banheiro)</td><td>1,95 m</td></tr>
+          </table>
+        </div>
+
+        <div class="table-card">
+          <h3 data-i18n="tb2_h">Estabilidade ISO 12217-2 &amp; OpenFOAM CFD 3D</h3>
+          <table class="spec-table">
+            <tr><td data-i18n="t_gmt">Altura Metacêntrica Efetiva (GM_T)</td><td>0,921 m</td></tr>
+            <tr><td data-i18n="t_avs">AVS (Casco puro / c/ Pilothouse)</td><td>121,7° / 180,0°</td></tr>
+            <tr><td data-i18n="t_stix">STIX Real Cat. B (mín. 23,0)</td><td><span class="pill-ok">23,8 / 28,8 / 34,8</span></td></tr>
+            <tr><td data-i18n="t_gust">Rajada 40 kt (2 rizos / 3 rizos)</td><td>44,4° / 33,9°</td></tr>
+            <tr><td data-i18n="t_cfd55">OpenFOAM 3D @ 5,5 kt (potência eixo)</td><td>362,1 N (4,30 HP)</td></tr>
+            <tr><td data-i18n="t_cfd65">OpenFOAM 3D @ 6,5 kt (potência eixo)</td><td>499,5 N (10,48 HP)</td></tr>
+            <tr><td data-i18n="t_vpp">VPP Velocidade Máxima (14 / 28 kt)</td><td>6,53 kt / 7,50 kt</td></tr>
+          </table>
+        </div>
+
+        <div class="table-card">
+          <h3 data-i18n="tb3_h">Orçamento DIY Estimado (Brasil 2026 · ~775 h)</h3>
+          <table class="spec-table">
+            <tr><td data-i18n="t_b1">1. Casco e Estrutura (51 chapas + EBX300/Epóxi)</td><td>R$ 35.990 – 51.890</td></tr>
+            <tr><td data-i18n="t_b2">2. Apêndices, G10, Lemes Ø50, Vidros &amp; Pintura</td><td>R$ 24.200 – 36.000</td></tr>
+            <tr><td data-i18n="t_b3">3. Mastro Alumínio Ø5½", 5 Cabos &amp; Velas</td><td>R$ 21.100 – 40.200</td></tr>
+            <tr><td data-i18n="t_b4">4. Motor 15 HP 25" XL, LiFePO4, GLP &amp; Interior</td><td>R$ 22.700 – 43.100</td></tr>
+            <tr><td data-i18n="t_tot1">Cenário 1 — Ultra-DIY</td><td>R$ 103.990</td></tr>
+            <tr><td data-i18n="t_tot2">Cenário 2 — Enxuto Novo (Referência)</td><td><span class="pill-ok">R$ 133.240</span></td></tr>
+            <tr><td data-i18n="t_tot3">Cenário 3 — Completo (c/ Gennaker)</td><td>R$ 171.190</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOADS HUB -->
+  <section class="section section-dark" id="downloads">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag" data-i18n="dl_tag">CENTRAL DE DOWNLOADS OPEN-SOURCE (VERSÃO 3.0)</div>
+        <h2 data-i18n="dl_title">Tudo o que Você Precisa para Estudar, Simular e Construir</h2>
+        <p data-i18n="dl_sub">Todos os documentos, desenhos executivos, arquivos CNC 1:1, modelos CAD 3D, orçamento e casos de simulação estão disponíveis gratuitamente neste repositório.</p>
+      </div>
+
+      <div class="dl-grid">
+        <div class="dl-card">
+          <h3 data-i18n="d1_t">01. Relatório de Engenharia Naval (PDF)</h3>
+          <p data-i18n="d1_d">27 páginas com Prefácio comparativo, hidrostática trim livre, ISO 12217-2 STIX, escantilhões ISO 12215-5/8/9, XFOIL, VPP, OpenFOAM CFD 3D e 13 pranchas.</p>
+          <div class="dl-links">
+            <a class="dl-link" data-repo-blob="01_relatorio_engenharia/Minuano26_v3.0_Relatorio_Engenharia_PT.pdf" href="../01_relatorio_engenharia/Minuano26_v3.0_Relatorio_Engenharia_PT.pdf">📄 PDF Português</a>
+            <a class="dl-link" data-repo-blob="01_relatorio_engenharia/Minuano26_v3.0_Engineering_Report_EN.pdf" href="../01_relatorio_engenharia/Minuano26_v3.0_Engineering_Report_EN.pdf">📄 PDF English</a>
+          </div>
+        </div>
+
+        <div class="dl-card">
+          <h3 data-i18n="d2_t">02. Manual do Construtor Passo a Passo (PDF)</h3>
+          <p data-i18n="d2_d">36–37 páginas da Fase 0 à Fase 14: receitas de epóxi, 16 frames, scarf 1:8, cama rígida G10 moldada in-loco, caldeiraria, mastro Ø5½" e prova de inclinação.</p>
+          <div class="dl-links">
+            <a class="dl-link" data-repo-blob="02_manual_construtor/Minuano26_v3.0_Manual_Construtor_PT.pdf" href="../02_manual_construtor/Minuano26_v3.0_Manual_Construtor_PT.pdf">📘 PDF Português</a>
+            <a class="dl-link" data-repo-blob="02_manual_construtor/Minuano26_v3.0_Builders_Manual_EN.pdf" href="../02_manual_construtor/Minuano26_v3.0_Builders_Manual_EN.pdf">📘 PDF English</a>
+          </div>
+        </div>
+
+        <div class="dl-card">
+          <h3 data-i18n="d3_t">03. Pranchas Executivas, CNC DXF &amp; CAD 3D</h3>
+          <p data-i18n="d3_d">13 pranchas PDF/PNG, M26-LOFT.dxf, M26-NESTING-2200x1600.dxf (51 chapas, 0 abertas), tabela de cotas CSV, FreeCAD (.FCStd), STEP e STLs 3D.</p>
+          <div class="dl-links">
+            <a class="dl-link" data-repo-tree="03_construcao_cnc_e_pranchas/pranchas_pdf" href="../03_construcao_cnc_e_pranchas/pranchas_pdf/">📐 13 Pranchas PDF</a>
+            <a class="dl-link" data-repo-tree="03_construcao_cnc_e_pranchas/cnc_dxf" href="../03_construcao_cnc_e_pranchas/cnc_dxf/">⚙️ DXF CNC 1:1</a>
+            <a class="dl-link" data-repo-tree="03_construcao_cnc_e_pranchas/cad_3d" href="../03_construcao_cnc_e_pranchas/cad_3d/">🧊 FreeCAD / STEP</a>
+          </div>
+        </div>
+
+        <div class="dl-card">
+          <h3 data-i18n="d4_t">04. Orçamento, BOM &amp; Fornecedores</h3>
+          <p data-i18n="d4_d">Lista de materiais unificada, planilha de orçamento em 3 cenários (CSV/JSON/MD), gráfico de fluxo de caixa e guia de cotação do mastro Ø5½".</p>
+          <div class="dl-links">
+            <a class="dl-link" data-repo-blob="04_orcamento_e_fornecedores/Orcamento_Minuano26_v3.0_PT.md" href="../04_orcamento_e_fornecedores/Orcamento_Minuano26_v3.0_PT.md">💰 Orçamento PT</a>
+            <a class="dl-link" data-repo-blob="04_orcamento_e_fornecedores/Budget_Minuano26_v3.0_EN.md" href="../04_orcamento_e_fornecedores/Budget_Minuano26_v3.0_EN.md">💰 Budget EN</a>
+            <a class="dl-link" data-repo-blob="04_orcamento_e_fornecedores/orcamento_construcao.csv" href="../04_orcamento_e_fornecedores/orcamento_construcao.csv">📊 CSV</a>
+          </div>
+        </div>
+
+        <div class="dl-card">
+          <h3 data-i18n="d5_t">05. Arquivos de Simulação (OpenFOAM, XFOIL, Sailcut)</h3>
+          <p data-i18n="d5_d">Casos nativos prontos para abrir e re-executar no OpenFOAM, ParaView, XFOIL, Sailcut CAD, FreeCAD e motores navais em Python.</p>
+          <div class="dl-links">
+            <a class="dl-link" data-repo-tree="05_simulacoes_e_resultados/arquivos_software_simulacao" href="../05_simulacoes_e_resultados/arquivos_software_simulacao/">🧪 Arquivos Software</a>
+            <a class="dl-link" data-repo-tree="05_simulacoes_e_resultados/resultados" href="../05_simulacoes_e_resultados/resultados/">📈 Resultados &amp; Logs</a>
+          </div>
+        </div>
+
+        <div class="dl-card">
+          <h3 data-i18n="d6_t">06. Auditoria Independente &amp; Licença Aberta</h3>
+          <p data-i18n="d6_d">Histórico completo da auditoria de engenharia naval e oficina (3,0 → 9,0/10 CNC) e termos de uso livre, modificação e compartilhamento.</p>
+          <div class="dl-links">
+            <a class="dl-link" data-repo-blob="05_simulacoes_e_resultados/resultados/AUDITORIA_OPENCODE_DEEPSEEK_ENGENHEIRO_NAVAL.md" href="../05_simulacoes_e_resultados/resultados/AUDITORIA_OPENCODE_DEEPSEEK_ENGENHEIRO_NAVAL.md">✅ Auditoria</a>
+            <a class="dl-link" data-repo-blob="LICENSE" href="../LICENSE">⚖️ LICENSE</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN LICENSE & SAFETY -->
+  <section class="section" id="license">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag" data-i18n="lic_tag">LICENÇA ABERTA &amp; COMUNIDADE</div>
+        <h2 data-i18n="lic_title">Livre para Usar, Construir, Modificar e Compartilhar</h2>
+      </div>
+
+      <div class="license-box">
+        <div class="license-badges">
+          <span class="badge-open green">Design, CAD, CNC &amp; Manuals: CC BY 4.0</span>
+          <span class="badge-open">Code, Simulations &amp; Web: MIT License</span>
+        </div>
+        <p data-i18n="lic_desc">
+          O projeto <strong>Minuano 26</strong> é publicado sob licença aberta dupla: os planos construtivos, modelos CAD 3D, arquivos CNC DXF, manuais, relatórios e imagens seguem a licença <strong>Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)</strong>, enquanto os scripts de engenharia (Python, OpenFOAM, XFOIL) e esta página seguem a <strong>Licença MIT</strong>. Você tem liberdade total para baixar, construir seu barco, adaptar o projeto, publicar melhorias e compartilhar — bastando dar o crédito ao projeto original e indicar eventuais modificações.
+        </p>
+        <div class="disclaimer" data-i18n="lic_warn">
+          <strong>Aviso de Engenharia e Segurança Naval:</strong> Os planos e cálculos são fornecidos "no estado em que se encontram" (AS IS), sem garantias implícitas. O construtor é responsável pela qualidade dos materiais, soldas (LP/UT), prova de inclinação e pela regularização legal da embarcação — incluindo revisão formal e emissão de ART por Engenheiro Naval (CREA / NORMAM-211 no Brasil ou conformidade CE RCD aplicável) antes de iniciar a obra e navegar em mar aberto.
+        </div>
+        <div>
+          <a class="btn btn-primary" data-repo-blob="LICENSE" href="../LICENSE" data-i18n="lic_btn">Ler Texto Completo da Licença (LICENSE)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Close">&times;</button>
+    <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Previous">&#8249;</button>
+    <div class="lightbox-box">
+      <img class="lightbox-img" id="lb-img" src="" alt="" />
+      <div class="lightbox-caption" id="lb-cap"></div>
+    </div>
+    <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Next">&#8250;</button>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <div data-i18n="footer_left">Minuano 26 Open-Source Sailboat Project (Version 3.0) — CC BY 4.0 &amp; MIT.</div>
+      <div>
+        <a data-repo-blob="README.md" href="../README.md">README (PT)</a> ·
+        <a data-repo-blob="README_EN.md" href="../README_EN.md">README (EN)</a> ·
+        <a data-repo-blob="LICENSE" href="../LICENSE">LICENSE</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
