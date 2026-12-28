@@ -12,6 +12,10 @@
 
 ---
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 74b9cfaa4a158584cd319f7f27f79a7522b17017
 ## Especificações Principais (Versão 3.0)
 
 | Parâmetro | Especificação |
