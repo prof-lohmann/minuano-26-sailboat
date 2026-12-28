@@ -12,8 +12,9 @@ __pycache__/
 *.py[cod]
 .venv/
 
-# OS / Editor
+# OS / Editor / Release Archives
 .DS_Store
 Thumbs.db
 *.FCBak
 *.swp
+*.zip

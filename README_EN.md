@@ -67,6 +67,6 @@ versao_3.0/
 
 ## Open License & Safety Notice
 
-- **Plans, 3D CAD, CNC DXF, Manuals, Reports & Media:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (free to use, build, modify, and share with attribution).
-- **Engineering Scripts (`*.py`, OpenFOAM, XFOIL) & Website (`docs/`):** [MIT License](LICENSE).
-- **Safety Disclaimer:** Provided "AS IS" without warranty. Obtain formal review from a licensed Naval Architect and complete actual weighing and inclining tests before offshore operation.
+- **Plans, 3D CAD, CNC DXF, Manuals, Reports & Media:** [CC BY 4.0](LICENSE) (auto-detected as `CC-BY-4.0` by GitHub — free to use, build, modify, and share with attribution).
+- **Engineering Scripts (`*.py`, OpenFOAM, XFOIL) & Website (`docs/`):** [MIT License](LICENSE-CODE).
+- **Safety Disclaimer:** see [NOTICE.md](NOTICE.md) — provided "AS IS" without warranty. Obtain formal review from a licensed Naval Architect and complete actual weighing and inclining tests before offshore operation.

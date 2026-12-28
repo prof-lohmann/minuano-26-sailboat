@@ -67,6 +67,6 @@ versao_3.0/
 
 ## Licença Aberta e Segurança Naval
 
-- **Planos, CAD, CNC, Manuais, Relatórios e Imagens:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (livre para usar, construir, modificar e compartilhar com atribuição).
-- **Scripts de Engenharia (`*.py`, OpenFOAM, XFOIL) e Site (`docs/`):** [MIT License](LICENSE).
-- **Segurança & Homologação:** fornecido "no estado em que se encontra" (*AS IS*); obtenha revisão formal e **ART de Engenheiro Naval (CREA / NORMAM-211/DPC)** e realize pesagem/prova de inclinação antes da navegação em mar aberto.
+- **Planos, CAD, CNC, Manuais, Relatórios e Imagens:** [CC BY 4.0](LICENSE) (detectado automaticamente como `CC-BY-4.0` pelo GitHub — livre para usar, construir, modificar e compartilhar com atribuição).
+- **Scripts de Engenharia (`*.py`, OpenFOAM, XFOIL) e Site (`docs/`):** [MIT License](LICENSE-CODE).
+- **Segurança & Homologação:** ver [NOTICE.md](NOTICE.md) — fornecido "no estado em que se encontra" (*AS IS*); obtenha revisão formal e **ART de Engenheiro Naval (CREA / NORMAM-211/DPC)** e realize pesagem/prova de inclinação antes da navegação em mar aberto.
