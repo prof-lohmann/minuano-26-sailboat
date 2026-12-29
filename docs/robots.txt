@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://prof-lohmann.github.io/minuano-26-sailboat/sitemap.xml
