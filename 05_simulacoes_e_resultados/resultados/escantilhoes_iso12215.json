@@ -170,16 +170,16 @@
   },
   "lemes_duplos_iso12215_8": {
     "velocidade_projeto_kt": 10.0,
-    "forca_por_leme_N": 4350.6,
+    "forca_por_leme_N": 4482.4,
     "braco_mancal_inf_m": 0.37,
-    "momento_fletor_Nm": 1608.0,
-    "momento_torcor_Nm": 244.1,
+    "momento_fletor_Nm": 1656.7,
+    "momento_torcor_Nm": 259.1,
     "eixo_adotado": "AISI 316L Trefilado Ø50 mm (fy=350 MPa)",
-    "sigma_vm_316L_50mm_MPa": 132.2,
-    "FS_von_Mises_316L_50mm": 2.65,
-    "alternativa_duplex2205_45mm_FS": 2.48,
-    "reacao_mancal_inf_kgf": 649.0,
-    "reacao_mancal_sup_kgf": 205.0
+    "sigma_vm_316L_44_45mm_MPa": 193.9,
+    "FS_von_Mises_316L_44_45mm": 1.81,
+    "alternativa_duplex2205_44_45mm_FS": 2.32,
+    "reacao_mancal_inf_kgf": 668.0,
+    "reacao_mancal_sup_kgf": 211.0
   },
   "mastro_aluminio_5meia_sem_emenda": {
     "secao": "Tubo Único Alumínio Ø5½\"×3/16\" (139.7×4.76 mm), L=8,30 m sem emendas — Liga Certificada 6061-T6 ou 6005A-T6 (100% liso p/ aros até z=7,25 m!)",

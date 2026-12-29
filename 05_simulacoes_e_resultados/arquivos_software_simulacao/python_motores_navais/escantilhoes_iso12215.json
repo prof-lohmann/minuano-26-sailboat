@@ -1,0 +1,226 @@
+{
+  "revisao": "3.0 — Quilhas h=720 mm + Tarugo Maciço Aço SAE 1020 Ø180×1350 (810 kg, ZERO chumbo) + Cama G10 Moldada In-Loco",
+  "normas_aplicadas": [
+    "ISO 12215-5 (Ortótropo: painéis 10 mm + longarinas Tiki 30 SM/I/flecha/cisalhamento)",
+    "ISO 12215-8 (Lemes duplos externos Pop 25 a V=10 kt, von Mises flexão+torção)",
+    "ISO 12215-9 (Quilhas duplas: 90° x2,5 + beaching 2g splay 10° + encalhe longitudinal 1,8g + bearing + galvânica)",
+    "ISO 12216 (Janelas policarbonato 10 mm) + ISO 11812 (Imbornais cockpit) + ISO 15083 (Bomba manual+elétrica)"
+  ],
+  "deslocamento_projeto_kg": 2859.0,
+  "paineis_10mm_ortotropo": [
+    {
+      "painel": "Fundo Proa (Slamming)",
+      "b_mm": 335,
+      "l_mm": 550.0,
+      "pressao_kPa": 26.7,
+      "t_req_comp_perp_mm": 9.53,
+      "t_req_com_fibra_mm": 8.58,
+      "t_adotado_mm": 10.0,
+      "aprovado": true
+    },
+    {
+      "painel": "Fundo Meia-Nau",
+      "b_mm": 335,
+      "l_mm": 550.0,
+      "pressao_kPa": 23.5,
+      "t_req_comp_perp_mm": 8.94,
+      "t_req_com_fibra_mm": 8.05,
+      "t_adotado_mm": 10.0,
+      "aprovado": true
+    },
+    {
+      "painel": "Costado Inferior",
+      "b_mm": 325,
+      "l_mm": 950.0,
+      "pressao_kPa": 15.6,
+      "t_req_comp_perp_mm": 7.41,
+      "t_req_com_fibra_mm": 6.67,
+      "t_adotado_mm": 10.0,
+      "aprovado": true
+    },
+    {
+      "painel": "Costado Superior",
+      "b_mm": 340,
+      "l_mm": 950.0,
+      "pressao_kPa": 13.2,
+      "t_req_comp_perp_mm": 7.13,
+      "t_req_com_fibra_mm": 6.42,
+      "t_adotado_mm": 10.0,
+      "aprovado": true
+    },
+    {
+      "painel": "Convés e Pilothouse",
+      "b_mm": 450,
+      "l_mm": 950.0,
+      "pressao_kPa": 9.0,
+      "t_req_comp_perp_mm": 7.8,
+      "t_req_com_fibra_mm": 7.02,
+      "t_adotado_mm": 10.0,
+      "aprovado": true
+    }
+  ],
+  "longarinas_tiki30": [
+    {
+      "elemento": "Longarina Fundo Proa",
+      "secao_mm": "28x52",
+      "s_mm": 335,
+      "lu_mm": 550.0,
+      "SM_cm3": 24.8,
+      "SM_req_cm3": 11.3,
+      "FS_flexao": 2.2,
+      "flecha_mm": 0.4,
+      "razao_flecha": "L/1390",
+      "tau_cisalhamento_MPa": 1.69,
+      "aprovado": true
+    },
+    {
+      "elemento": "Longarina Fundo Meia-Nau",
+      "secao_mm": "28x52",
+      "s_mm": 335,
+      "lu_mm": 550.0,
+      "SM_cm3": 24.8,
+      "SM_req_cm3": 9.9,
+      "FS_flexao": 2.5,
+      "flecha_mm": 0.35,
+      "razao_flecha": "L/1579",
+      "tau_cisalhamento_MPa": 1.49,
+      "aprovado": true
+    },
+    {
+      "elemento": "Longarina Costado Inf.",
+      "secao_mm": "30x60",
+      "s_mm": 325,
+      "lu_mm": 950.0,
+      "SM_cm3": 33.3,
+      "SM_req_cm3": 19.1,
+      "FS_flexao": 1.75,
+      "flecha_mm": 1.35,
+      "razao_flecha": "L/703",
+      "tau_cisalhamento_MPa": 1.34,
+      "aprovado": true
+    },
+    {
+      "elemento": "Longarina Costado Sup.",
+      "secao_mm": "30x60",
+      "s_mm": 340,
+      "lu_mm": 950.0,
+      "SM_cm3": 33.3,
+      "SM_req_cm3": 16.9,
+      "FS_flexao": 1.97,
+      "flecha_mm": 1.2,
+      "razao_flecha": "L/794",
+      "tau_cisalhamento_MPa": 1.18,
+      "aprovado": true
+    },
+    {
+      "elemento": "Vau Convés/Pilothouse",
+      "secao_mm": "30x55",
+      "s_mm": 450,
+      "lu_mm": 950.0,
+      "SM_cm3": 28.8,
+      "SM_req_cm3": 15.2,
+      "FS_flexao": 1.89,
+      "flecha_mm": 1.33,
+      "razao_flecha": "L/713",
+      "tau_cisalhamento_MPa": 1.17,
+      "aprovado": true
+    }
+  ],
+  "antepara_estanque_req_mm": 11.9,
+  "quilhas_duplas_iso12215_9": {
+    "geometria": "Quilhas duplas SEM haste passante (h=720 mm) — Chapa A36 20 mm (135 kg) soldada a 86,3° no flange faceado 16,0±0,2 mm (53 kg, splay exato 10,0° sobre deadrise 13,7°) + tarugo maciço aço SAE 1020 Ø180×1350 torneado (217 kg, ZERO chumbo = 405 kg/lado, 810 kg par) + cama rígida G10/FR4 10 mm moldada in-loco + sulco perimetral Sikaflex 6×6 mm",
+    "caso1_knockdown_90x2_5": {
+      "M_Nm": 4861.4,
+      "sigma_chapa_MPa": 52.8,
+      "FS_chapa": 4.73
+    },
+    "caso2_beaching_2g_assimetrico": {
+      "F_vert_kN": 36.4,
+      "M_lat_Nm": 4557.0,
+      "sigma_chapa_MPa": 50.8,
+      "FS_chapa": 4.92
+    },
+    "caso3_encalhe_longitudinal_1_8g": {
+      "F_long_kN": 50.5,
+      "M_long_Nm": 33308.2,
+      "sigma_chapa_MPa": 5.2
+    },
+    "parafusos_10x_M16_A4_80_fator_0_80": {
+      "sigma_t_MPa": 42.0,
+      "tau_v_MPa": 32.1,
+      "sigma_vm_MPa": 69.7,
+      "FS_von_Mises": 6.88
+    },
+    "bearing_buchas_G10_base_40mm": {
+      "sigma_bearing_MPa": 3.94,
+      "FS_esmagamento": 4.57
+    },
+    "solda_chapa_flange_E7018_LP": {
+      "tau_MPa": 11.9,
+      "FS_solda": 15.15,
+      "inspecao": "Ensaio Não Destrutivo Líquido Penetrante (LP) obrigatório em 100% dos cordões"
+    },
+    "grelha_travessas_8x10_box_beam": {
+      "peso_total_kg": 44.0,
+      "SM_cm3": 165.0,
+      "sigma_MPa": 9.8,
+      "FS_caverna": 2.44
+    },
+    "protecao_galvanica": "Buchas estruturais G10/epóxi Ø32 mm + placa cama rígida G10/FR4 10 mm + arruelas isolantes G10 + aço jateado Sa 2½/primer zinco-rico + anodos Zn 2× 0,5 kg"
+  },
+  "lemes_duplos_iso12215_8": {
+    "velocidade_projeto_kt": 10.0,
+    "forca_por_leme_N": 4482.4,
+    "braco_mancal_inf_m": 0.37,
+    "momento_fletor_Nm": 1656.7,
+    "momento_torcor_Nm": 259.1,
+    "eixo_adotado": "AISI 316L Trefilado Ø50 mm (fy=350 MPa)",
+    "sigma_vm_316L_44_45mm_MPa": 193.9,
+    "FS_von_Mises_316L_44_45mm": 1.81,
+    "alternativa_duplex2205_44_45mm_FS": 2.32,
+    "reacao_mancal_inf_kgf": 668.0,
+    "reacao_mancal_sup_kgf": 211.0
+  },
+  "mastro_aluminio_5meia_sem_emenda": {
+    "secao": "Tubo Único Alumínio Ø5½\"×3/16\" (139.7×4.76 mm), L=8,30 m sem emendas — Liga Certificada 6061-T6 ou 6005A-T6 (100% liso p/ aros até z=7,25 m!)",
+    "sistema_estaiamento": "Wharram Tiki 30 / Escuna — 5 cabos (ZERO backstay, ZERO cruzetas): 1 Proa Ø7 (9,07 m) + 2 Altos Ré Q5 Ø7 (9,15 m) + 2 Garganta Q3 Ø6 (7,25 m) via 2 colares 316L + EPDM 2 mm + compression tubes internos Ø130×3×100 mm + aterramento raio 50 mm²",
+    "massa_mastro_kg": 45.2,
+    "vao_livre_aros_m": 5.81,
+    "D_sobre_t": 29.3,
+    "I_cm4": 459.9,
+    "compressao_base_N": 20875.0,
+    "compressao_superior_N": 16545.0,
+    "P_critica_Euler_base_N": 92774.0,
+    "FS_Euler_base": 4.44,
+    "FS_Euler_superior": 52.43,
+    "FS_tensao_base_6061T6": 6.37,
+    "FS_flexao_topo_6061T6": 4.46,
+    "FS_flexao_topo_6005AT6": 4.0,
+    "FS_pilar_compressao_Q3": 11.0,
+    "tracao_crit_brandal_alto_Q5_N": 11980.0,
+    "FS_brandal_alto_7mm": 3.13,
+    "cadaste_externo_Q5_6x60x450": {
+      "FS_4xM12_corte": 7.3,
+      "FS_bearing_40mm": 2.88
+    },
+    "tracao_crit_brandal_garganta_Q3_N": 4390.0,
+    "FS_brandal_garganta_6mm": 6.26,
+    "cadaste_externo_Q3_5x50x350": {
+      "FS_3xM10_corte": 10.3,
+      "FS_bearing_35mm": 4.31
+    },
+    "enflechamento_brandal_alto_planta_deg": 50.7,
+    "abertura_livre_retranca_deg": 39.3
+  },
+  "janelas_iso12216": {
+    "policarbonato_req_mm": 8.0,
+    "policarbonato_adotado_mm": 10.0,
+    "aprovado": true
+  },
+  "revisao_pesos": {
+    "peso_casco_10mm_mais_longarinas_calc_kg": 444.1,
+    "peso_casco_planilha_kg": 446.0,
+    "divergencia_pct": -0.41,
+    "aprovado": true
+  }
+}

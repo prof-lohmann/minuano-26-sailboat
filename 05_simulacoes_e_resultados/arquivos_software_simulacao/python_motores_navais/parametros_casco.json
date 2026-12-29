@@ -21,12 +21,24 @@
     "espessura_base_quilha_mm": 40.0,
     "longarinas_tiki30": {
       "inspiracao": "Wharram Tiki 30 + Kavalier 800 — casco leve 10 mm com longarinas contínuas (fundo desviadas da base da quilha em fracs 0,36/0,77!) e 16 frames (8 completos Q1–Q8 + 8 cavernas auxiliares F0–F7 garantindo vão máx. <= 950 mm em todo o barco!)",
-      "fundo_secao_mm": [28, 52],
+      "fundo_secao_mm": [
+        28,
+        52
+      ],
       "fundo_espacamento_mm": 335,
-      "fundo_fracs_y1": [0.36, 0.77],
-      "costado_secao_mm": [30, 60],
+      "fundo_fracs_y1": [
+        0.36,
+        0.77
+      ],
+      "costado_secao_mm": [
+        30,
+        60
+      ],
       "costado_espacamento_mm": 325,
-      "conves_vaus_secao_mm": [30, 55],
+      "conves_vaus_secao_mm": [
+        30,
+        55
+      ],
       "conves_espacamento_mm": 450,
       "vao_max_fundo_mm": 550,
       "vao_max_entre_cavernas_mm": 950,
@@ -34,39 +46,190 @@
     },
     "geometria_conica_exata": {
       "x_roda_proa_fundo_m": 0.22,
-      "apex_fundo_P1": [0.65, -4.4, -1.0],
-      "apex_costado_inf_P2": [0.95, 0.0, -2.05],
-      "apex_costado_sup_P3": [1.80, 0.0, -5.85],
-      "keel_pts_x": [0.22, 1.75, 3.6, 5.75, 7.8],
-      "keel_pts_z": [0.34, 0.11, 0.0, 0.09, 0.39],
-      "chine1_pts_x": [0.22, 1.8, 4.1, 6.2, 7.8],
-      "chine1_pts_y": [0.0, 0.54, 1.02, 0.9, 0.68],
-      "chine2_pts_x": [0.0, 4.1, 7.8],
-      "chine2_pts_z": [1.02, 0.76, 0.88],
-      "sheer_pts_x": [0.0, 4.5, 7.8],
-      "sheer_pts_z": [1.66, 1.38, 1.42]
+      "apex_fundo_P1": [
+        0.65,
+        -4.4,
+        -1.0
+      ],
+      "apex_costado_inf_P2": [
+        0.95,
+        0.0,
+        -2.05
+      ],
+      "apex_costado_sup_P3": [
+        1.8,
+        0.0,
+        -5.85
+      ],
+      "keel_pts_x": [
+        0.22,
+        1.75,
+        3.6,
+        5.75,
+        7.8
+      ],
+      "keel_pts_z": [
+        0.34,
+        0.11,
+        0.0,
+        0.09,
+        0.39
+      ],
+      "chine1_pts_x": [
+        0.22,
+        1.8,
+        4.1,
+        6.2,
+        7.8
+      ],
+      "chine1_pts_y": [
+        0.0,
+        0.54,
+        1.02,
+        0.9,
+        0.68
+      ],
+      "chine2_pts_x": [
+        0.0,
+        4.1,
+        7.8
+      ],
+      "chine2_pts_z": [
+        1.02,
+        0.76,
+        0.88
+      ],
+      "sheer_pts_x": [
+        0.0,
+        4.5,
+        7.8
+      ],
+      "sheer_pts_z": [
+        1.66,
+        1.38,
+        1.42
+      ]
     },
     "n_estacoes_calculo": 61,
     "n_frames_totais": 16,
     "frames_completos_Q": [
-      {"id": "Q1", "x_m": 1.10, "esp_mm": 12, "tipo": "estanque", "nome": "Antepara Colisão Estanque"},
-      {"id": "Q2", "x_m": 2.05, "esp_mm": 12, "tipo": "anel_beliche", "nome": "Caverna-Anel Beliche Proa"},
-      {"id": "Q3", "x_m": 2.81, "esp_mm": 18, "tipo": "anel_mastro", "nome": "Anel Estrutural do Mastro"},
-      {"id": "Q4", "x_m": 3.55, "esp_mm": 18, "tipo": "anel_quilha", "nome": "Antepara-Anel Quilhas Vante / Cozinha"},
-      {"id": "Q5", "x_m": 4.40, "esp_mm": 18, "tipo": "anel_quilha", "nome": "Antepara-Anel Quilhas Ré / Banheiro"},
-      {"id": "Q6", "x_m": 5.35, "esp_mm": 12, "tipo": "anel_entrada", "nome": "Antepara Ré Pilothouse / Entrada"},
-      {"id": "Q7", "x_m": 6.75, "esp_mm": 12, "tipo": "estanque_popa", "nome": "Antepara Estanque Cockpit / Popa"},
-      {"id": "Q8", "x_m": 7.80, "esp_mm": 36, "tipo": "espelho", "nome": "Espelho de Popa Reforçado (2x18 = 36 mm)"}
+      {
+        "id": "Q1",
+        "x_m": 1.1,
+        "esp_mm": 12,
+        "tipo": "estanque",
+        "nome": "Antepara Colisão Estanque"
+      },
+      {
+        "id": "Q2",
+        "x_m": 2.05,
+        "esp_mm": 12,
+        "tipo": "anel_beliche",
+        "nome": "Caverna-Anel Beliche Proa"
+      },
+      {
+        "id": "Q3",
+        "x_m": 2.81,
+        "esp_mm": 18,
+        "tipo": "anel_mastro",
+        "nome": "Anel Estrutural do Mastro"
+      },
+      {
+        "id": "Q4",
+        "x_m": 3.55,
+        "esp_mm": 18,
+        "tipo": "anel_quilha",
+        "nome": "Antepara-Anel Quilhas Vante / Cozinha"
+      },
+      {
+        "id": "Q5",
+        "x_m": 4.4,
+        "esp_mm": 18,
+        "tipo": "anel_quilha",
+        "nome": "Antepara-Anel Quilhas Ré / Banheiro"
+      },
+      {
+        "id": "Q6",
+        "x_m": 5.35,
+        "esp_mm": 12,
+        "tipo": "anel_entrada",
+        "nome": "Antepara Ré Pilothouse / Entrada"
+      },
+      {
+        "id": "Q7",
+        "x_m": 6.75,
+        "esp_mm": 12,
+        "tipo": "estanque_popa",
+        "nome": "Antepara Estanque Cockpit / Popa"
+      },
+      {
+        "id": "Q8",
+        "x_m": 7.8,
+        "esp_mm": 36,
+        "tipo": "espelho",
+        "nome": "Espelho de Popa Reforçado (2x18 = 36 mm)"
+      }
     ],
     "cavernas_baixas_F": [
-      {"id": "F0", "x_m": 0.55, "esp_mm": 12, "z_topo_m": 1.56, "tipo_aux": "anel_costado", "nome": "Semi-Caverna Proa (quebra vão 1100->550 mm)"},
-      {"id": "F1", "x_m": 1.58, "esp_mm": 12, "z_topo_m": 0.56, "nome": "Caverna Baixa Proa (sob beliche)"},
-      {"id": "F2", "x_m": 2.43, "esp_mm": 12, "z_topo_m": 0.52, "nome": "Caverna Baixa Beliche"},
-      {"id": "F3", "x_m": 3.18, "esp_mm": 12, "z_topo_m": 0.34, "nome": "Caverna Baixa Entrada Cabine"},
-      {"id": "F4", "x_m": 3.98, "esp_mm": 12, "z_topo_m": 0.22, "nome": "Caverna-Caixa Central das Quilhas"},
-      {"id": "F5", "x_m": 4.88, "esp_mm": 12, "z_topo_m": 0.22, "nome": "Caverna Baixa Banheiro / Dinette"},
-      {"id": "F6", "x_m": 6.05, "esp_mm": 12, "z_topo_m": 1.373, "tipo_aux": "anel_cockpit", "nome": "Caverna-Anel Cockpit (sobe até borda: vão 700 mm!)"},
-      {"id": "F7", "x_m": 7.28, "esp_mm": 12, "z_topo_m": 1.40, "tipo_aux": "anel_costado", "nome": "Semi-Caverna Popa (quebra vão 1050->525 mm)"}
+      {
+        "id": "F0",
+        "x_m": 0.55,
+        "esp_mm": 12,
+        "z_topo_m": 1.56,
+        "tipo_aux": "anel_costado",
+        "nome": "Semi-Caverna Proa (quebra vão 1100->550 mm)"
+      },
+      {
+        "id": "F1",
+        "x_m": 1.58,
+        "esp_mm": 12,
+        "z_topo_m": 0.56,
+        "nome": "Caverna Baixa Proa (sob beliche)"
+      },
+      {
+        "id": "F2",
+        "x_m": 2.43,
+        "esp_mm": 12,
+        "z_topo_m": 0.52,
+        "nome": "Caverna Baixa Beliche"
+      },
+      {
+        "id": "F3",
+        "x_m": 3.18,
+        "esp_mm": 12,
+        "z_topo_m": 0.34,
+        "nome": "Caverna Baixa Entrada Cabine"
+      },
+      {
+        "id": "F4",
+        "x_m": 3.98,
+        "esp_mm": 12,
+        "z_topo_m": 0.22,
+        "nome": "Caverna-Caixa Central das Quilhas"
+      },
+      {
+        "id": "F5",
+        "x_m": 4.88,
+        "esp_mm": 12,
+        "z_topo_m": 0.22,
+        "nome": "Caverna Baixa Banheiro / Dinette"
+      },
+      {
+        "id": "F6",
+        "x_m": 6.05,
+        "esp_mm": 12,
+        "z_topo_m": 1.373,
+        "tipo_aux": "anel_cockpit",
+        "nome": "Caverna-Anel Cockpit (sobe até borda: vão 700 mm!)"
+      },
+      {
+        "id": "F7",
+        "x_m": 7.28,
+        "esp_mm": 12,
+        "z_topo_m": 1.4,
+        "tipo_aux": "anel_costado",
+        "nome": "Semi-Caverna Popa (quebra vão 1050->525 mm)"
+      }
     ],
     "n_anteparas": 7,
     "posicoes_anteparas_m": [
@@ -142,15 +305,22 @@
     "x_bordo_ataque_razao_loa": 0.995,
     "z_mancal_inferior_m": 0.46,
     "z_mancal_superior_m": 1.26,
-    "z_topo_pa_m": 0.40,
+    "z_topo_pa_m": 0.4,
     "envergadura_m": 0.72,
-    "sweep_deg": 22.0,
-    "corda_raiz_m": 0.40,
-    "corda_ponta_m": 0.26,
-    "diametro_eixo_inox_mm": 50.0,
+    "sweep_deg": 5.0,
+    "corda_raiz_m": 0.4,
+    "corda_ponta_m": 0.28,
+    "diametro_eixo_inox_mm": 44.45,
     "material_eixo": "Barra maciça Aço Inox AISI 316L Trefilado (fy >= 350 MPa) Ø50 mm — alternativa equivalente: Duplex 2205 (UNS S31803, fy >= 450 MPa) Ø45 mm",
     "comando": "1 única cana central acoplada aos 2 lemes externos por tie-bar inox Ø25 mm c/ terminais rotulares M12 (geometria Ackermann + batentes ±38° + cana de emergência)",
-    "montagem": "Lemes externos no espelho fechado reforçado (35 mm + contrachapas inox 6 mm nos mancais): pá NACA 0015 abaixo de z=0,40 m (sweep anti-rede 22°), haste maciça Ø50 mm em 2 mancais externos L=80 cm c/ buchas POM — ZERO furo abaixo da DWL."
+    "montagem": "Lemes externos no espelho fechado reforçado (35 mm + contrachapas inox 6 mm nos mancais): pá NACA 0015 abaixo de z=0,40 m (sweep anti-rede 22°), haste maciça Ø50 mm em 2 mancais externos L=80 cm c/ buchas POM — ZERO furo abaixo da DWL.",
+    "ponta_interna_torneada_mm": 32.0,
+    "embutimento_eixo_mm": 520.0,
+    "opcoes_alternativas": {
+      "opcao_A_padrao": "Eixo AISI 316L trefilado Ø1-3/4\" (44,45 mm h7/h8) torneado p/ Ø32 mm após palheta 1 (cone 60 mm, FS=1,67x / Duplex 2,15x) + mancais Ø64 H7 + buchas POM",
+      "opcao_B_dyneema": "100% madeira/fibra em L (18% balanço, 4x15 mm + 2x UD 300, FS=4,36x) amarrado em Dyneema Ø6 mm (4 voltas, FS=18,4x) sobre mini-cadastes externos 70x80 mm (~20 kg par, ~R$ 950)",
+      "opcao_C_pintle_gudgeon": "100% madeira/fibra em L (18% balanço, FS=4,36x) com dobradiças Pintle & Gudgeon inox 316L 6 mm + pino Ø16 mm + bucha POM (ZERO eixo interno, ZERO folga, ~24 kg par, ~R$ 1.500)"
+    }
   },
   "velas": {
     "tipo": "carangueja_gaff_sloop_tiki30",

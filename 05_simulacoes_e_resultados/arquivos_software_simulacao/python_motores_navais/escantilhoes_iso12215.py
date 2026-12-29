@@ -223,7 +223,7 @@ def main() -> None:
     fs_leme_316l_50 = fy_316l_tref / sig_vm_leme
 
     # Alternativa Duplex 2205 Ø45 mm (fy = 450 MPa)
-    w_45 = math.pi * (45.0 ** 3) / 32.0
+    w_45 = math.pi * (44.45 ** 3) / 32.0
     sig_vm_45 = math.sqrt(((m_leme_nm * 1000.0) / w_45) ** 2 + 3.0 * (((t_leme_nm * 1000.0) / (2.0 * w_45)) ** 2))
     fs_leme_duplex_45 = 450.0 / sig_vm_45
 
@@ -354,9 +354,9 @@ def main() -> None:
             "momento_fletor_Nm": round(m_leme_nm, 1),
             "momento_torcor_Nm": round(t_leme_nm, 1),
             "eixo_adotado": "AISI 316L Trefilado Ø50 mm (fy=350 MPa)",
-            "sigma_vm_316L_50mm_MPa": round(sig_vm_leme, 1),
-            "FS_von_Mises_316L_50mm": round(fs_leme_316l_50, 2),
-            "alternativa_duplex2205_45mm_FS": round(fs_leme_duplex_45, 2),
+            "sigma_vm_316L_44_45mm_MPa": round(sig_vm_leme, 1),
+            "FS_von_Mises_316L_44_45mm": round(fs_leme_316l_50, 2),
+            "alternativa_duplex2205_44_45mm_FS": round(fs_leme_duplex_45, 2),
             "reacao_mancal_inf_kgf": round(r_inf_n / g, 0),
             "reacao_mancal_sup_kgf": round(r_sup_n / g, 0),
         },
@@ -405,7 +405,7 @@ def main() -> None:
     for s in longarinas:
         print(f"  {s['elemento']:26s} {s['secao_mm']}: SM={s['SM_cm3']:4.1f}/{s['SM_req_cm3']:4.1f} cm³ (FS={s['FS_flexao']:.2f}x) | {s['razao_flecha']} | tau={s['tau_cisalhamento_MPa']:.2f} MPa ({'OK' if s['aprovado'] else 'FAIL'})")
     print(f"  Quilhas ISO 12215-9: FS_90={fs_q_90:.2f}x | FS_beaching2g={fs_q_beach:.2f}x | M16_vm FS={fs_bolts_vm:.2f}x | Bearing FS={fs_bearing_wood:.2f}x | Solda FS={fs_weld:.2f}x | BoxBeam FS={fs_floor:.2f}x")
-    print(f"  Lemes ISO 12215-8 (10 kt): M={m_leme_nm:.0f} N·m, T={t_leme_nm:.0f} N·m | 316L Ø50mm FS={fs_leme_316l_50:.2f}x | Duplex Ø45mm FS={fs_leme_duplex_45:.2f}x | R_inf={r_inf_n/g:.0f} kgf")
+    print(f'  Lemes ISO 12215-8 (10 kt): M={m_leme_nm:.0f} N·m, T={t_leme_nm:.0f} N·m | 316L Ø1¾" (44.45mm) FS={fs_leme_316l_50:.2f}x | Duplex Ø1¾" (44.45mm) FS={fs_leme_duplex_45:.2f}x | R_inf={r_inf_n/g:.0f} kgf')
     print(f"  Mastro Tiki 30 (5 cabos s/ burros): FS_Euler_base={fs_euler_mastro:.2f}x | FS_Euler_sup={fs_euler_mastro_sup:.2f}x | FS_tens={fs_tensao_mastro:.2f}x | Pilar FS={fs_pilar:.1f}x | Alto Q5 Ø7 FS={fs_brandal_alto_7mm:.2f}x | Baixo Q3 Ø6 FS={fs_brandal_baixo_6mm:.2f}x")
     print(f"  Janelas ISO 12216: req={t_poly_req:.1f} mm -> adot=10 mm | Peso casco calc={peso_casco_calc:.1f} kg vs planilha={peso_casco_planilha:.1f} kg ({diff_pct:+.2f}%)")
 
