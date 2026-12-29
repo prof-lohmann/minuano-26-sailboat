@@ -1,20 +1,20 @@
 {
-  "revisao": "2.2 — Todos os Pontos Críticos de Engenharia, CNC e Caldeiraria Corrigidos",
+  "revisao": "3.0 — Quilhas h=720 mm + Tarugo Maciço Aço SAE 1020 Ø180×1350 (810 kg, ZERO chumbo) + Cama G10 Moldada In-Loco",
   "normas_aplicadas": [
     "ISO 12215-5 (Ortótropo: painéis 10 mm + longarinas Tiki 30 SM/I/flecha/cisalhamento)",
     "ISO 12215-8 (Lemes duplos externos Pop 25 a V=10 kt, von Mises flexão+torção)",
     "ISO 12215-9 (Quilhas duplas: 90° x2,5 + beaching 2g splay 10° + encalhe longitudinal 1,8g + bearing + galvânica)",
     "ISO 12216 (Janelas policarbonato 10 mm) + ISO 11812 (Imbornais cockpit) + ISO 15083 (Bomba manual+elétrica)"
   ],
-  "deslocamento_projeto_kg": 2969.0,
+  "deslocamento_projeto_kg": 2859.0,
   "paineis_10mm_ortotropo": [
     {
       "painel": "Fundo Proa (Slamming)",
       "b_mm": 335,
       "l_mm": 550.0,
-      "pressao_kPa": 26.9,
-      "t_req_comp_perp_mm": 9.57,
-      "t_req_com_fibra_mm": 8.62,
+      "pressao_kPa": 26.7,
+      "t_req_comp_perp_mm": 9.53,
+      "t_req_com_fibra_mm": 8.58,
       "t_adotado_mm": 10.0,
       "aprovado": true
     },
@@ -22,9 +22,9 @@
       "painel": "Fundo Meia-Nau",
       "b_mm": 335,
       "l_mm": 550.0,
-      "pressao_kPa": 23.7,
-      "t_req_comp_perp_mm": 8.98,
-      "t_req_com_fibra_mm": 8.08,
+      "pressao_kPa": 23.5,
+      "t_req_comp_perp_mm": 8.94,
+      "t_req_com_fibra_mm": 8.05,
       "t_adotado_mm": 10.0,
       "aprovado": true
     },
@@ -32,9 +32,9 @@
       "painel": "Costado Inferior",
       "b_mm": 325,
       "l_mm": 950.0,
-      "pressao_kPa": 15.7,
-      "t_req_comp_perp_mm": 7.44,
-      "t_req_com_fibra_mm": 6.7,
+      "pressao_kPa": 15.6,
+      "t_req_comp_perp_mm": 7.41,
+      "t_req_com_fibra_mm": 6.67,
       "t_adotado_mm": 10.0,
       "aprovado": true
     },
@@ -42,9 +42,9 @@
       "painel": "Costado Superior",
       "b_mm": 340,
       "l_mm": 950.0,
-      "pressao_kPa": 13.3,
-      "t_req_comp_perp_mm": 7.16,
-      "t_req_com_fibra_mm": 6.45,
+      "pressao_kPa": 13.2,
+      "t_req_comp_perp_mm": 7.13,
+      "t_req_com_fibra_mm": 6.42,
       "t_adotado_mm": 10.0,
       "aprovado": true
     },
@@ -52,9 +52,9 @@
       "painel": "Convés e Pilothouse",
       "b_mm": 450,
       "l_mm": 950.0,
-      "pressao_kPa": 9.1,
-      "t_req_comp_perp_mm": 7.83,
-      "t_req_com_fibra_mm": 7.05,
+      "pressao_kPa": 9.0,
+      "t_req_comp_perp_mm": 7.8,
+      "t_req_com_fibra_mm": 7.02,
       "t_adotado_mm": 10.0,
       "aprovado": true
     }
@@ -66,11 +66,11 @@
       "s_mm": 335,
       "lu_mm": 550.0,
       "SM_cm3": 24.8,
-      "SM_req_cm3": 11.4,
-      "FS_flexao": 2.18,
+      "SM_req_cm3": 11.3,
+      "FS_flexao": 2.2,
       "flecha_mm": 0.4,
-      "razao_flecha": "L/1379",
-      "tau_cisalhamento_MPa": 1.7,
+      "razao_flecha": "L/1390",
+      "tau_cisalhamento_MPa": 1.69,
       "aprovado": true
     },
     {
@@ -79,11 +79,11 @@
       "s_mm": 335,
       "lu_mm": 550.0,
       "SM_cm3": 24.8,
-      "SM_req_cm3": 10.0,
-      "FS_flexao": 2.48,
+      "SM_req_cm3": 9.9,
+      "FS_flexao": 2.5,
       "flecha_mm": 0.35,
-      "razao_flecha": "L/1565",
-      "tau_cisalhamento_MPa": 1.5,
+      "razao_flecha": "L/1579",
+      "tau_cisalhamento_MPa": 1.49,
       "aprovado": true
     },
     {
@@ -92,11 +92,11 @@
       "s_mm": 325,
       "lu_mm": 950.0,
       "SM_cm3": 33.3,
-      "SM_req_cm3": 19.2,
-      "FS_flexao": 1.74,
-      "flecha_mm": 1.36,
-      "razao_flecha": "L/699",
-      "tau_cisalhamento_MPa": 1.35,
+      "SM_req_cm3": 19.1,
+      "FS_flexao": 1.75,
+      "flecha_mm": 1.35,
+      "razao_flecha": "L/703",
+      "tau_cisalhamento_MPa": 1.34,
       "aprovado": true
     },
     {
@@ -105,11 +105,11 @@
       "s_mm": 340,
       "lu_mm": 950.0,
       "SM_cm3": 33.3,
-      "SM_req_cm3": 17.0,
-      "FS_flexao": 1.96,
-      "flecha_mm": 1.21,
-      "razao_flecha": "L/788",
-      "tau_cisalhamento_MPa": 1.19,
+      "SM_req_cm3": 16.9,
+      "FS_flexao": 1.97,
+      "flecha_mm": 1.2,
+      "razao_flecha": "L/794",
+      "tau_cisalhamento_MPa": 1.18,
       "aprovado": true
     },
     {
@@ -118,53 +118,53 @@
       "s_mm": 450,
       "lu_mm": 950.0,
       "SM_cm3": 28.8,
-      "SM_req_cm3": 15.4,
-      "FS_flexao": 1.87,
-      "flecha_mm": 1.35,
-      "razao_flecha": "L/705",
-      "tau_cisalhamento_MPa": 1.18,
+      "SM_req_cm3": 15.2,
+      "FS_flexao": 1.89,
+      "flecha_mm": 1.33,
+      "razao_flecha": "L/713",
+      "tau_cisalhamento_MPa": 1.17,
       "aprovado": true
     }
   ],
   "antepara_estanque_req_mm": 11.9,
   "quilhas_duplas_iso12215_9": {
-    "geometria": "Pop 25 SEM haste passante e SEM Sikaflex sob aperto — Chapa A36 20 mm soldada a 86,3° no flange faceado 16,0±0,2 mm (splay exato 10,0° sobre deadrise 13,7°) + bulbo Ø180×1350 c/ 262 kg chumbo (460 kg/lado) + cama rígida G10/FR4 10 mm + sulco perimetral Sikaflex 6×6 mm",
+    "geometria": "Quilhas duplas SEM haste passante (h=720 mm) — Chapa A36 20 mm (135 kg) soldada a 86,3° no flange faceado 16,0±0,2 mm (53 kg, splay exato 10,0° sobre deadrise 13,7°) + tarugo maciço aço SAE 1020 Ø180×1350 torneado (217 kg, ZERO chumbo = 405 kg/lado, 810 kg par) + cama rígida G10/FR4 10 mm moldada in-loco + sulco perimetral Sikaflex 6×6 mm",
     "caso1_knockdown_90x2_5": {
-      "M_Nm": 4754.7,
-      "sigma_chapa_MPa": 51.7,
-      "FS_chapa": 4.84
+      "M_Nm": 4861.4,
+      "sigma_chapa_MPa": 52.8,
+      "FS_chapa": 4.73
     },
     "caso2_beaching_2g_assimetrico": {
-      "F_vert_kN": 37.9,
-      "M_lat_Nm": 4075.1,
-      "sigma_chapa_MPa": 45.6,
-      "FS_chapa": 5.48
+      "F_vert_kN": 36.4,
+      "M_lat_Nm": 4557.0,
+      "sigma_chapa_MPa": 50.8,
+      "FS_chapa": 4.92
     },
     "caso3_encalhe_longitudinal_1_8g": {
-      "F_long_kN": 52.4,
-      "M_long_Nm": 29348.9,
-      "sigma_chapa_MPa": 4.6
+      "F_long_kN": 50.5,
+      "M_long_Nm": 33308.2,
+      "sigma_chapa_MPa": 5.2
     },
     "parafusos_10x_M16_A4_80_fator_0_80": {
-      "sigma_t_MPa": 37.0,
-      "tau_v_MPa": 33.4,
-      "sigma_vm_MPa": 68.6,
-      "FS_von_Mises": 6.99
+      "sigma_t_MPa": 42.0,
+      "tau_v_MPa": 32.1,
+      "sigma_vm_MPa": 69.7,
+      "FS_von_Mises": 6.88
     },
     "bearing_buchas_G10_base_40mm": {
-      "sigma_bearing_MPa": 4.09,
-      "FS_esmagamento": 4.4
+      "sigma_bearing_MPa": 3.94,
+      "FS_esmagamento": 4.57
     },
     "solda_chapa_flange_E7018_LP": {
-      "tau_MPa": 11.6,
-      "FS_solda": 15.46,
+      "tau_MPa": 11.9,
+      "FS_solda": 15.15,
       "inspecao": "Ensaio Não Destrutivo Líquido Penetrante (LP) obrigatório em 100% dos cordões"
     },
     "grelha_travessas_8x10_box_beam": {
       "peso_total_kg": 44.0,
       "SM_cm3": 165.0,
-      "sigma_MPa": 9.6,
-      "FS_caverna": 2.5
+      "sigma_MPa": 9.8,
+      "FS_caverna": 2.44
     },
     "protecao_galvanica": "Buchas estruturais G10/epóxi Ø32 mm + placa cama rígida G10/FR4 10 mm + arruelas isolantes G10 + aço jateado Sa 2½/primer zinco-rico + anodos Zn 2× 0,5 kg"
   },

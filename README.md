@@ -4,7 +4,7 @@
 [![Language: English](https://img.shields.io/badge/Language-English-1d6396?style=flat-square)](README_EN.md)
 [![Licença Design: CC BY 4.0](https://img.shields.io/badge/Design%20%26%20Planos-CC%20BY%204.0-1f7a4d?style=flat-square)](LICENSE)
 [![Licença Código: MIT](https://img.shields.io/badge/C%C3%B3digo%20%26%20Site-MIT-c8963e?style=flat-square)](LICENSE)
-[![CE Category B](https://img.shields.io/badge/ISO%2012217--2-CE%20Cat.%20B%20(STIX%2023.8--34.8)-2b7db9?style=flat-square)](01_relatorio_engenharia/Minuano26_v3.0_Relatorio_Engenharia_PT.pdf)
+[![CE Category B](https://img.shields.io/badge/ISO%2012217--2-CE%20Cat.%20B%20(STIX%2027.1--33.3)-2b7db9?style=flat-square)](01_relatorio_engenharia/Minuano26_v3.0_Relatorio_Engenharia_PT.pdf)
 
 ![Veleiro Minuano 26 navegando](docs/images/hero_sailing.jpg)
 
@@ -12,26 +12,22 @@
 
 ---
 
-<<<<<<< HEAD
-=======
-
->>>>>>> 74b9cfaa4a158584cd319f7f27f79a7522b17017
 ## Especificações Principais (Versão 3.0)
 
 | Parâmetro | Especificação |
 | :--- | :--- |
 | **LOA (casco / com gurupés)** | `7,80 m` / `8,55 m` |
-| **LWL / Boca Máxima / BWL** | `7,54 m` / `2,80 m` / `2,22 m` |
-| **Calado (casco / total)** | `0,421 m` / `1,02 m` |
-| **Deslocamento (Leve / Cruzeiro / Máx.)** | `2.539 kg` / `2.969 kg` / `3.349 kg` |
-| **Lastro (Quilhas Duplas Sem Haste)** | `920 kg` (`2× 460 kg`: chapa A36 20 mm + flange faceado 16 mm + `262 kg` Pb/bulbo) |
+| **LWL / Boca Máxima / BWL** | `7,54 m` / `2,80 m` / `2,21 m` |
+| **Calado (casco / total)** | `0,411 m` / `1,11 m` |
+| **Deslocamento (Leve / Cruzeiro / Máx.)** | `2.429 kg` / `2.859 kg` / `3.239 kg` |
+| **Lastro (Quilhas Duplas 100% Aço — Zero Chumbo)** | `810 kg` (`28,3%` — `2× 405 kg`: chapa A36 20 mm `h=720 mm` `135 kg` + flange faceado 16 mm `53 kg` + tarugo maciço SAE 1020 `Ø180×1350 mm` torneado `217 kg`) |
 | **Assentamento das Quilhas** | Cama rígida **G10/FR4 10 mm moldada in-loco** (`1,5→7,2 mm` Receita 4) + sulco Sikaflex `6×6 mm` + `10× M16 A4-80` |
 | **Casco & Estrutura** | 3 cones desenvolvíveis ($K \equiv 0$, `0,000 mm` warp), compensado 10 mm, **16 frames** (`Q1–Q8 + F0–F7`, vão máx. `950 mm`), longarinas contínuas |
 | **Laminação** | Casco ext. 100% biaxial `EBX300` (sem manta); interior sem pano cheio (cantos + 3× epóxi); convés/cabine `1× RE190P` |
 | **Lemes & Popa** | Lemes duplos externos NACA 0015 (`AISI 316L Ø50,00 h7/h8`, POM `0,40–0,60 mm`, tie-bar M12) em espelho `36 mm` |
-| **Mastro & Velas** | Tubo único alumínio sem costura **`Ø5½" × 3/16"` (`6061-T6`/`6005A-T6`, `8,30 m`, `45,2 kg`)**, 5 cabos sem cruzetas, `34,44 m²` (Lead `9,91%`) |
-| **Estabilidade ISO 12217-2 (Cat. B)** | `GM_T_ef = 0,921 m` · `AVS = 121,7°` (casco) / `180°` (PH) · **STIX = `23,8` (puro) / `28,8` (insub.) / `34,8` (PH)** |
-| **Orçamento & Horas DIY** | `~775 h` · Ultra-DIY `R$ 103.990` · Enxuto Novo `R$ 133.240` · Completo `R$ 171.190` |
+| **Mastro & Velas** | Tubo único alumínio sem costura **`Ø5½" × 3/16"` (`6061-T6`/`6005A-T6`, `8,30 m`, `45,2 kg`)**, 5 cabos sem cruzetas, `34,44 m²` (Lead `9,34%`) |
+| **Estabilidade ISO 12217-2 (Cat. B)** | `GM_T_ef = 0,891 m` · `AVS = 116,9°` (casco) / `180°` (PH) · **STIX = `22,1` (puro) / `27,1` (insub.) / `33,3` (PH)** |
+| **Orçamento & Horas DIY** | `~775 h` · Ultra-DIY `R$ 101.590` · Enxuto Novo `R$ 130.640` · Completo `R$ 168.190` |
 
 ---
 

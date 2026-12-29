@@ -29,8 +29,8 @@ ITENS = [
     ("1. Casco e Estrutura", "Epóxi/Fibra", "Fibra sem manta: 170 m² Biaxial ±45° EBX300 + 35 m² RE190P (e-Composites / Barracuda)", 4300, 4950, 5700, "Casco externo 100% EBX300 + fitas internas EBX300 + convés/pilothouse 1× RE190P + Peel-Ply"),
     ("1. Casco e Estrutura", "Consumíveis", "Lixas, rolos, pincéis, luvas nitrílicas, peel-ply (40 m² + tape 15/25), acetona", 1800, 2400, 3000, "Peel-ply achata costura do EBX300 e reduz 70% do lixamento"),
 
-    ("2. Apêndices e Pintura", "Quilhas", "Quilhas duplas A36 20 mm + flange 18→16 faceado + 2× bulbo Ø180×1350 c/ 262 kg Pb (920 kg) + G10 10 mm", 12800, 15200, 18200, "Inclui solda full-pen E7018 + LP/UT + faceamento pós-solda + 2× chapa cama rígida G10/FR4 10 mm"),
-    ("2. Apêndices e Pintura", "Inox/Lemes", "20× M16×100 DIN 7991 A4-80 + 2× eixos 316L Ø50×1780 h7/h8 + 4 mancais POM (649 kgf) + tie-bar M12", 4900, 5800, 6800, "Atualizado Rev. 2.2 para AISI 316L Ø50 mm, buchas POM L=120/100 e rótulas M12 (Parafusos São José/SC)"),
+    ("2. Apêndices e Pintura", "Quilhas", "Quilhas duplas A36 20 mm (h=720 mm) + flange 18→16 faceado + 2× tarugo maciço aço SAE 1020 Ø180×1350 torneado (810 kg, ZERO chumbo) + G10 10 mm", 10400, 12600, 15200, "100% aço maciço torneado (sem chumbo/fundição!), solda full-pen E7018 + LP/UT + faceamento pós-solda + 2× cama rígida G10/FR4 10 mm"),
+    ("2. Apêndices e Pintura", "Inox/Lemes", "20× M16×100 DIN 7991 A4-80 + 2× eixos 316L Ø50×1780 h7/h8 + 4 mancais POM (649 kgf) + tie-bar M12", 4900, 5800, 6800, "AISI 316L Ø50 mm, buchas POM L=120/100 e rótulas M12 (Parafusos São José/SC)"),
     ("2. Apêndices e Pintura", "Pilothouse", "Janelas policarbonato compacto 10 mm UV fumê (ISO 12216) + escotilha proa + Sikaflex 295 UV", 2600, 3500, 4800, "Policarbonato 10 mm normativo Cat. B (2× laterais 820×460 + 2× frontais 620×450)"),
     ("2. Apêndices e Pintura", "Pintura", "Primer epóxi barreira (12 L) + tinta PU náutica (10 L) + anti-incrustante (5 L)", 3900, 4600, 6200, "Anti-incrustante indispensável para poita em Floripa"),
 
@@ -39,7 +39,7 @@ ITENS = [
     ("3. Mastreação e Velas", "Velas", "Mestra carangueja (21,5 m², 3 rizos) + Buja (12,9 m²) + enrolador + aros Ø180", 8800, 11500, 17500, "UltraDIY: buja c/ mosquetões; Completo inclui Gennaker 36 m² + snuffer"),
     ("3. Mastreação e Velas", "Convés", "Catracas, moitões, cunhos, trilhos, escotas e adriças poliéster", 3800, 5800, 8200, "UltraDIY: catracas usadas revisadas + ferragens nacionais"),
 
-    ("4. Motor, Interior e Sistemas", "Motor", "Motor 15 HP 2T rabeta 25\" XL (40 kg) + trilho telescópio 1\" (58 cm) + plataforma dobrável 2 níveis + escada MOB", 8200, 11800, 16600, "Submersão real placa anticavitação -27,5 cm DWL + adoçamento no balde"),
+    ("4. Motor, Interior e Sistemas", "Motor", "Motor 15 HP 2T rabeta 25\" XL (40 kg) + trilho telescópio 1\" (58 cm) + plataforma dobrável 2 níveis + escada MOB", 8200, 11800, 16600, "Submersão real placa anticavitação -26,5 cm DWL + adoçamento no balde"),
     ("4. Motor, Interior e Sistemas", "Piloto", "Piloto automático de cana + controle remoto", 3200, 4200, 5500, "Essencial para operar sozinho de dentro do pilothouse"),
     ("4. Motor, Interior e Sistemas", "Interior/Água", "Porta-potti, chuveiro 12V quente (40 L), tanque 100 L chicanado, bomba elétrica+manual (ISO 15083), fogão gimbal + paiol GLP/detector", 3900, 5600, 7600, "Inclui bomba manual obrigatória Cat. B + solenoide/detector GLP ISO 10239"),
     ("4. Motor, Interior e Sistemas", "Elétrica DIY", "LiFePO4 12V 200Ah + BMS/Classe T 250A + 2× painéis 150 W + MPPT + cabos estanhados + VHF + RPi/AIS", 4200, 5400, 7200, "Bateria marinha LiFePO4 segura (ISO 13297) — sem risco térmico das 18650 NMC"),
@@ -79,7 +79,7 @@ def main() -> None:
         w.writerow(["etapa", "categoria", "item", "ultra_diy_brl", "enxuto_novo_brl", "completo_brl", "observacao"])
         for row in ITENS:
             w.writerow(row)
-        w.writerow(["TOTAL", "", "Soma de materiais e equipamentos (sem aluguel de galpão)", tot_diy, tot_pad, tot_com, "Mão de obra própria (~850 h)"])
+        w.writerow(["TOTAL", "", "Soma de materiais e equipamentos (sem aluguel de galpão)", tot_diy, tot_pad, tot_com, "Mão de obra própria (~775 h)"])
 
     resumo = {
         "referencia": "Brasil / Florianópolis-SC — 2026 (mão de obra própria; aluguel eventual de galpão não incluso)",
@@ -92,7 +92,7 @@ def main() -> None:
         },
         "fluxo_caixa_por_etapa_brl": etapas,
         "custo_por_pe_enxuto_brl": round(tot_pad / 25.6, 0),
-        "comparacao_mercado": "Um veleiro pilothouse/cruzeiro de 25-26 pés novo de estaleiro (ex.: Haber 660 importado ou similar nacional) custa entre R$ 350.000 e R$ 580.000. Construção artesanal economiza ~65% a 75%.",
+        "comparacao_mercado": "Um veleiro pilothouse/cruzeiro de 25-26 pés novo de estaleiro custa entre R$ 350.000 e R$ 580.000. Construção artesanal economiza ~65% a 75%.",
     }
     (BASE_DIR / "orcamento_construcao.json").write_text(json.dumps(resumo, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -117,7 +117,7 @@ def main() -> None:
     vals_et = [etapas[e]["enxuto_novo"] for e in et_labels]
     ax2.pie(vals_et, labels=[f"{e.split('. ')[1]}\nR$ {v/1000:.1f}k" for e, v in zip(et_labels, vals_et)],
             autopct="%1.0f%%", startangle=140, colors=["#2b6cb0", "#319795", "#d69e2e", "#805ad5"], textprops={"fontsize": 8.5})
-    ax2.set_title(f"Distribuição — Cenário Enxuto Novo\nTotal: R$ {tot_pad:,.0f} (~850 h obra)".replace(",", "."))
+    ax2.set_title(f"Distribuição — Cenário Enxuto Novo\nTotal: R$ {tot_pad:,.0f} (~775 h obra)".replace(",", "."))
 
     plt.tight_layout()
     plt.savefig(BASE_DIR / "orcamento_fluxo_caixa.png", dpi=170)

@@ -8,12 +8,12 @@
 | Construction Stage | Scenario 1: Ultra-DIY | Scenario 2: Lean New *(Ref.)* | Scenario 3: Complete |
 | :--- | :---: | :---: | :---: |
 | **1. Hull & Structure** | BRL 35,990 | BRL 44,840 | BRL 51,890 |
-| **2. Appendages & Paint** | BRL 24,200 | BRL 29,100 | BRL 36,000 |
+| **2. Appendages & Paint** | BRL 21,800 | BRL 26,500 | BRL 33,000 |
 | **3. Rigging & Sails** | BRL 21,100 | BRL 28,000 | BRL 40,200 |
 | **4. Outboard, Interior & Systems** | BRL 22,700 | BRL 31,300 | BRL 43,100 |
-| **TOTAL MATERIALS & EQUIPMENT** | **BRL 103,990** | **BRL 133,240** | **BRL 171,190** |
+| **TOTAL MATERIALS & EQUIPMENT** | **BRL 101,590** | **BRL 130,640** | **BRL 168,190** |
 
-*Average material cost per foot (Lean New): `BRL 5,205 / ft` (~`USD 1,000 / ft` equivalent). Estimated savings of `65%–75%` versus a new production 25–26 ft pilothouse cruiser (`BRL 350,000 – 580,000`).*
+*Average material cost per foot (Lean New): `BRL 5,103 / ft` (~`USD 1,000 / ft` equivalent). Estimated savings of `65%–75%` versus a new production 25–26 ft pilothouse cruiser (`BRL 350,000 – 580,000`).*
 
 ## 2. Line-Item Breakdown (Synced with `orcamento_construcao.csv`)
 
@@ -25,7 +25,7 @@
 | 1. Hull | Marine epoxy (`110 kg`) + technical fillers (`18 kg`) | 9,800 | 11,300 | 12,700 |
 | 1. Hull | Mat-free fiberglass: `170 m² EBX300` + `35 m² RE190P` | 4,300 | 4,950 | 5,700 |
 | 1. Hull | Consumables (sandpaper, rollers, gloves, peel-ply `40 m²` + tape, acetone) | 1,800 | 2,400 | 3,000 |
-| 2. Appendages | Twin A36 20 mm keels + 16 mm machined flanges + bulbs w/ `524 kg` Pb + 2× 10 mm G10 + PT/UT | 12,800 | 15,200 | 18,200 |
+| 2. Appendages | Twin A36 20 mm keels (`h=720 mm`) + 16 mm machined flanges + 2× solid machined SAE 1020 steel billets `Ø180×1350` (`810 kg`, ZERO lead) + 2× 10 mm G10 + PT/UT | 10,400 | 12,600 | 15,200 |
 | 2. Appendages | `20× M16 A4-80` + 2× 316L `Ø50×1780 h7/h8` rudder stocks + 4 POM bearings + M12 tie-bar | 4,900 | 5,800 | 6,800 |
 | 2. Appendages | 10 mm UV polycarbonate glazing (ISO 12216) + forehatch + Sikaflex 295 UV | 2,600 | 3,500 | 4,800 |
 | 2. Appendages | Epoxy barrier primer (12 L) + 2-part marine PU (10 L) + antifouling (5 L) | 3,900 | 4,600 | 6,200 |

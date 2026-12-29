@@ -8,10 +8,10 @@ Complete set of **13 executive shop drawings (PDF + PNG)**, **2 1:1 CNC files (D
 | `M26-frames1.pdf` / `.png` | Frames `F0, Q1, F1, Q2, F2, Q3, F3, Q4` dimensioned in mm with stringer notches |
 | `M26-frames2.pdf` / `.png` | Frames `F4, Q5, F5, Q6, F6, Q7, F7, Q8 (36 mm)` dimensioned in mm |
 | `M26-structure.pdf` / `.png` | Longitudinal profile (16 frames, max. span 950 mm), bottom plan (deviated stringers), and deck framing |
-| `M26-appendages.pdf` / `.png` | Slotless twin keels (20 mm blade welded at 86.3° + 16 mm machined flange + G10 bed + 262 kg Pb) + Ø50 rudders |
+| `M26-appendages.pdf` / `.png` | Slotless twin keels (20 mm blade h=720 mm welded at 86.3° + 16 mm machined flange + G10 bed + solid machined SAE 1020 steel billet Ø180×1350 (217 kg, ZERO lead)) + Ø50 rudders |
 | `M26-cadastes_e_fixacao_quilha.pdf` / `.png` | External zero-hole Q5/Q3 chainplates + internal 80×100 floor grid + G10 rigid bed & 6×6 Sikaflex groove close-up |
 | `M26-leme_usinagem_solda_50mm.pdf` / `.png` | Machining/TIG welding drawing: 316L `Ø50.00 h7/h8 × 1780` stock, POM bearings (`0.40–0.60 mm`), `≤ 0.05 mm` coaxiality, M12 tie-bar |
-| `M26-popa_motor_plataforma.pdf` / `.png` | 36 mm transom Q8, Ø50 bearings (`649 kgf`), 15 HP 25" XL vertical outboard rail (`-27.5 cm` DWL), and 2-level folding platform |
+| `M26-popa_motor_plataforma.pdf` / `.png` | 36 mm transom Q8, Ø50 bearings (`649 kgf`), 15 HP 25" XL vertical outboard rail (`-26.5 cm` DWL), and 2-level folding platform |
 | `M26-mastro_aluminio_ferragens.pdf` / `.png` | 8 mm 316L mast step, UHMW plug + drains, 2 split 316L collars + compression tubes, sheave box, and `50 mm²` lightning cable |
 | `M26-sailplan.pdf` / `.png` | Gaff sloop sail plan (`34.44 m²`) + seamless `Ø5½"×3/16"` aluminum mast (`6061-T6`/`6005A-T6`) + 5-stay rig |
 | `M26-LO_Color.pdf` / `.png` | Color general arrangement interior layout (`1.95 m` headroom, port head & galley, starboard dinette & water/LiFePO4) |
@@ -30,5 +30,5 @@ Complete set of **13 executive shop drawings (PDF + PNG)**, **2 1:1 CNC files (D
 ## 2. Timber, Mat-Free Fiberglass, Epoxy, Steel, G10, Stainless, and Aluminum
 - **Solid Timber (clear kiln-dried hardwood/C25):** inner keel `36×60` (2×18×60); 4× bottom stringers `28×52` (routed `0.36/0.77`); Chine 1 `36×36`; 4× topside stringers `30×60`; Chine 2 `34×34`; Sheer `35×45`; beams `30×55` + carlings `35×60`; dense hardwood keel base `4× 20×180×1420`; keel floors `6× 80×100` + `4× 40×40`; mast post `80×100`.
 - **Composites:** **170 m² stitched ±45° Biaxial `EBX300`** (NO CSM mat) + **35 m² Plain Weave `RE190P`** + **110 kg marine epoxy** + **18 kg fillers** (`6 kg` silica, `8 kg` microballoons, `4 kg` milled fiber for Recipe 4) + **Peel-Ply** (`40 m²` wide + `15/25 cm` tape).
-- **Keels & G10 Bed:** 2× 20 mm A36 blades (`117 kg/side`) + 2× `18→16.0±0.2 mm` machined flanges (`53 kg/side`) + 2× `Ø180×6.3×1350` bulb tubes (`28 kg`) + **`524 kg` molten lead** (`262 kg/bulb`) + 2× **10 mm G10/FR4** plates (`1380×320`, `6×6 mm` groove) cast in place on Recipe 4 (`1.5→7.2 mm`) + `20× M16×100 DIN 7991 A4-80` (certified) + `20×` Ø32 G10 bushings + `10×` 316L `6×80×300` backing plates.
+- **Keels & G10 Bed:** 2× 20 mm A36 blades `h=720 mm` (`135 kg/side`) + 2× `18→16.0±0.2 mm` machined flanges (`53 kg/side`) + **2× solid machined SAE 1020 steel billets `Ø180×1350 mm` (`217 kg/side`, ZERO lead! Total = `405 kg/keel` = `810 kg`)** + 2× **10 mm G10/FR4** plates (`1380×320`, `6×6 mm` groove) cast in place on Recipe 4 (`1.5→7.2 mm`) + `20× M16×100 DIN 7991 A4-80` (certified) + `20×` Ø32 G10 bushings + `10×` 316L `6×80×300` backing plates.
 - **Rudders & Mast:** 2× 316L `Ø50.00 h7/h8 × 1780 mm` stocks + 4 POM bearings + M12 tie-bar; 1 unjointed seamless aluminum tube **`Ø5½"×3/16"` (`139.7×4.76 mm`, order `8.50 m` / cut `8.30 m`, certified `6061-T6`/`6005A-T6`)** + 316L step + UHMW plug + 2 split 316L collars + internal compression tubes + `50 mm²` lightning cable.

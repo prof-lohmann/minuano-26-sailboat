@@ -168,9 +168,9 @@ def main() -> None:
     sig_q_beach = (m_beach_lat * 1000.0) / w_lat_mm3 + (f_beach_2g * math.cos(splay_rad)) / (c_raiz_mm * t_chapa_mm)
     fs_q_beach = 250.0 / sig_q_beach
 
-    # Caso 3: Encalhe longitudinal ISO 12215-9 (1,8g no bulbo, z_arm = 0,56 m)
+    # Caso 3: Encalhe longitudinal ISO 12215-9 (1,8g no bulbo, z_arm = 0,66 m para h=0,72 m)
     f_ground_long = 1.8 * m_ldc * g
-    m_ground_long = f_ground_long * 0.56
+    m_ground_long = f_ground_long * (b_q - 0.06)
     w_long_mm3 = t_chapa_mm * (c_raiz_mm ** 2) / 6.0
     sig_q_ground = (m_ground_long * 1000.0) / w_long_mm3
 
@@ -325,7 +325,7 @@ def main() -> None:
     diff_pct = 100.0 * (peso_casco_calc - peso_casco_planilha) / peso_casco_planilha
 
     out = {
-        "revisao": "2.2 — Todos os Pontos Críticos de Engenharia, CNC e Caldeiraria Corrigidos",
+        "revisao": "3.0 — Quilhas h=720 mm + Tarugo Maciço Aço SAE 1020 Ø180×1350 (810 kg, ZERO chumbo) + Cama G10 Moldada In-Loco",
         "normas_aplicadas": [
             "ISO 12215-5 (Ortótropo: painéis 10 mm + longarinas Tiki 30 SM/I/flecha/cisalhamento)",
             "ISO 12215-8 (Lemes duplos externos Pop 25 a V=10 kt, von Mises flexão+torção)",
@@ -337,7 +337,7 @@ def main() -> None:
         "longarinas_tiki30": longarinas,
         "antepara_estanque_req_mm": round(t_ant_req, 1),
         "quilhas_duplas_iso12215_9": {
-            "geometria": "Pop 25 SEM haste passante e SEM Sikaflex sob aperto — Chapa A36 20 mm soldada a 86,3° no flange faceado 16,0±0,2 mm (splay exato 10,0° sobre deadrise 13,7°) + bulbo Ø180×1350 c/ 262 kg chumbo (460 kg/lado) + cama rígida G10/FR4 10 mm + sulco perimetral Sikaflex 6×6 mm",
+            "geometria": "Quilhas duplas SEM haste passante (h=720 mm) — Chapa A36 20 mm (135 kg) soldada a 86,3° no flange faceado 16,0±0,2 mm (53 kg, splay exato 10,0° sobre deadrise 13,7°) + tarugo maciço aço SAE 1020 Ø180×1350 torneado (217 kg, ZERO chumbo = 405 kg/lado, 810 kg par) + cama rígida G10/FR4 10 mm moldada in-loco + sulco perimetral Sikaflex 6×6 mm",
             "caso1_knockdown_90x2_5": {"M_Nm": round(m_q_90_din, 1), "sigma_chapa_MPa": round(sig_q_90, 1), "FS_chapa": round(fs_q_90, 2)},
             "caso2_beaching_2g_assimetrico": {"F_vert_kN": round(f_beach_2g / 1000.0, 1), "M_lat_Nm": round(m_beach_lat, 1), "sigma_chapa_MPa": round(sig_q_beach, 1), "FS_chapa": round(fs_q_beach, 2)},
             "caso3_encalhe_longitudinal_1_8g": {"F_long_kN": round(f_ground_long / 1000.0, 1), "M_long_Nm": round(m_ground_long, 1), "sigma_chapa_MPa": round(sig_q_ground, 1)},

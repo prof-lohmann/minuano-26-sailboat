@@ -1,5 +1,5 @@
 {
-  "nota": "Planilha Completa de Pesos e CG 3D (x, y, z) — Minuano 26 Rev. 2.2 (Casco 10 mm K=0 + Longarinas Tiki 30 desviadas da quilha + 16 Frames Q1–Q8/F0–F7 + Laminação EBX300 ext./cantos int. + Convés/PH RE190P + Mastro Tubo Único Alumínio Ø5½\"×3/16\" 6061-T6 + Quilhas Pop 25 2×460 kg c/ 262 kg chumbo no bulbo e cama rígida G10 + Lemes Pop 25 Ø50 mm).",
+  "nota": "Planilha Completa de Pesos e CG 3D (x, y, z) — Minuano 26 Versão 3.0 (Casco 10 mm K=0 + Longarinas desviadas + 16 Frames Q1–Q8/F0–F7 + EBX300 ext./cantos int. + Convés/PH RE190P + Mastro Tubo Único Alumínio Ø5½\"×3/16\" 6061-T6 + Quilhas Duplas h=720 mm em 100% aço maciço torneado Ø180×1350 mm = 2×405 kg = 810 kg, ZERO chumbo + Cama rígida G10 moldada in-loco + Lemes Ø50 mm).",
   "itens_leve": [
     {
       "grupo": "Estrutura",
@@ -43,11 +43,11 @@
     },
     {
       "grupo": "Lastro",
-      "item": "Quilhas duplas Pop 25 SEM haste (chapa A36 20 mm 117 kg + flange faceado 16 mm 53 kg + bulbo Ø180×1350 c/ 262 kg chumbo fundido = 2× 460 kg)",
-      "massa_kg": 920.0,
+      "item": "Quilhas duplas SEM haste (h=720 mm): 2× (chapa A36 20 mm 135 kg + flange faceado 16 mm 53 kg + tarugo maciço aço SAE 1020 Ø180×1350 torneado 217 kg = 405 kg/lado, ZERO chumbo!)",
+      "massa_kg": 810.0,
       "x_m": 3.85,
       "y_m": 0.0,
-      "z_m": -0.47
+      "z_m": -0.412
     },
     {
       "grupo": "Apêndices",

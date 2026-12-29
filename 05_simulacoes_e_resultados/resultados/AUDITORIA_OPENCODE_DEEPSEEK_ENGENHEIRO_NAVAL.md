@@ -1,5 +1,7 @@
 # Auditoria Independente — Engenheiro Naval Sênior & Mestre Construtor CNC (OpenCode + DeepSeek)
 
+> **Nota Histórica (Versão 3.0):** Este documento preserva integralmente o parecer de auditoria independente conduzido sobre a revisão inicial (Rev. 2.1/2.2, com lastro de 920 kg). **Todos os bloqueios estruturais, de caldeiraria, CNC e usinagem apontados abaixo foram integralmente corrigidos** na consolidação da **Versão 3.0** — que evoluiu ainda o par de quilhas para **chapa A36 20 mm `h = 720 mm` + tarugo maciço torneado de aço SAE 1020 `Ø180×1.350 mm` (`810 kg` = `28,3%`, ZERO chumbo)**, conforme `resultados_minuano26.json`, `escantilhoes_iso12215.json` e o Relatório de Engenharia v3.0.
+
 - **Projeto:** Veleiro **Minuano 26 (Rev. 2.1)**
 - **Agente configurado no OpenCode:** `.opencode/agents/engenheiro-naval.md`
 - **Modelo utilizado:** `opencode/deepseek-v4.1-flash-free` (sessão `ses_d46174ae5ffeH5OvXJDNi4idIw`, 3 rodadas contínuas, 10.476 tokens de raciocínio + 4.347 tokens de parecer, complementado por extração programática das 49 camadas de `M26-LOFT.dxf` + 3 DXFs de `moldes/` e inspeção visual das 10 pranchas `M26-*`, prancha de solda do leme e suporte do motor)

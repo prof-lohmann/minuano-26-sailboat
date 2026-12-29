@@ -1,6 +1,6 @@
 {
-  "nome": "Minuano 26 (Rev. 2.2 — Engenharia & CNC Auditada OpenCode DeepSeek)",
-  "revisao": "2.2",
+  "nome": "Minuano 26 (Versão 3.0 — Quilhas h=720 mm + Tarugo Maciço Aço Ø180×1350, 810 kg)",
+  "revisao": "3.0",
   "agua_densidade_kg_m3": 1025.0,
   "categoria_ce": "B",
   "casco": {
@@ -105,16 +105,16 @@
     "imbornais_cockpit": "4x Ø50 mm (área total 78,5 cm² — atende ISO 11812 escoamento < 3 min)"
   },
   "quilha": {
-    "tipo": "quilhas_duplas_chapa20mm_pop25_antienrosco_32deg",
+    "tipo": "quilhas_duplas_chapa20mm_tarugo_aco_antienrosco_32deg",
     "quantidade": 2,
     "y_posicao_raiz_m": 0.56,
     "splay_deg": 10.0,
-    "perfil_naca": "chapa_20mm_chanfrada_pop25",
-    "construcao_perfil": "Chapa plana ASTM A36 20 mm chanfrada 65 mm (~17°), soldada ao flange a 86,3°±0,5° (compensa deadrise médio 13,7° para splay exato 10,0°!), chanfro duplo 45° full-pen E7018 + LP/UT + bulbo tubo aço Ø180×6,3×1350 mm preenchido com 262 kg de chumbo fundido (460 kg/lado = 920 kg totais) + flange oblongo 18->16,0±0,2 mm (faceado após solda, planicidade <=0,3 mm/300 mm).",
+    "perfil_naca": "chapa_20mm_chanfrada",
+    "construcao_perfil": "Chapa plana ASTM A36 20 mm chanfrada 65 mm (~17°, h=720 mm, 135 kg/lado), soldada ao flange a 86,3°±0,5° (compensa deadrise médio 13,7° para splay exato 10,0°), chanfro duplo 45° full-pen E7018 + LP/UT + bulbo em tarugo maciço de aço SAE 1020 Ø180×1350 mm torneado (elipsoide 270 + cilindro 780 + cone 300 mm = 217 kg/lado, ZERO chumbo!) com rasgo fresado 21×35 mm + flange oblongo 18->16,0±0,2 mm (53 kg/lado, faceado pós-solda, planicidade <=0,3 mm/300 mm) = 405 kg/lado (810 kg totais).",
     "x_bordo_ataque_razao_loa": 0.375,
-    "envergadura_m": 0.62,
+    "envergadura_m": 0.72,
     "corda_raiz_m": 1.38,
-    "corda_ponta_m": 1.15,
+    "corda_ponta_m": 1.11,
     "espessura_chapa_mm": 20.0,
     "angulo_solda_chapa_flange_deg": 86.3,
     "deadrise_medio_zona_deg": 13.7,
@@ -122,8 +122,8 @@
     "projecao_gancho_mm": 0.0,
     "bulbo_comprimento_m": 1.35,
     "bulbo_diametro_m": 0.18,
-    "massa_por_quilha_kg": 460.0,
-    "z_cg_quilha_m": -0.470,
+    "massa_por_quilha_kg": 405.0,
+    "z_cg_quilha_m": -0.412,
     "isolamento_galvanico": "Buchas estruturais G10/epóxi Ø32 mm + placa cama rígida G10/FR4 10 mm + arruelas isolantes G10 + aço jateado Sa 2½/primer zinco-rico + anodos Zn 2× 0,5 kg",
     "grelha_interna": {
       "tipo": "Base intacta 40 mm (10 casco + 10 dobra + 2× tábuas madeira dura 20×180×1420 mm) com longarinas de fundo 28×52 desviadas p/ bordas (fracs 0,36/0,77 — ZERO interferência!) + 2 vigas 40×40 + 3 travessas em pé 80×100 mm até Chine 1 (boeiros Ø25 mm + bomba 12V na CL) + 5 contrachapas inox 6×80×300 mm + filetes/fitas EBX300 + 1× EBX300 local sobre a base.",
@@ -131,7 +131,7 @@
       "peso_total_grelha_2_lados_kg": 44.0,
       "economia_vs_rev1_kg": 41.4
     },
-    "fixacao": "ZERO haste passante e ZERO Sikaflex sob aperto! Cama rígida chapa G10/FR4 10 mm (1380×320, colada em epóxi tixotrópico 1,0–1,5 mm absorvendo os 5,7 mm de torção cônica, planicidade <=0,3 mm/300 mm) dentro da moldura externa h=20 mm + sulco perimetral 6×6 mm de Sikaflex 291i fora da linha de parafusos + 10× M16×100 DIN 7991 A4-80 (furos Ø17,0+0,2/0, escariado 90° Ø30×8,8 mm após faceamento!) em buchas G10 Ø32 mm + 5 contrachapas inox 6×80×300 mm."
+    "fixacao": "ZERO haste passante e ZERO Sikaflex sob aperto! Cama rígida chapa G10/FR4 10 mm (1380×320, assentada sobre leito estrutural moldado in-loco Receita 4 de 1,5→7,2 mm absorvendo os 5,7 mm de torção cônica, planicidade <=0,3 mm/300 mm) dentro da moldura externa h=26 mm + sulco perimetral 6×6 mm de Sikaflex 291i fora da linha de parafusos + 10× M16×100 DIN 7991 A4-80 (furos Ø17,0+0,2/0, escariado 90° Ø30×8,8 mm após faceamento!) em buchas G10 Ø32 mm + 5 contrachapas inox 6×80×300 mm."
   },
   "leme": {
     "tipo": "lemes_duplos_externos_pop25",

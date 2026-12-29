@@ -8,12 +8,12 @@
 | Etapa da Obra | Cenário 1: Ultra-DIY | Cenário 2: Enxuto Novo *(Ref.)* | Cenário 3: Completo |
 | :--- | :---: | :---: | :---: |
 | **1. Casco e Estrutura** | R$ 35.990 | R$ 44.840 | R$ 51.890 |
-| **2. Apêndices e Pintura** | R$ 24.200 | R$ 29.100 | R$ 36.000 |
+| **2. Apêndices e Pintura** | R$ 21.800 | R$ 26.500 | R$ 33.000 |
 | **3. Mastreação e Velas** | R$ 21.100 | R$ 28.000 | R$ 40.200 |
 | **4. Motor, Interior e Sistemas** | R$ 22.700 | R$ 31.300 | R$ 43.100 |
-| **TOTAL DE MATERIAIS E EQUIPAMENTOS** | **R$ 103.990** | **R$ 133.240** | **R$ 171.190** |
+| **TOTAL DE MATERIAIS E EQUIPAMENTOS** | **R$ 101.590** | **R$ 130.640** | **R$ 168.190** |
 
-*Custo médio por pé (Cenário Enxuto Novo): `R$ 5.205 / pé`. Economia aproximada de `65% a 75%` frente a um veleiro cabinado/pilothouse novo de 25–26 pés de estaleiro (`R$ 350.000 – R$ 580.000`).*
+*Custo médio por pé (Cenário Enxuto Novo): `R$ 5.103 / pé`. Economia aproximada de `65% a 75%` frente a um veleiro cabinado/pilothouse novo de 25–26 pés de estaleiro (`R$ 350.000 – R$ 580.000`).*
 
 ## 2. Detalhamento Completo por Item (Sincronizado com `orcamento_construcao.csv`)
 
@@ -25,7 +25,7 @@
 | 1. Casco | Resina epóxi náutica (`110 kg`) + cargas técnicas (`18 kg`) | 9.800 | 11.300 | 12.700 |
 | 1. Casco | Fibra sem manta: `170 m² EBX300` + `35 m² RE190P` | 4.300 | 4.950 | 5.700 |
 | 1. Casco | Consumíveis (lixas, rolos, luvas, *peel-ply* `40 m²` + tape, acetona) | 1.800 | 2.400 | 3.000 |
-| 2. Apêndices | Quilhas duplas A36 20 mm + flange faceado 16 mm + bulbos c/ `524 kg` Pb + 2× G10 10 mm + LP/UT | 12.800 | 15.200 | 18.200 |
+| 2. Apêndices | Quilhas duplas A36 20 mm (`h=720 mm`) + flange faceado 16 mm + 2× tarugo maciço aço SAE 1020 `Ø180×1350` torneado (`810 kg`, ZERO chumbo) + 2× G10 10 mm + LP/UT | 10.400 | 12.600 | 15.200 |
 | 2. Apêndices | `20× M16 A4-80` + 2× eixos 316L `Ø50×1780 h7/h8` + 4 mancais POM + tie-bar M12 | 4.900 | 5.800 | 6.800 |
 | 2. Apêndices | Janelas policarbonato 10 mm UV (ISO 12216) + escotilha proa + Sikaflex 295 UV | 2.600 | 3.500 | 4.800 |
 | 2. Apêndices | Primer epóxi barreira (12 L) + tinta PU náutica (10 L) + anti-incrustante (5 L) | 3.900 | 4.600 | 6.200 |
