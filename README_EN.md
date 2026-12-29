@@ -1,4 +1,4 @@
-# Minuano 26 Sailboat — Open-Source Naval Design Project (Version 3.0)
+# Minuano 26 Sailboat — Open-Source Naval Design Project (Version 3.0.2)
 
 [![Idioma: Português](https://img.shields.io/badge/Idioma-Portugu%C3%AAs-0b1f3a?style=flat-square)](README.md)
 [![Language: English](https://img.shields.io/badge/Language-English-1d6396?style=flat-square)](README_EN.md)
@@ -8,12 +8,12 @@
 
 ![Minuano 26 sailing offshore](docs/images/hero_sailing.jpg)
 
-> **Complete bilingual Open-Source project (EN / PT-BR)** for a **7.80 m** CNC marine-plywood pilothouse monohull featuring slotless anti-snag twin bilge keels for upright beaching, true **1.95 m** standing headroom, a seamless Ø5½" aluminum mast, 16 executive shop drawings, 1:1 CNC DXF files, 3D CAD, OpenFOAM/XFOIL/Sailcut simulations, and step-by-step manuals. **Free to use, build, modify, and share** ([LICENSE](LICENSE)).
+> **Complete bilingual Open-Source project (EN / PT-BR)** for a **7.80 m** CNC marine-plywood pilothouse monohull featuring slotless anti-snag twin bilge keels for upright beaching, true **1.95 m** standing headroom, a seamless Ø5½" aluminum mast, 17 executive shop drawings, 1:1 CNC DXF files, 3D CAD, OpenFOAM/XFOIL/Sailcut simulations, and step-by-step manuals. **Free to use, build, modify, and share** ([LICENSE](LICENSE)).
 
 
 ---
 
-## Core Technical Specifications (Version 3.0)
+## Core Technical Specifications (Version 3.0.2)
 
 | Parameter | Specification |
 | :--- | :--- |
@@ -25,7 +25,7 @@
 | **Keel Mounting Bed** | **Cast-in-place 10 mm G10/FR4 rigid bed** (`1.5→7.2 mm` Recipe 4) + `6×6 mm` perimeter Sikaflex groove + `10× M16 A4-80` |
 | **Hull & Structure** | 3 developable cones ($K \equiv 0$, `0.000 mm` warp), 10 mm plywood, **16 frames** (`Q1–Q8 + F0–F7`, max. span `950 mm`), continuous stringers |
 | **Lamination Schedule** | External hull 100% stitched biaxial `EBX300` (no CSM); interior corner tapes + 3× epoxy (no full cloth); deck/PH `1× RE190P` |
-| **Rudders & Transom** | External twin NACA 0015 rudders (`AISI 316L Ø1¾" [44.45→32 mm] h7/h8 + optional wood Dyneema / Pintle & Gudgeon`, POM `0.40–0.60 mm`, M12 tie-bar) on solid `36 mm` transom |
+| **Rudders & Transom** | External twin NACA 0015 rudders (`AISI 316L Ø1¾" [44.45→32 mm] h7/h8` + Option B rounded skeg 0° / Ø5 mm Dyneema + Option C Pintle & Gudgeon, POM `0.40–0.60 mm`, M12 tie-bar) on solid `36 mm` transom |
 | **Mast & Sail Plan** | Single-piece seamless aluminum tube **`Ø5½" × 3/16"` (`6061-T6`/`6005A-T6`, `8.30 m`, `45.2 kg`)**, spreaderless 5-stay rig, `34.44 m²` (Lead `9.34%`) |
 | **ISO 12217-2 Stability (Cat. B)** | `GM_T_eff = 0.891 m` · `AVS = 116.9°` (bare) / `180°` (PH) · **STIX = `22.1` (bare) / `27.1` (unsink.) / `33.3` (PH)** |
 | **DIY Budget & Build Hours** | `~775 h` · Ultra-DIY `BRL 101,590` · Lean New `BRL 130,640` · Complete `BRL 168,190` |
@@ -41,7 +41,7 @@ versao_3.0/
 ├── docs/                                     (Bilingual PT/EN GitHub Pages showcase website)
 ├── 01_relatorio_engenharia/                  (Naval Engineering Report PDF + LaTeX PT & EN)
 ├── 02_manual_construtor/                     (Step-by-Step Builder's Manual PDF + LaTeX PT & EN)
-├── 03_construcao_cnc_e_pranchas/             (16 PDF/PNG drawings, 2 1:1 CNC DXFs, BOM, 3D CAD)
+├── 03_construcao_cnc_e_pranchas/             (17 PDF/PNG drawings, 2 1:1 CNC DXFs, BOM, 3D CAD)
 ├── 04_orcamento_e_fornecedores/              (3-scenario budget PT/EN, CSV/JSON, mast RFQ guide)
 └── 05_simulacoes_e_resultados/               (OpenFOAM, XFOIL, Sailcut, FreeCAD, Python + results)
 ```

@@ -1,6 +1,6 @@
-# MINUANO 26 (Version 3.0) — Construction Specifications, 16 Frames, and Master BOM
+# MINUANO 26 (Version 3.0.2) — Construction Specifications, 16 Frames, and Master BOM
 
-Complete set of **13 executive shop drawings (PDF + PNG)**, **2 1:1 CNC files (DXF)**, offsets table, and 3D CAD models in `03_construcao_cnc_e_pranchas/`:
+Complete set of **17 executive shop drawings (PDF + PNG)**, **2 1:1 CNC files (DXF)**, offsets table, and 3D CAD models in `03_construcao_cnc_e_pranchas/`:
 
 | File | Technical Contents |
 | :--- | :--- |
@@ -8,11 +8,12 @@ Complete set of **13 executive shop drawings (PDF + PNG)**, **2 1:1 CNC files (D
 | `M26-frames1.pdf` / `.png` | Frames `F0, Q1, F1, Q2, F2, Q3, F3, Q4` dimensioned in mm with stringer notches |
 | `M26-frames2.pdf` / `.png` | Frames `F4, Q5, F5, Q6, F6, Q7, F7, Q8 (36 mm)` dimensioned in mm |
 | `M26-structure.pdf` / `.png` | Longitudinal profile (16 frames, max. span 950 mm), bottom plan (deviated stringers), and deck framing |
-| `M26-appendages.pdf` / `.png` | Slotless twin keels (20 mm blade h=720 mm welded at 86.3° + 16 mm machined flange + G10 bed + solid machined SAE 1020 steel billet Ø180×1350 (217 kg, ZERO lead)) + Ø50 rudders |
+| `M26-appendages.pdf` / `.png` | Slotless twin keels (20 mm blade h=720 mm welded at 86.3° + 16 mm machined flange + G10 bed + solid machined SAE 1020 steel billet Ø180×1350 (217 kg, ZERO lead)) + Ø1¾" rudders |
 | `M26-cadastes_e_fixacao_quilha.pdf` / `.png` | External zero-hole Q5/Q3 chainplates + internal 80×100 floor grid + G10 rigid bed & 6×6 Sikaflex groove close-up |
 | `M26-quilha_corte_e_tarugo.pdf` / `.png` | 6-vertex 20 mm blade cutting (bow/stern cones) + solid SAE 1020 billet `Ø180×1,350` (`200/900/250`, `218 kg`) + 16 mm flange drilling |
 | `M26-leme_corte_4pranchas_15mm.pdf` / `.png` | Four 15 mm plywood planks cutting layout, internal `Ø1¾"→Ø32` shaft, `3× 6×70×150` TIG spine, and pure NACA 0015 sections |
-| `M26-leme_opcoes_madeira_B_C.pdf` / `.png` | Optional shaft-free 100% wood/fiberglass L-rudders (`18%` balance): Option B (`Ø6 mm` Dyneema) & Option C (`6 mm` Pintle & Gudgeon) |
+| `M26-leme_opcoes_madeira_B_C.pdf` / `.png` | Optional shaft-free 100% wood/fiberglass rudders: Option B (rounded skeg + `0°` vertical hinge + `45×100` transom post + 4 Ø5 mm Dyneema figure-8 lacings) & Option C (`6 mm` Pintle & Gudgeon) |
+| `M26-leme_opcaoB_skeg_corte_tabuas.pdf` / `.png` | Option B 15 mm plywood cutting & bonding plan (skeg + `45×100` post + vertical blade flush at `z=-290`, post-`3× EBX300` bonding + `3× M8` Q8, real 2-sheet 15 mm nesting) |
 | `M26-leme_usinagem_solda_50mm.pdf` / `.png` | Machining/TIG welding drawing: 316L `Ø1¾" (44.45→32 mm) h7/h8 × 1780` stock, POM bearings (`0.40–0.60 mm`), `≤ 0.05 mm` coaxiality, M12 tie-bar |
 | `M26-popa_motor_plataforma.pdf` / `.png` | 36 mm transom Q8, Ø64 H7 bearings / Ø1¾" stock (`668 kgf`), 15 HP 25" XL vertical outboard rail (`-26.5 cm` DWL), and 2-level folding platform |
 | `M26-mastro_aluminio_ferragens.pdf` / `.png` | 8 mm 316L mast step, UHMW plug + drains, 2 split 316L collars + compression tubes, sheave box, and `50 mm²` lightning cable |

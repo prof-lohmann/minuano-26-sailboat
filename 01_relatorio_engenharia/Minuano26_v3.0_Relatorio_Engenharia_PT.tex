@@ -41,13 +41,13 @@
   colorlinks=true,
   linkcolor=navy,
   urlcolor=accent,
-  pdftitle={Relatório de Engenharia Naval — Veleiro Minuano 26 (Versão 3.0)},
-  pdfauthor={Projeto Naval Minuano 26 — Versão 3.0}
+  pdftitle={Relatório de Engenharia Naval — Veleiro Minuano 26 (Versão 3.0.2)},
+  pdfauthor={Projeto Naval Minuano 26 — Versão 3.0.2}
 }
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\color{slate}\textbf{MINUANO 26 (Versão 3.0)} — Relatório de Engenharia Naval}
+\fancyhead[L]{\footnotesize\color{slate}\textbf{MINUANO 26 (Versão 3.0.2)} — Relatório de Engenharia Naval}
 \fancyhead[R]{\footnotesize\color{slate}ISO 12217-2 (Cat. B) $\cdot$ ISO 12215-5/8/9 $\cdot$ OpenFOAM 3D}
 \fancyfoot[C]{\small\color{slate}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -74,7 +74,7 @@
 \vspace*{0.2cm}
 {\color{navy}\rule{\linewidth}{2.5pt}}\\[0.45cm]
 {\Huge\bfseries\color{navy} RELATÓRIO DE ENGENHARIA NAVAL}\\[0.25cm]
-{\LARGE\bfseries\color{accent} VELEIRO MINUANO 26 --- VERSÃO 3.0}\\[0.25cm]
+{\LARGE\bfseries\color{accent} VELEIRO MINUANO 26 --- VERSÃO 3.0.2}\\[0.25cm]
 {\normalsize\color{slate} Monocasco \textit{Pilothouse} de 7,80~m em Compensado Naval 10~mm Desenvolvível ($K \equiv 0$)\\
 Casco Externo 100\% EBX300 $\cdot$ Convés/Cabine RE190P $\cdot$ 16 Cavernas/Anteparas (Vão Máx. 950~mm)\\
 Quilhas Duplas Sem Haste (Flange Faceado 16~mm + Cama Rígida G10 Moldada In-Loco + 810~kg Aço Maciço)\\
@@ -96,7 +96,7 @@ Hidrostática Trim Livre $\cdot$ ISO 12217-2 (STIX Real) $\cdot$ ISO 12215-5/8/9
 \end{tabularx}}
 
 \vfill
-{\small\color{slate} Projeto Completo de Engenharia Naval, Pranchas Executivas, Simulações Numéricas e Pacote CNC — Versão 3.0 — 2026\\
+{\small\color{slate} Projeto Completo de Engenharia Naval, Pranchas Executivas, Simulações Numéricas e Pacote CNC — Versão 3.0.2 — 2026\\
 Águas de Projeto: Costa de Florianópolis / Atlântico Sul (Categoria CE B). Pacote CNC 1:1 em \texttt{M26-LOFT.dxf} e \texttt{M26-NESTING-2200x1600.dxf}.}
 \end{titlepage}
 
@@ -499,7 +499,7 @@ Como o fundo cônico apresenta variação de \textit{deadrise} de $14{,}61^\circ
 % ==================== 8. PRANCHAS CONSTRUTIVAS E CNC ====================
 \section{Pranchas Executivas Completas (\texttt{M26-*}) e Pacote CNC}
 
-Todo o Minuano 26 encontra-se detalhado em \textbf{16 pranchas técnicas executivas cotadas em milímetros (PNG + PDF)} e nos arquivos vetoriais CNC 1:1 \textbf{\texttt{M26-LOFT.dxf}} (26 camadas padronizadas: \texttt{CUT\_OUTER}, \texttt{CUT\_INNER}, \texttt{DOG\_BONE} $R=4{,}5$~mm, \texttt{SCARF\_1\_8}, \texttt{DRILL\_*}, \texttt{COUNTERSINK\_90\_D30}, \texttt{GROOVE\_SIKA\_6x6}, \texttt{ENGRAVE\_CL/DWL/LABEL}, aço/G10/inox; 631 entidades, \textbf{0 polilinhas abertas}) e \textbf{\texttt{M26-NESTING-2200x1600.dxf}} (chapas reais $2200\times 1600$~mm, 276 entidades, \textbf{0 polilinhas abertas} — \textbf{51 chapas totais}, ~46--47 com otimização CAM côncava).
+Todo o Minuano 26 encontra-se detalhado em \textbf{17 pranchas técnicas executivas cotadas em milímetros (PNG + PDF)} e nos arquivos vetoriais CNC 1:1 \textbf{\texttt{M26-LOFT.dxf}} (26 camadas padronizadas: \texttt{CUT\_OUTER}, \texttt{CUT\_INNER}, \texttt{DOG\_BONE} $R=4{,}5$~mm, \texttt{SCARF\_1\_8}, \texttt{DRILL\_*}, \texttt{COUNTERSINK\_90\_D30}, \texttt{GROOVE\_SIKA\_6x6}, \texttt{ENGRAVE\_CL/DWL/LABEL}, aço/G10/inox; 631 entidades, \textbf{0 polilinhas abertas}) e \textbf{\texttt{M26-NESTING-2200x1600.dxf}} (chapas reais $2200\times 1600$~mm, 276 entidades, \textbf{0 polilinhas abertas} — \textbf{51 chapas totais}, ~46--47 com otimização CAM côncava).
 
 \subsection{Tabela dos 16 Frames Estruturais (8 Completos Q1--Q8 + 8 Auxiliares F0--F7)}
 \begin{table}[H]
@@ -575,7 +575,13 @@ Todo o Minuano 26 encontra-se detalhado em \textbf{16 pranchas técnicas executi
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-leme_opcoes_madeira_B_C.png}
-\caption{Prancha \texttt{M26-leme\_opcoes\_madeira\_B\_C}: Alternativas opcionais 100\% em madeira/fibra ($4\times 15=60$~mm + $2\times$ UD 300~g/m$^2$, $FS=4{,}36\times$ madeira / $9{,}10\times$ fibra, formato em ``L'' com $18\%$ de balanço, $-25\text{--}30$~kg na popa e economia de R\$~3,3k--3,8k): \textbf{Opção B} amarrada em Dyneema Ø6~mm (4 voltas, $FS=18{,}4\times$) e \textbf{Opção C} em dobradiças \textit{Pintle \& Gudgeon} inox 6~mm (pino Ø16~mm + POM, folga zero para piloto automático).}
+\caption{Prancha \texttt{M26-leme\_opcoes\_madeira\_B\_C}: Alternativas opcionais 100\% em madeira/fibra sem eixo metálico interno ($-24\text{--}25$~kg na popa e economia de R\$~3,3k--3,8k): \textbf{Opção B} com skeg arredondado tangente ao fundo + cadaste vertical $45\times 100$~mm no espelho Q8 (base nivelada em $z=-290$~mm sem degrau, 4 costuras em ``X'' com Dyneema Ø5~mm, $M=461$~N$\cdot$m [$-81\%$], $FS>8\times$ pá / $>50\times$ cabo, $\sim 23$~kg o par) e \textbf{Opção C} em pá ``L'' ($4\times 15=60$~mm, $18\%$ balanço, $FS=4{,}36\times$) com dobradiças \textit{Pintle \& Gudgeon} inox 6~mm (pino Ø16~mm + POM, folga zero para piloto automático).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-leme_opcaoB_skeg_corte_tabuas.png}
+\caption{Prancha \texttt{M26-leme\_opcaoB\_skeg\_corte\_tabuas}: Plano executivo da Opção B ($y=\pm 620$~mm, dobradiça vertical $0^\circ$): corte das 3 tábuas de 15~mm ($45$~mm) do skeg arredondado + cadaste $100\times 929$~mm ($h_{\text{skeg}}=606$~mm, base $720$~mm, ponta $200$~mm nivelada em $z=-290$~mm), corte da pá móvel vertical ($1.630\times 240/280/225$~mm, 16 furos Ø20$\rightarrow$Ø10~R5), colagem obrigatória \textbf{após} a cura das $3\times$ EBX300 do fundo (ZERO furo submerso + $3\times$ M8 porca-barril em $x=42$~mm no Q8 acima da DWL) e plano real de corte em 2 chapas 15~mm ($2200\times 1600$~mm, aproveitamento $\sim 1{,}5$ chapa).}
 \end{figure}
 
 \begin{figure}[H]

@@ -1,6 +1,6 @@
-# MINUANO 26 (Versão 3.0) — Especificações de Construção, 16 Frames e BOM Unificado
+# MINUANO 26 (Versão 3.0.2) — Especificações de Construção, 16 Frames e BOM Unificado
 
-Conjunto completo de **13 pranchas executivas (PDF + PNG)**, **2 arquivos CNC 1:1 (DXF)**, tabela de cotas e modelos CAD 3D em `03_construcao_cnc_e_pranchas/`:
+Conjunto completo de **17 pranchas executivas (PDF + PNG)**, **2 arquivos CNC 1:1 (DXF)**, tabela de cotas e modelos CAD 3D em `03_construcao_cnc_e_pranchas/`:
 
 | Arquivo | Conteúdo Técnico |
 | :--- | :--- |
@@ -8,11 +8,12 @@ Conjunto completo de **13 pranchas executivas (PDF + PNG)**, **2 arquivos CNC 1:
 | `M26-frames1.pdf` / `.png` | Frames `F0, Q1, F1, Q2, F2, Q3, F3, Q4` cotados em mm + entalhes das longarinas |
 | `M26-frames2.pdf` / `.png` | Frames `F4, Q5, F5, Q6, F6, Q7, F7, Q8 (36 mm)` cotados em mm |
 | `M26-structure.pdf` / `.png` | Corte longitudinal (16 frames, vão máx. 950 mm), planta casco (longarinas desviadas) e convés |
-| `M26-appendages.pdf` / `.png` | Quilhas duplas sem haste (chapa 20 mm h=720 mm soldada 86,3° + flange faceado 16 mm + cama G10 + tarugo maciço aço Ø180×1350 (217 kg, ZERO chumbo)) + lemes Ø50 |
+| `M26-appendages.pdf` / `.png` | Quilhas duplas sem haste (chapa 20 mm h=720 mm soldada 86,3° + flange faceado 16 mm + cama G10 + tarugo maciço aço Ø180×1350 (217 kg, ZERO chumbo)) + lemes Ø1¾" |
 | `M26-cadastes_e_fixacao_quilha.pdf` / `.png` | Cadastes externos zero-furo Q5/Q3 + grelha interna 8×10 + close-up cama rígida G10 + sulco Sikaflex 6×6 |
 | `M26-quilha_corte_e_tarugo.pdf` / `.png` | Corte 6 vértices chapa 20 mm (cones proa/popa) + tornearia tarugo SAE 1020 `Ø180×1.350` (`200/900/250`, `218 kg`) + flange `16 mm` |
 | `M26-leme_corte_4pranchas_15mm.pdf` / `.png` | Corte das 4 pranchas `15 mm` do leme, eixo `Ø1¾"→Ø32` 100% interno, espinha `3× 6×70×150` e cortes NACA 0015 puro |
-| `M26-leme_opcoes_madeira_B_C.pdf` / `.png` | Alternativas opcionais 100% madeira/fibra em "L" (`18%` balanço): Opção B (Dyneema `Ø6 mm`) e Opção C (*Pintle & Gudgeon* `6 mm`) |
+| `M26-leme_opcoes_madeira_B_C.pdf` / `.png` | Alternativas opcionais 100% madeira/fibra: Opção B (skeg arredondado + dobradiça vertical `0°` + cadaste `45×100` + 4 costuras "X" Dyneema `Ø5 mm`) e Opção C (*Pintle & Gudgeon* `6 mm`) |
+| `M26-leme_opcaoB_skeg_corte_tabuas.pdf` / `.png` | Corte das tábuas `15 mm` da Opção B (skeg + cadaste `45×100` + pá vertical nivelados em `z=-290`, colagem pós `3× EBX300` + `3× M8` Q8 e nesting real em 2 chapas `15 mm`) |
 | `M26-leme_usinagem_solda_50mm.pdf` / `.png` | Tornearia/solda TIG 316L eixo `Ø1¾" (44,45→32 mm) h7/h8 × 1780`, buchas POM (`0,40–0,60 mm`), coaxialidade `≤ 0,05 mm` e tie-bar M12 |
 | `M26-popa_motor_plataforma.pdf` / `.png` | Espelho Q8 (`36 mm`), mancais Ø64 H7 / eixo Ø1¾" (`668 kgf`), trilho motor 15 HP 25" XL (`-26,5 cm` DWL) e plataforma dobrável 2 níveis |
 | `M26-mastro_aluminio_ferragens.pdf` / `.png` | Sapata 316L 8 mm, pino UHMW Ø128,7 + drenos, 2 colares 316L + *compression tubes*, caixa roldanas e raio `50 mm²` |

@@ -41,13 +41,13 @@
   colorlinks=true,
   linkcolor=navy,
   urlcolor=accent,
-  pdftitle={Naval Architecture Engineering Report — Minuano 26 Sailboat (Version 3.0)},
-  pdfauthor={Minuano 26 Naval Design Project — Version 3.0}
+  pdftitle={Naval Architecture Engineering Report — Minuano 26 Sailboat (Version 3.0.2)},
+  pdfauthor={Minuano 26 Naval Design Project — Version 3.0.2}
 }
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\color{slate}\textbf{MINUANO 26 (Version 3.0)} — Naval Architecture Engineering Report}
+\fancyhead[L]{\footnotesize\color{slate}\textbf{MINUANO 26 (Version 3.0.2)} — Naval Architecture Engineering Report}
 \fancyhead[R]{\footnotesize\color{slate}ISO 12217-2 (Cat. B) $\cdot$ ISO 12215-5/8/9 $\cdot$ OpenFOAM 3D}
 \fancyfoot[C]{\small\color{slate}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -73,7 +73,7 @@
 \vspace*{0.2cm}
 {\color{navy}\rule{\linewidth}{2.5pt}}\\[0.45cm]
 {\Huge\bfseries\color{navy} NAVAL ARCHITECTURE ENGINEERING REPORT}\\[0.25cm]
-{\LARGE\bfseries\color{accent} MINUANO 26 SAILBOAT --- VERSION 3.0}\\[0.25cm]
+{\LARGE\bfseries\color{accent} MINUANO 26 SAILBOAT --- VERSION 3.0.2}\\[0.25cm]
 {\normalsize\color{slate} 7.80~m Pilothouse Monohull in 10~mm Developable Marine Plywood ($K \equiv 0$)\\
 100\% EBX300 External Hull $\cdot$ RE190P Deck/Pilothouse $\cdot$ 16 Structural Frames (Max. Span 950~mm)\\
 Slotless Twin Bilge Keels (16~mm Face-Machined Flange + Cast-in-Place G10 Rigid Bed + 810~kg Solid Steel Ballast)\\
@@ -95,7 +95,7 @@ Free-Trim Hydrostatics $\cdot$ ISO 12217-2 (Real STIX) $\cdot$ ISO 12215-5/8/9/1
 \end{tabularx}}
 
 \vfill
-{\small\color{slate} Complete Naval Architecture Report, Executive Shop Drawings, Numerical Simulations, and CNC Package — Version 3.0 — 2026\\
+{\small\color{slate} Complete Naval Architecture Report, Executive Shop Drawings, Numerical Simulations, and CNC Package — Version 3.0.2 — 2026\\
 Design Waters: Southern Brazil / South Atlantic Offshore Coast (CE Category B). 1:1 CNC Files: \texttt{M26-LOFT.dxf} and \texttt{M26-NESTING-2200x1600.dxf}.}
 \end{titlepage}
 
@@ -498,7 +498,7 @@ Because the conical hull bottom deadrise transitions from $14.61^\circ$ at $x=2,
 % ==================== 8. EXECUTIVE DRAWINGS & CNC ====================
 \section{Executive Construction Drawings (\texttt{M26-*}) and 1:1 CNC Package}
 
-The complete vessel is detailed across \textbf{13 dimensioned executive drawings (PNG + PDF, mm)} and two 1:1 CNC vector master files: \textbf{\texttt{M26-LOFT.dxf}} (26 standardized layers: \texttt{CUT\_OUTER}, \texttt{CUT\_INNER}, \texttt{DOG\_BONE} $R=4.5$~mm, \texttt{SCARF\_1\_8}, \texttt{DRILL\_*}, \texttt{COUNTERSINK\_90\_D30}, \texttt{GROOVE\_SIKA\_6x6}, \texttt{ENGRAVE\_CL/DWL/LABEL}, steel/G10/stainless; 631 entities, \textbf{0 open polylines}) and \textbf{\texttt{M26-NESTING-2200x1600.dxf}} (real $2200\times 1600$~mm plywood sheets, 276 entities, \textbf{0 open polylines} — \textbf{51 total sheets}, ~46--47 with concave CAM nesting).
+The complete vessel is detailed across \textbf{17 dimensioned executive drawings (PNG + PDF, mm)} and two 1:1 CNC vector master files: \textbf{\texttt{M26-LOFT.dxf}} (26 standardized layers: \texttt{CUT\_OUTER}, \texttt{CUT\_INNER}, \texttt{DOG\_BONE} $R=4.5$~mm, \texttt{SCARF\_1\_8}, \texttt{DRILL\_*}, \texttt{COUNTERSINK\_90\_D30}, \texttt{GROOVE\_SIKA\_6x6}, \texttt{ENGRAVE\_CL/DWL/LABEL}, steel/G10/stainless; 631 entities, \textbf{0 open polylines}) and \textbf{\texttt{M26-NESTING-2200x1600.dxf}} (real $2200\times 1600$~mm plywood sheets, 276 entities, \textbf{0 open polylines} — \textbf{51 total sheets}, ~46--47 with concave CAM nesting).
 
 \subsection{Table of the 16 Structural Frames (8 Full Bulkheads Q1--Q8 + 8 Auxiliaries F0--F7)}
 \begin{table}[H]
@@ -574,7 +574,13 @@ The complete vessel is detailed across \textbf{13 dimensioned executive drawings
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-leme_opcoes_madeira_B_C.png}
-\caption{Drawing \texttt{M26-leme\_opcoes\_madeira\_B\_C}: Optional shaft-free 100\% wood/fiberglass L-shaped rudders ($4\times 15=60$~mm + $2\times$ 300~g/m$^2$ UD, $FS=4.36\times$ wood / $9.10\times$ glass, $18\%$ balance, $-25\text{--}30$~kg stern weight, saving R\$~3.3k--3.8k): \textbf{Option B} lashed with 4-wrap Ø6~mm Dyneema ($FS=18.4\times$) and \textbf{Option C} on 6~mm 316L Pintle \& Gudgeon hinges (Ø16~mm pin + POM, zero autopilot play).}
+\caption{Drawing \texttt{M26-leme\_opcoes\_madeira\_B\_C}: Optional shaft-free 100\% wood/fiberglass rudders ($-24\text{--}25$~kg stern weight, saving R\$~3.3k--3.8k): \textbf{Option B} with hull-tangent rounded skeg + vertical $45\times 100$~mm transom post on Q8 (flush bottom at $z=-290$~mm with zero step, 4 figure-8 ``X'' lacings in Ø5~mm Dyneema, $M=461$~N$\cdot$m [$-81\%$], $FS>8\times$ blade / $>50\times$ rope, $\sim 23$~kg pair) and \textbf{Option C} L-shaped blade ($4\times 15=60$~mm, $18\%$ balance, $FS=4.36\times$) on 6~mm 316L Pintle \& Gudgeon hinges (Ø16~mm pin + POM, zero autopilot play).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../03_construcao_cnc_e_pranchas/pranchas_png/M26-leme_opcaoB_skeg_corte_tabuas.png}
+\caption{Drawing \texttt{M26-leme\_opcaoB\_skeg\_corte\_tabuas}: Executive cutting and bonding plan for Option B ($y=\pm 620$~mm, $0^\circ$ vertical hinge): 3$\times$15~mm ($45$~mm) rounded skeg + $100\times 929$~mm transom post ($h_{\text{skeg}}=606$~mm, $720$~mm hull base, $200$~mm tip flush at $z=-290$~mm), vertical movable blade ($1,630\times 240/280/225$~mm, 16 epoxy-bushed Ø20$\rightarrow$Ø10~R5 holes), mandatory bonding \textbf{after} curing the hull's $3\times$ EBX300 bottom laminate (ZERO submerged holes + $3\times$ M8 barrel-nut bolts at $x=42$~mm above DWL), and real 2-sheet 15~mm plywood nesting ($2200\times 1600$~mm, uses $\sim 1.5$ sheets).}
 \end{figure}
 
 \begin{figure}[H]
